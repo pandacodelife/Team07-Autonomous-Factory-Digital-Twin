@@ -1,0 +1,15 @@
+{
+  "owner": "Team 07",
+  "status": "empty",
+  "time_unit": "minute",
+  "provenance": [],
+  "records": {
+    "factory_definitions": [],
+    "scenarios": [],
+    "runs": [],
+    "events": [],
+    "state_snapshots": [],
+    "kpis": [],
+    "decisions": []
+  }
+}

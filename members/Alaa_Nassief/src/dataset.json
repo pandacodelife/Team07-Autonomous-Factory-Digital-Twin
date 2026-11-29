@@ -1,0 +1,15 @@
+{
+  "owner": "Alaa Nassief",
+  "status": "empty",
+  "time_unit": "minute",
+  "provenance": [],
+  "records": {
+    "metric_definitions": [],
+    "reference_inputs": [],
+    "policy_definitions": [],
+    "experiments": [],
+    "kpi_results": [],
+    "decisions": [],
+    "validation_cases": []
+  }
+}

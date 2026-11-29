@@ -1,0 +1,17 @@
+{
+  "owner": "Eymen Deniz",
+  "status": "empty",
+  "time_unit": "minute",
+  "provenance": [],
+  "records": {
+    "process_routes": [],
+    "machines": [],
+    "buffers": [],
+    "workers": [],
+    "transport": [],
+    "capacity_calculations": [],
+    "scenarios": [],
+    "reference_calculations": [],
+    "validation_results": []
+  }
+}

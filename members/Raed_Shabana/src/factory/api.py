@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, StrictInt
 from .scenarios import SCENARIOS
 from .simulation import run_simulation
 from .storage import RunStore, events_csv
+from .replay import snapshot
 
 
 class RunRequest(BaseModel):
@@ -56,8 +57,14 @@ def create_app(database):
         return {k: v for k, v in find(run_id).items() if k != 'events'}
 
     @app.get('/runs/{run_id}/state')
-    def state(run_id: str):
-        return find(run_id)['state']
+    def state(run_id: str, minute: int | None = None):
+        run = find(run_id)
+        if minute is None:
+            return run['state']
+        try:
+            return snapshot(run, minute)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
 
     @app.get('/runs/{run_id}/events')
     def events(run_id: str):

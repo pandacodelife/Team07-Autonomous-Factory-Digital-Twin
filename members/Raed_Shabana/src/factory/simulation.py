@@ -2,6 +2,7 @@
 from uuid import uuid4
 from random import Random
 from .scenarios import Scenario
+from .workers import worker_usage
 
 
 def run_simulation(scenario: Scenario):
@@ -84,4 +85,4 @@ def run_simulation(scenario: Scenario):
     return {"run_id": run_id, "scenario": scenario.to_dict(), "status": "completed",
             "summary": summary, "events": events,
             "state": {"run_id": run_id, "time_min": horizon, "state_version": len(events),
-                      "machines": machines, "workers": []}}
+                      "machines": machines, "workers": worker_usage(machines, horizon) if scenario.dedicated_workers else []}}

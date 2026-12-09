@@ -5,7 +5,7 @@ from dataclasses import replace
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictBool
 from .scenarios import SCENARIOS
 from .simulation import run_simulation
 from .storage import RunStore, events_csv
@@ -17,6 +17,7 @@ class RunRequest(BaseModel):
     scenario_id: str
     seed: StrictInt = 42
     arrival_jitter_min: StrictInt = 0
+    dedicated_workers: StrictBool = False
 
 
 def create_app(database):
@@ -45,7 +46,8 @@ def create_app(database):
             raise HTTPException(404, 'Unknown scenario')
         try:
             scenario = replace(SCENARIOS[request.scenario_id], seed=request.seed,
-                               arrival_jitter_min=request.arrival_jitter_min)
+                               arrival_jitter_min=request.arrival_jitter_min,
+                               dedicated_workers=request.dedicated_workers)
         except ValueError as error:
             raise HTTPException(422, str(error)) from error
         run = run_simulation(scenario)

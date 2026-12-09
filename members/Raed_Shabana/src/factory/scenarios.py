@@ -13,6 +13,7 @@ class Scenario:
     fault_end_min: int | None = None
     seed: int = 42
     arrival_jitter_min: int = 0
+    dedicated_workers: bool = False
 
     def __post_init__(self):
         if not isinstance(self.scenario_id, str) or not self.scenario_id.strip():
@@ -25,6 +26,8 @@ class Scenario:
             raise ValueError("shift cannot exceed seven days (10080 minutes)")
         if type(self.arrival_jitter_min) is not int or not 0 <= self.arrival_jitter_min < self.arrival_interval_min:
             raise ValueError("arrival jitter must be nonnegative and less than arrival interval")
+        if type(self.dedicated_workers) is not bool:
+            raise ValueError("dedicated_workers must be a boolean")
         if type(self.seed) is not int:
             raise ValueError("seed must be an integer")
         start, end = self.fault_start_min, self.fault_end_min

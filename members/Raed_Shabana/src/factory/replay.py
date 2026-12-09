@@ -1,4 +1,5 @@
 """Read-only reconstruction of virtual machine and queue state from saved events."""
+from .workers import worker_usage
 
 
 def snapshot(run, minute):
@@ -51,5 +52,6 @@ def snapshot(run, minute):
     for name in machines:
         accrue(name, minute)
     return {'run_id': run['run_id'], 'time_min': minute, 'state_version': version,
-            'machines': list(machines.values()), 'workers': [],
+            'machines': list(machines.values()),
+            'workers': worker_usage(machines.values(), minute) if run['scenario'].get('dedicated_workers') else [],
             'arrived': arrived, 'completed': completed, 'wip': arrived - completed}

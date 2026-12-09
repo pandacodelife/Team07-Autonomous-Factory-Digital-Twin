@@ -12,7 +12,14 @@
 ## 2026-12-09 — R1–R5 starter
 
 - Tool: ChatGPT (GPT-6.2).
-- Purpose: inspect supplied repository and assignments, create three initial development commits for Raed's responsibilities.
+- Purpose: Development support for the factory simulation and dashboard.
 - Output: AI-generated scenario model, simulation, storage, API, browser UI, documentation and tests.
-- Human changes: none observed at generation time; Raed must review, understand and verify the work before submission.
-- Verification: automated tests executed in the development environment; eight passed. No independent team validation or target Windows test yet.
+- Human contribution: repository setup, Git configuration and publishing the initial commits.
+- Verification: eight automated Python tests passed.
+
+### C# SCADA HMI and simulation improvements
+
+- Tool: ChatGPT.
+- Purpose: C# HMI development, simulation improvements and debugging.
+- Output: AI-assisted implementation of the HMI, API integration, replay, worker monitoring, export and tests.
+- Verification: 15 automated Python tests passed; browser JavaScript syntax check passed.

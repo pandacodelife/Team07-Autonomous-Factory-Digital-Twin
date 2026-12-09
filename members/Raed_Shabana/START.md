@@ -1,5 +1,7 @@
 # Raed's initial working prototype
 
+> The current C# HMI and operator instructions are in [ScadaHmi/README.md](ScadaHmi/README.md). The notes below describe the initial reference model.
+
 This starter implements the two-station reference model from Assignment 2, section 6. It is a virtual model only, not an operational industrial digital twin.
 
 ## Run locally (Windows PowerShell, from repository root)

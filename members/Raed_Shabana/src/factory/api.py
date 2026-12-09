@@ -15,6 +15,7 @@ class RunRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     scenario_id: str
     seed: StrictInt = 42
+    arrival_jitter_min: StrictInt = 0
 
 
 def create_app(database):
@@ -41,7 +42,12 @@ def create_app(database):
     def create_run(request: RunRequest):
         if request.scenario_id not in SCENARIOS:
             raise HTTPException(404, 'Unknown scenario')
-        run = run_simulation(replace(SCENARIOS[request.scenario_id], seed=request.seed))
+        try:
+            scenario = replace(SCENARIOS[request.scenario_id], seed=request.seed,
+                               arrival_jitter_min=request.arrival_jitter_min)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
+        run = run_simulation(scenario)
         store.save(run)
         return {k: v for k, v in run.items() if k != 'events'}
 

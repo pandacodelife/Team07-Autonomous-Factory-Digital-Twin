@@ -12,14 +12,19 @@ class Scenario:
     fault_start_min: int | None = None
     fault_end_min: int | None = None
     seed: int = 42
+    arrival_jitter_min: int = 0
 
     def __post_init__(self):
-        if not self.scenario_id:
+        if not isinstance(self.scenario_id, str) or not self.scenario_id.strip():
             raise ValueError("scenario ID is required")
         for name in ("horizon_min", "arrival_interval_min", "m1_min", "m2_min"):
             value = getattr(self, name)
             if type(value) is not int or value <= 0:
                 raise ValueError(f"{name} must be a positive integer")
+        if self.horizon_min > 10080:
+            raise ValueError("shift cannot exceed seven days (10080 minutes)")
+        if type(self.arrival_jitter_min) is not int or not 0 <= self.arrival_jitter_min < self.arrival_interval_min:
+            raise ValueError("arrival jitter must be nonnegative and less than arrival interval")
         if type(self.seed) is not int:
             raise ValueError("seed must be an integer")
         start, end = self.fault_start_min, self.fault_end_min

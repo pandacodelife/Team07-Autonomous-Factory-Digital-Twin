@@ -1,5 +1,6 @@
 """FIFO reference-line simulator; chronological events and provisional summaries."""
 from uuid import uuid4
+from random import Random
 from .scenarios import Scenario
 
 
@@ -20,7 +21,10 @@ def run_simulation(scenario: Scenario):
         emit(fault_start, "fault_started", machine="M2")
         emit(fault_end, "fault_ended", machine="M2")
 
-    for index, release in enumerate(range(0, horizon, scenario.arrival_interval_min), 1):
+    rng = Random(scenario.seed)
+    releases = (base + rng.randint(0, scenario.arrival_jitter_min)
+                for base in range(0, horizon, scenario.arrival_interval_min))
+    for index, release in enumerate((t for t in releases if t < horizon), 1):
         job = f"J{index:04d}"
         emit(release, "job_arrived", job)
         ready = release

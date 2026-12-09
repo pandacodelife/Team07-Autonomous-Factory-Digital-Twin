@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Team 07 • Factory Digital Twin</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body><header><div><p class="eyebrow">TEAM 07 / OPERATIONS LAB</p><h1>Factory Digital Twin</h1><p>Two-station production reference model</p></div><span class="tag">SIMULATION ONLY</span></header>
+<main><section><h2>Run configuration</h2><form id="controls"><label>Scenario <select id="scenario" required disabled></select></label><label>Seed <input id="seed" type="number" value="42" step="1" required></label><button id="run" disabled>Run simulation</button></form><p id="status" role="status" aria-live="polite">Loading scenarios…</p></section>
+<section><h2>Production overview</h2><div id="metrics" class="grid"><p>Run a scenario to view results.</p></div></section>
+<section><h2>Factory line · final state</h2><div id="machines" class="grid"><p>No run yet.</p></div><p class="muted">Worker and transport modeling is not implemented in this reference model.</p></section>
+<section><div class="heading"><h2>Event history</h2><div id="exports" hidden><a id="csv">Export events CSV</a> · <a id="json">Export run JSON</a></div></div><p id="event-count"></p><div class="scroll"><table><thead><tr><th>Minute</th><th>Event</th><th>Job</th><th>Machine</th></tr></thead><tbody id="events"></tbody></table></div></section>
+</main><footer>Assumed inputs • FIFO • provisional metrics • no real equipment connected</footer><script src="/assets/app.js" defer></script></body></html>

@@ -1,10 +1,55 @@
 {
   "owner": "Raed Shabana",
-  "status": "empty",
+  "status": "reference_inputs",
   "time_unit": "minute",
-  "provenance": [],
+  "provenance": [
+    {
+      "kind": "assumed_inputs",
+      "source": "Assignment 2 section 6, two-machine reference example"
+    }
+  ],
   "records": {
-    "scenario_inputs": [],
+    "scenario_inputs": [
+      {
+        "scenario_id": "normal",
+        "horizon_min": 480,
+        "arrival_interval_min": 6,
+        "m1_min": 4,
+        "m2_min": 6,
+        "fault_start_min": null,
+        "fault_end_min": null,
+        "seed": 42,
+        "factory_id": "reference_line",
+        "policy": "FIFO",
+        "time_unit": "minute"
+      },
+      {
+        "scenario_id": "high_demand",
+        "horizon_min": 480,
+        "arrival_interval_min": 4,
+        "m1_min": 4,
+        "m2_min": 6,
+        "fault_start_min": null,
+        "fault_end_min": null,
+        "seed": 42,
+        "factory_id": "reference_line",
+        "policy": "FIFO",
+        "time_unit": "minute"
+      },
+      {
+        "scenario_id": "machine_fault",
+        "horizon_min": 480,
+        "arrival_interval_min": 6,
+        "m1_min": 4,
+        "m2_min": 6,
+        "fault_start_min": 124,
+        "fault_end_min": 184,
+        "seed": 42,
+        "factory_id": "reference_line",
+        "policy": "FIFO",
+        "time_unit": "minute"
+      }
+    ],
     "runs": [],
     "events": [],
     "state_snapshots": [],

@@ -1,0 +1,41 @@
+"""Validated inputs for the Assignment 2 two-station reference line."""
+from dataclasses import dataclass, asdict
+
+
+@dataclass(frozen=True)
+class Scenario:
+    scenario_id: str
+    horizon_min: int = 480
+    arrival_interval_min: int = 6
+    m1_min: int = 4
+    m2_min: int = 6
+    fault_start_min: int | None = None
+    fault_end_min: int | None = None
+    seed: int = 42
+
+    def __post_init__(self):
+        if not self.scenario_id:
+            raise ValueError("scenario ID is required")
+        for name in ("horizon_min", "arrival_interval_min", "m1_min", "m2_min"):
+            value = getattr(self, name)
+            if type(value) is not int or value <= 0:
+                raise ValueError(f"{name} must be a positive integer")
+        if type(self.seed) is not int:
+            raise ValueError("seed must be an integer")
+        start, end = self.fault_start_min, self.fault_end_min
+        if (start is None) != (end is None):
+            raise ValueError("fault requires both start and end")
+        if start is not None and (type(start) is not int or type(end) is not int
+                                  or not 0 <= start < end <= self.horizon_min):
+            raise ValueError("fault interval must be within the shift")
+
+    def to_dict(self):
+        return {**asdict(self), "factory_id": "reference_line", "policy": "FIFO",
+                "time_unit": "minute"}
+
+
+SCENARIOS = {
+    "normal": Scenario("normal"),
+    "high_demand": Scenario("high_demand", arrival_interval_min=4),
+    "machine_fault": Scenario("machine_fault", fault_start_min=124, fault_end_min=184),
+}

@@ -2,13 +2,13 @@
 import os
 from pathlib import Path
 from dataclasses import replace
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictBool
 from .scenarios import SCENARIOS
 from .simulation import run_simulation
-from .storage import RunStore, events_csv
+from .storage import RunStore, events_csv, summary_csv
 from .replay import snapshot
 
 
@@ -39,6 +39,10 @@ def create_app(database):
     @app.get('/scenarios')
     def scenarios():
         return [s.to_dict() for s in SCENARIOS.values()]
+
+    @app.get('/runs')
+    def recent_runs(limit: int = Query(20, ge=1, le=100)):
+        return store.recent(limit)
 
     @app.post('/runs', status_code=201)
     def create_run(request: RunRequest):
@@ -81,8 +85,10 @@ def create_app(database):
         run = find(run_id)
         if format == 'csv':
             return Response(events_csv(run), media_type='text/csv', headers={'Content-Disposition': f'attachment; filename="events-{run_id}.csv"'})
+        if format == 'summary_csv':
+            return Response(summary_csv(run), media_type='text/csv', headers={'Content-Disposition': f'attachment; filename="summary-{run_id}.csv"'})
         if format != 'json':
-            raise HTTPException(400, 'Use json or csv')
+            raise HTTPException(400, 'Use json, csv or summary_csv')
         import json
         return Response(json.dumps(run, indent=2), media_type='application/json', headers={'Content-Disposition': f'attachment; filename="run-{run_id}.json"'})
 

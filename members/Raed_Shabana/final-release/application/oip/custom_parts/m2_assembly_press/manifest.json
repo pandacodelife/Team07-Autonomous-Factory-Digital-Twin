@@ -1,0 +1,36 @@
+{
+  "id": "team07.m2_assembly_press",
+  "version": "2.0.0",
+  "displayName": "TEAM07 M2 Hydraulic Assembly Press",
+  "dimensions_m": {
+    "x": 3.1,
+    "y": 3.35,
+    "z": 1.85
+  },
+  "transfer_height_m": 0.8,
+  "collision_boxes": [
+    {
+      "center": [
+        0,
+        1.65,
+        0
+      ],
+      "size": [
+        3.1,
+        3.3,
+        1.85
+      ]
+    }
+  ],
+  "plc_bindings": {
+    "inputs": [
+      "Act_M2_Clamp",
+      "Act_M2_PressRun"
+    ],
+    "outputs": [
+      "S_M2_Infeed",
+      "S_M2_Clamped"
+    ]
+  },
+  "license": "MIT (Procedural engineering geometry authored for TEAM07)"
+}

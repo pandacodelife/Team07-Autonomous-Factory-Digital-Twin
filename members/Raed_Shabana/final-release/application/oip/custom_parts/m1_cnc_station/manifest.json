@@ -1,0 +1,36 @@
+{
+  "id": "team07.m1_cnc_station",
+  "version": "2.0.0",
+  "displayName": "TEAM07 M1 CNC Preparation Cell",
+  "dimensions_m": {
+    "x": 3.4,
+    "y": 2.85,
+    "z": 2.2
+  },
+  "transfer_height_m": 0.8,
+  "collision_boxes": [
+    {
+      "center": [
+        0,
+        1.4,
+        -0.4
+      ],
+      "size": [
+        3.4,
+        2.8,
+        2.2
+      ]
+    }
+  ],
+  "plc_bindings": {
+    "inputs": [
+      "Act_M1_Clamp",
+      "Act_M1_SpindleRun"
+    ],
+    "outputs": [
+      "S_M1_Infeed",
+      "S_M1_Clamped"
+    ]
+  },
+  "license": "MIT (Procedural engineering geometry authored for TEAM07)"
+}

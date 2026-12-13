@@ -1,0 +1,84 @@
+{
+  "schema": "team07-oip-manifest/v2",
+  "project_name": "Team07-normal",
+  "scenario_id": 1,
+  "description": "Normal demand (6 min source arrival = 36 s OIP at 6 s/min scale, M1=24 s, M2=36 s).",
+  "time_scale_oip_sec_per_source_min": 6.0,
+  "common_datum_m": {
+    "conveyor_deck_y": 0.8,
+    "line_centerline_z": -0.5
+  },
+  "plc_program": {
+    "path": "../plc/team07_factory.st",
+    "sha256": "e8e843926ed8a6d9b63b30ff1b69f41fb793c9d53cef2c49d74f28f60e922e73"
+  },
+  "custom_parts": [
+    "m1_cnc_station",
+    "m2_assembly_press",
+    "qc_inspection_gate"
+  ],
+  "stations": [
+    {
+      "id": "RCV1",
+      "pos_m": [
+        -13.5,
+        0.0,
+        1.8
+      ]
+    },
+    {
+      "id": "AGV1",
+      "pos_m": [
+        -11.8,
+        0.0,
+        2.2
+      ]
+    },
+    {
+      "id": "M1",
+      "pos_m": [
+        -5.5,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "id": "BUF1",
+      "pos_m": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "zones": 6,
+      "zone_length_m": 1.1
+    },
+    {
+      "id": "M2",
+      "pos_m": [
+        5.5,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "id": "QC1",
+      "pos_m": [
+        10.2,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "id": "DSP1",
+      "pos_m": [
+        13.8,
+        0.0,
+        1.4
+      ]
+    }
+  ],
+  "live_link": {
+    "endpoint": "http://127.0.0.1:5190",
+    "auth": "Bearer env:TEAM07_OIP_TOKEN"
+  }
+}

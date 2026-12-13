@@ -65,3 +65,15 @@
 - Next actions / owners: Alaa will keep both values in the KPI calculator and report them. The team should check which value the decision engine needs.
 - Evidence: members/Alaa_Nassief/src/kpis.py and members/Alaa_Nassief/tests/test_kpis.py
 - Open questions: Which utilization value does the decision engine use: total-time utilization or available-time utilization?
+
+## 2026-12-13 — Raed's answers on validator problems and the worker review flag
+
+- Date / participants: 2026-12-13, Alaa and Raed
+- Topic: Three problems in command_validator.py, and which utilization the decision engine uses
+- Research / options: Alaa wrote tests for the validator (members/Alaa_Nassief/tests/test_validator_known_issues.py) and reported 3 problems.
+- Decision / experiment: Raed agreed to fix all three: (1) keep the hash before the first remaining audit entry, so the chain can be verified after 500 entries; (2) return a rejection decision instead of raising ValueError for invalid inputs; (3) reject any state version that does not match the current one when a version is given.
+- Impact: The worker review flag is busy time / available time x 100. Available time is 480 minutes for a full shift and the elapsed simulation time in a live run. The flag is on above 85%, not at exactly 85%.
+- Next actions / owners: Raed fixes the validator. Alaa removes the expected-failure marks from the tests once the fixes are in.
+- Evidence: Raed's reply in the team chat, 2026-12-13
+- Open questions: Does "available time" subtract broken time? Alaa's reading: no (it uses 480 or elapsed time).
+

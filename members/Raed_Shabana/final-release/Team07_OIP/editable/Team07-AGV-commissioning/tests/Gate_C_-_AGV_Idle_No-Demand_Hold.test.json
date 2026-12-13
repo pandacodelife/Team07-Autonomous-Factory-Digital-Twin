@@ -1,0 +1,55 @@
+{
+  "name": "Gate C - AGV Idle No-Demand Hold",
+  "duration": 12,
+  "checks": [
+    {
+      "always": true,
+      "tag": "AGV1Trips",
+      "equals": 0
+    },
+    {
+      "always": true,
+      "tag": "AGV2Trips",
+      "equals": 0
+    },
+    {
+      "always": true,
+      "tag": "AGV1AtHome",
+      "equals": true
+    },
+    {
+      "always": true,
+      "tag": "AGV2AtHome",
+      "equals": true
+    },
+    {
+      "always": true,
+      "probe": {
+        "pose": {
+          "part": "agv_1",
+          "axis": "x"
+        }
+      },
+      "near": -13.75,
+      "tolerance": 0.08
+    },
+    {
+      "always": true,
+      "probe": {
+        "pose": {
+          "part": "agv_2",
+          "axis": "x"
+        }
+      },
+      "near": 11.35,
+      "tolerance": 0.08
+    },
+    {
+      "always": true,
+      "probe": {
+        "count": {}
+      },
+      "equals": 0
+    }
+  ]
+}

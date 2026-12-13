@@ -1,0 +1,171 @@
+{
+  "name": "Gate C - AGV1 & AGV2 Physical Pick, Lift, Delivery, Second Trip & Dispatch",
+  "duration": 55,
+  "inputs": [
+    {
+      "at": 1,
+      "tag": "ReqInbound",
+      "value": true
+    },
+    {
+      "at": 1.3,
+      "tag": "ReqInbound",
+      "value": false
+    },
+    {
+      "at": 1,
+      "tag": "ReqOutbound",
+      "value": true
+    },
+    {
+      "at": 1.3,
+      "tag": "ReqOutbound",
+      "value": false
+    },
+    {
+      "at": 24,
+      "tag": "ClearInbound",
+      "value": true
+    },
+    {
+      "at": 28,
+      "tag": "ClearInbound",
+      "value": false
+    },
+    {
+      "at": 29,
+      "tag": "ReqInbound",
+      "value": true
+    },
+    {
+      "at": 29.3,
+      "tag": "ReqInbound",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "at": 0.5,
+      "tag": "AGV1AtHome",
+      "equals": true
+    },
+    {
+      "at": 0.5,
+      "probe": {
+        "pose": {
+          "part": "agv_1",
+          "axis": "z"
+        }
+      },
+      "near": 4.5,
+      "tolerance": 0.1
+    },
+    {
+      "eventually": true,
+      "from": 2,
+      "until": 22,
+      "probe": {
+        "count": {
+          "product": "team07.workpiece-raw",
+          "zone": {
+            "min": [
+              -17.5,
+              1.045,
+              -6.5
+            ],
+            "max": [
+              -9,
+              1.35,
+              1
+            ]
+          }
+        }
+      },
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 5,
+      "until": 23,
+      "tag": "AGV1Trips",
+      "equals": 1
+    },
+    {
+      "at": 23.5,
+      "tag": "PE_In",
+      "equals": true
+    },
+    {
+      "at": 23.5,
+      "probe": {
+        "count": {
+          "product": "team07.workpiece-raw",
+          "zone": {
+            "min": [
+              -11,
+              0.8,
+              -0.7
+            ],
+            "max": [
+              -9,
+              1.4,
+              0.7
+            ]
+          }
+        }
+      },
+      "equals": 1
+    },
+    {
+      "eventually": true,
+      "from": 30,
+      "until": 54,
+      "tag": "AGV1Trips",
+      "equals": 2
+    },
+    {
+      "eventually": true,
+      "from": 5,
+      "until": 28,
+      "tag": "AGV2Trips",
+      "equals": 1
+    },
+    {
+      "eventually": true,
+      "from": 8,
+      "until": 35,
+      "tag": "DispatchCount",
+      "equals": 1
+    },
+    {
+      "always": true,
+      "tag": "AGV1Fault",
+      "equals": false
+    },
+    {
+      "always": true,
+      "tag": "AGV2Fault",
+      "equals": false
+    },
+    {
+      "always": true,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              -20,
+              -1,
+              -15
+            ],
+            "max": [
+              20,
+              0.7,
+              15
+            ]
+          }
+        }
+      },
+      "equals": 0
+    }
+  ]
+}

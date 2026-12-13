@@ -1,0 +1,561 @@
+{
+  "version": 4,
+  "parts": [
+    {
+      "id": "conv_rec",
+      "name": "Receiving Staging Stand",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -16.5,
+        0.8,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.4,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvRec_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_rec",
+      "name": "PE_Rec",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        -16.4,
+        0.8150000000000001,
+        -6.117
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_Rec"
+      }
+    },
+    {
+      "id": "spawner_raw",
+      "name": "Raw Carrier Spawner",
+      "type": "part",
+      "packageId": "oip.box-spawner",
+      "position": [
+        -16.4,
+        1.215,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "boxesPerMinute": 60,
+        "fixedRate": true,
+        "product": "team07.workpiece-raw",
+        "productSettings": "",
+        "boxColor": "#ffffff",
+        "boxColors": "",
+        "mixAttribute": "",
+        "mixValues": "",
+        "randomColors": false,
+        "length": 0.6,
+        "width": 0.4,
+        "height": 0.4,
+        "randomSize": false,
+        "mass": 10,
+        "turn": 0,
+        "turnSpread": 0,
+        "disable": false,
+        "release": "enable",
+        "keepSpacing": false,
+        "conveyorId": "",
+        "runTag": "RawSpawnCmd",
+        "countTag": "RawSpawnedCount"
+      }
+    },
+    {
+      "id": "conv_in",
+      "name": "Inbound AGV Dock",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -10,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.8,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvIn_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_in",
+      "name": "PE_In",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        -9.65,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_In"
+      }
+    },
+    {
+      "id": "conv_in_takeaway",
+      "name": "Inbound Takeaway",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -8,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.8,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvInTake_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_in_take",
+      "name": "PE_InTake",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        -7.3,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_InTake"
+      }
+    },
+    {
+      "id": "agv_1",
+      "name": "AGV-01 Inbound",
+      "type": "part",
+      "packageId": "oip.agv",
+      "position": [
+        -13.75,
+        0,
+        4.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "driveSpeed": 2.4,
+        "turnSpeed": 120,
+        "liftSpeed": 1.5,
+        "maxLiftHeight": 2.5,
+        "forkSpread": 0.46,
+        "reverseRange": 3.5,
+        "commandTag": "AGV1_Cmd",
+        "executeTag": "AGV1_Exec",
+        "doneTag": "AGV1_Done",
+        "forkTag": "AGV1_Fork",
+        "waypoints": [
+          [
+            -13.75,
+            4.5,
+            90,
+            0
+          ],
+          [
+            -12.75,
+            -5.5,
+            180,
+            0.819
+          ],
+          [
+            -14.95,
+            -5.5,
+            180,
+            0.819
+          ],
+          [
+            -14.95,
+            -5.5,
+            180,
+            0.901
+          ],
+          [
+            -12.75,
+            -5.5,
+            180,
+            0.901
+          ],
+          [
+            -13.75,
+            0,
+            0,
+            0.901
+          ],
+          [
+            -11.55,
+            0,
+            0,
+            0.901
+          ],
+          [
+            -11.55,
+            0,
+            0,
+            0.845
+          ],
+          [
+            -13.75,
+            0,
+            0,
+            0.819
+          ]
+        ]
+      }
+    },
+    {
+      "id": "conv_out",
+      "name": "Outbound AGV Dock",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        7.6,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.8,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvOut_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_out",
+      "name": "PE_Out",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        8.12,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_Out"
+      }
+    },
+    {
+      "id": "spawner_out_test",
+      "name": "Commissioning Outbound Spawner",
+      "type": "part",
+      "packageId": "oip.box-spawner",
+      "position": [
+        7.55,
+        1.215,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "boxesPerMinute": 60,
+        "fixedRate": true,
+        "product": "team07.workpiece-machined",
+        "productSettings": "",
+        "boxColor": "#ffffff",
+        "boxColors": "",
+        "mixAttribute": "",
+        "mixValues": "",
+        "randomColors": false,
+        "length": 0.6,
+        "width": 0.4,
+        "height": 0.4,
+        "randomSize": false,
+        "mass": 10,
+        "turn": 0,
+        "turnSpread": 0,
+        "disable": false,
+        "release": "enable",
+        "keepSpacing": false,
+        "conveyorId": "",
+        "runTag": "OutSpawnCmd",
+        "countTag": "OutSpawnedCount"
+      }
+    },
+    {
+      "id": "conv_disp",
+      "name": "Finished Goods Dispatch Dock",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        15.2,
+        0.8,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 3.6,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.8,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvDisp_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_disp",
+      "name": "PE_Disp_Landed",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        14.3,
+        0.8150000000000001,
+        -6.117
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_Disp_Landed"
+      }
+    },
+    {
+      "id": "disp_gate",
+      "name": "Shipping Dispatch Gate",
+      "type": "part",
+      "packageId": "oip.despawner",
+      "position": [
+        17.4,
+        0.8,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.4,
+        "width": 1.4,
+        "height": 1.2,
+        "countOnly": "team07.workpiece-machined",
+        "showReadout": true,
+        "countTag": "DispatchCount",
+        "rateTag": "",
+        "cycleTag": "",
+        "blockTag": "DispBlock"
+      }
+    },
+    {
+      "id": "agv_2",
+      "name": "AGV-02 Outbound",
+      "type": "part",
+      "packageId": "oip.agv",
+      "position": [
+        11.35,
+        0,
+        4.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "driveSpeed": 2.4,
+        "turnSpeed": 120,
+        "liftSpeed": 1.5,
+        "maxLiftHeight": 2.5,
+        "forkSpread": 0.46,
+        "reverseRange": 3.5,
+        "commandTag": "AGV2_Cmd",
+        "executeTag": "AGV2_Exec",
+        "doneTag": "AGV2_Done",
+        "forkTag": "AGV2_Fork",
+        "waypoints": [
+          [
+            11.35,
+            4.5,
+            90,
+            0
+          ],
+          [
+            11.35,
+            0,
+            180,
+            0.819
+          ],
+          [
+            9,
+            0,
+            180,
+            0.819
+          ],
+          [
+            9,
+            0,
+            180,
+            0.901
+          ],
+          [
+            11.35,
+            0,
+            180,
+            0.901
+          ],
+          [
+            10.65,
+            -5.5,
+            0,
+            0.901
+          ],
+          [
+            12.85,
+            -5.5,
+            0,
+            0.901
+          ],
+          [
+            12.85,
+            -5.5,
+            0,
+            0.845
+          ],
+          [
+            10.65,
+            -5.5,
+            0,
+            0.819
+          ]
+        ]
+      }
+    }
+  ],
+  "units": "metric"
+}

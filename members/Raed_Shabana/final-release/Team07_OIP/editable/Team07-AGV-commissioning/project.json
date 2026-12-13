@@ -1,0 +1,25 @@
+{
+  "version": 7,
+  "name": "Team07-AGV-commissioning",
+  "packages": [
+    "parts/team07.workpiece-raw",
+    "parts/team07.workpiece-machined",
+    "parts/team07.actuator-cover",
+    "parts/oip.roller-conveyor",
+    "parts/oip.diffuse-sensor",
+    "parts/oip.box-spawner",
+    "parts/oip.agv",
+    "parts/oip.despawner",
+    "parts/oip.box"
+  ],
+  "scene": "scene.json",
+  "program": [
+    "plc/FB_AgvMission.st",
+    "plc/Main.st"
+  ],
+  "stScanMs": 20,
+  "tests": [
+    "tests/Gate_C_-_AGV1___AGV2_Physical_Pick__Lift__Delivery__Second_Trip___Dispatch.test.json",
+    "tests/Gate_C_-_AGV_Idle_No-Demand_Hold.test.json"
+  ]
+}

@@ -50,3 +50,11 @@
 Example result (machine_fault run): M1 = 66.7%, M2 = 86.7%.
 M2 is busier, so M2 is probably the bottleneck: jobs wait for it.
 
+**Downtime**
+- Plain meaning: how long a machine is not working because of a fault.
+- Formula: fault end minute − fault start minute, added up per machine.
+- Unit: minutes.
+- Unfinished fault: if a fault is still going at minute 480, it counts until 480. Overlapping faults are not counted twice.
+
+Example result (machine_fault run): M2 = 60 min, M1 = 0 min.
+

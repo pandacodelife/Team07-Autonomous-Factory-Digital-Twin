@@ -80,3 +80,32 @@ The run also gives: horizon_min (480), time unit = minute.
 | WIP | job_arrived and job_completed |
 | Machine utilization / Worker use | operation_started, operation_finished, operation_paused and operation_resumed |
 | Downtime | fault_started and fault_ended |
+
+## Reference case (hand calculated)
+
+Shift length = 20 minutes. Events (minute, event, job, machine):
+0 job_arrived J0001
+0 queue_entered J0001 M1
+0 operation_started J0001 M1
+4 operation_finished J0001 M1
+4 queue_entered J0001 M2
+4 operation_started J0001 M2
+6 job_arrived J0002
+6 queue_entered J0002 M1
+6 operation_started J0002 M1
+10 operation_finished J0001 M2
+10 operation_finished J0002 M1
+10 job_completed J0001
+10 queue_entered J0002 M2
+10 operation_started J0002 M2
+12 job_arrived J0003
+12 queue_entered J0003 M1
+12 operation_started J0003 M1
+16 operation_finished J0002 M2
+16 operation_finished J0003 M1
+16 job_completed J0002
+16 queue_entered J0003 M2
+16 operation_started J0003 M2
+18 job_arrived J0004
+18 queue_entered J0004 M1
+18 operation_started J0004 M1

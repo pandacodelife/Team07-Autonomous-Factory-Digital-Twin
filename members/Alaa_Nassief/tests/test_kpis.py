@@ -64,6 +64,11 @@ class HandCalculatedCaseTests(unittest.TestCase):
         self.assertAlmostEqual(self.k["utilization_percent"]["M1"], 70.0)
         self.assertAlmostEqual(self.k["utilization_percent"]["M2"], 80.0)
 
+    def test_utilization_of_available_time_without_faults(self):
+        # No downtime, so both utilization definitions give the same answer.
+        self.assertAlmostEqual(self.k["utilization_of_available_percent"]["M1"], 70.0)
+        self.assertAlmostEqual(self.k["utilization_of_available_percent"]["M2"], 80.0)
+
     def test_no_downtime(self):
         self.assertEqual(self.k["downtime_min"], {})
 
@@ -82,6 +87,10 @@ class CrossCheckWithRaedSimulationTests(unittest.TestCase):
         self.assertAlmostEqual(mine["mean_wait_min"], theirs["mean_wait_min"])
         self.assertAlmostEqual(mine["mean_wip"], theirs["mean_wip"])
         self.assertEqual(mine["downtime_min"], {"M2": 60})
+        # M2 was busy 416 min and broken 60 min: 416/480 = 86.7%, 416/(480-60) = 99.0%.
+        self.assertAlmostEqual(mine["utilization_percent"]["M2"], 416 / 480 * 100)
+        self.assertAlmostEqual(mine["utilization_of_available_percent"]["M2"], 416 / 420 * 100)
+        self.assertAlmostEqual(mine["utilization_of_available_percent"]["M1"], 320 / 480 * 100)
 
 
 if __name__ == "__main__":

@@ -57,5 +57,10 @@ def compute_kpis(events, horizon_min):
         "mean_wip": wip_minutes / horizon_min,
         "busy_min": busy,
         "utilization_percent": {m: v / horizon_min * 100 for m, v in busy.items()},
+        "utilization_of_available_percent": {
+            m: (v / (horizon_min - downtime.get(m, 0)) * 100
+                if horizon_min > downtime.get(m, 0) else None)
+            for m, v in busy.items()
+        },
         "downtime_min": downtime,
     }

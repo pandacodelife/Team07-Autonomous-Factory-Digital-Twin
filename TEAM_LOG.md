@@ -54,3 +54,14 @@
 - Next actions / owners: review the shared migration and complete final team submission.
 - Evidence: `20add98` through `f46512d`; application and shared verification; final technical report and presentation.
 - Open questions: full keyboard walkthrough, detailed native Live Link and timed desktop testing.
+
+## 2026-12-13 — Machine utilization definition
+
+- Date / participants: 2026-12-13, Alaa and Eymen
+- Topic: How to calculate machine utilization when a machine is broken
+- Research / options: Option 1: busy minutes ÷ 480. Option 2: busy minutes ÷ (480 − broken minutes). In the machine-fault run, M2 was busy 416 min and broken 60 min.
+- Decision / experiment: Eymen decided to report both. Results: M2 = 86.7% (option 1) and 99.0% (option 2).
+- Impact: Reporting both gives a clearer view of machine use. The first shows utilization across the full shift, while the second shows how much the machine was used when it was available. This may affect decisions based on utilization, such as the 85% worker review flag.
+- Next actions / owners: Alaa will keep both values in the KPI calculator and report them. The team should check which value the decision engine needs.
+- Evidence: members/Alaa_Nassief/src/kpis.py and members/Alaa_Nassief/tests/test_kpis.py
+- Open questions: Which utilization value does the decision engine use: total-time utilization or available-time utilization?

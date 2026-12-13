@@ -1,0 +1,52 @@
+# A1 notes
+
+## Terms
+
+1. Job: A job is an order that needs to be made in the factory. For example, J0002 is one job that goes through two machines.
+
+2. Event: An event is something that happens during the process, and it has a specific time. For example, at minute 4, J0001 finished working on M1.
+
+3. Queue: A queue is where jobs wait until a machine is free to work on them.
+
+4. Cycle time: Cycle time is how long a job takes from the moment it arrives until it is completely finished, including the time it spends waiting.
+
+5. Waiting time: Waiting time is the total time a job spends waiting in the queues of both machines before it gets processed.
+
+6. Throughput: Throughput is how many jobs the factory finishes in a certain time. In my machine-fault scenario, the factory finished 69 jobs in 480 minutes, which is about 8.6 jobs per hour.
+
+## KPI cards
+
+**Throughput**
+- Plain meaning: how many jobs the factory finishes per hour
+- Formula: jobs completed by minute 480 ÷ 480 × 60
+- Unit: jobs per hour
+- Unfinished jobs: not counted, reported separately
+
+**Cycle time**
+- Plain meaning: how long a job takes from the moment it arrives until it is completely finished, including waiting time.
+- Formula: finish minute − arrival minute, then calculate the average over all completed jobs.
+- Unit: minutes.
+- Unfinished jobs: not counted because they don't have a finish minute.
+
+**Waiting time**
+- Plain meaning: the total time a job spends waiting in the queues of both machines before being processed.
+- Formula: for each machine, operation_started minute − queue_entered minute. Add both waiting times, then calculate the average over completed jobs.
+- Unit: minutes.
+- Unfinished jobs: not in the average, reported separately.
+
+**WIP (time-weighted average)**
+- Plain meaning: the average number of jobs inside the factory during the whole shift.
+- Formula: for every job, (finish minute, or 480 if unfinished) − arrival minute. Add all of these up, then divide by 480 minutes.
+- Unit: jobs.
+- Unfinished jobs: counted until minute 480, then reported separately.
+
+**Machine utilization**
+- Plain meaning: how much of the shift a machine spends working.
+- Formula: busy minutes ÷ 480 × 100.
+- Unit: percent (%).
+- Unfinished jobs: a job still being worked on at minute 480 counts as busy until minute 480.
+- To confirm with Eymen: should the 480 minutes exclude the time a machine is broken?
+
+Example result (machine_fault run): M1 = 66.7%, M2 = 86.7%.
+M2 is busier, so M2 is probably the bottleneck: jobs wait for it.
+

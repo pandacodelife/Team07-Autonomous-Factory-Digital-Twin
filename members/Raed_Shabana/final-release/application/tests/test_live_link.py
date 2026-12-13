@@ -1,0 +1,121 @@
+"""Genuine OIP Live Link v1 Client Tests using a Local Mock HTTP/SSE Server."""
+from __future__ import annotations
+
+import json
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
+
+from backend.live_link import OipLiveLinkClient
+
+
+def _start_mock_oip(expected_token: str = "test-secret-token"):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, format, *args):
+            pass
+
+        def _auth_ok(self) -> bool:
+            return self.headers.get("Authorization") == f"Bearer {expected_token}"
+
+        def do_GET(self):
+            if not self._auth_ok():
+                self.send_response(401)
+                self.end_headers()
+                return
+            if self.path == "/v1/hello":
+                body = json.dumps({
+                    "simulator": "OIP-Mock",
+                    "version": "0.9.0-mock",
+                    "program_id": "PRG-TEAM07",
+                    "source_hash": "abc123def456",
+                    "permissions": ["read", "write", "control"],
+                }).encode()
+            elif self.path == "/v1/variables":
+                body = json.dumps({
+                    "variables": [
+                        {"name": "SimTimeMin", "type": "REAL"},
+                        {"name": "Jobs_Completed", "type": "DINT"},
+                    ]
+                }).encode()
+            else:
+                self.send_response(404)
+                self.end_headers()
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_POST(self):
+            if not self._auth_ok():
+                self.send_response(401)
+                self.end_headers()
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(length) if length else b"{}"
+            if self.path == "/v1/stream":
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                msg = json.dumps({"type": "values", "values": {"SimTimeMin": 12.5, "Jobs_Completed": 2}})
+                self.wfile.write(f"data: {msg}\n\n".encode())
+                self.wfile.flush()
+                time.sleep(0.2)
+                return
+            if self.path in ("/v1/write", "/v1/control"):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True, "echo": json.loads(raw.decode())}).encode())
+                return
+            self.send_response(404)
+            self.end_headers()
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    return srv, f"http://127.0.0.1:{port}"
+
+
+def test_live_link_rejects_non_loopback():
+    with pytest.raises(ValueError):
+        OipLiveLinkClient(base_url="http://192.168.1.50:5190")
+
+
+def test_live_link_auth_stream_write_and_disconnect():
+    srv, url = _start_mock_oip("valid-token")
+    try:
+        # Bad token -> rejected honestly
+        bad = OipLiveLinkClient(base_url=url)
+        bad.configure(token="wrong-token")
+        st_bad = bad.connect()
+        assert st_bad["connected"] is False
+        assert "401" in st_bad["last_error"]
+
+        # Good token -> hello + variables + SSE stream
+        ok = OipLiveLinkClient(base_url=url, stale_after_sec=5.0)
+        ok.configure(token="valid-token")
+        st_ok = ok.connect()
+        assert st_ok["connected"] is True
+        assert st_ok["program_id"] == "PRG-TEAM07"
+        assert st_ok["variable_count"] == 2
+        time.sleep(0.15)
+        st_after = ok.status()
+        assert st_after["snapshot"].get("SimTimeMin") == 12.5
+        assert st_after["snapshot"].get("Jobs_Completed") == 2
+
+        # Allowlisted write succeeds; non-allowlisted tag blocked
+        w_ok = ok.write_tags({"Cmd_Start": True})
+        assert w_ok["ok"] is True
+        w_bad = ok.write_tags({"Force_Physical_Relay": True})
+        assert w_bad["ok"] is False
+
+        ok.disconnect()
+        assert ok.status()["connected"] is False
+        assert ok.status()["snapshot"] == {}
+    finally:
+        srv.shutdown()
+        srv.server_close()

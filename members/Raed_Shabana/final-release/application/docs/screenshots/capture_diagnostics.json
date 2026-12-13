@@ -1,0 +1,33 @@
+{
+  "webgl2": {
+    "backend": "WebGL2",
+    "software": false,
+    "gpu_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "gpu_vendor": "Google Inc. (Google)",
+    "fps": 14,
+    "frame_ms": 5.1,
+    "frame_count": 28,
+    "static_triangles": 2898,
+    "dynamic_triangles": 1722,
+    "canvas_width": 1068,
+    "canvas_height": 535,
+    "quality": "balanced",
+    "errors": []
+  },
+  "software2d": {
+    "backend": "Software2D",
+    "software": true,
+    "gpu_renderer": "CPU Painter Fallback (2D Canvas)",
+    "gpu_vendor": "Software",
+    "fps": 10,
+    "frame_ms": 6.9,
+    "frame_count": 343,
+    "static_triangles": 2898,
+    "dynamic_triangles": 2064,
+    "canvas_width": 1068,
+    "canvas_height": 535,
+    "quality": "balanced",
+    "errors": []
+  },
+  "console_errors": []
+}

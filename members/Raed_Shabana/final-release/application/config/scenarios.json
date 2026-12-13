@@ -1,0 +1,26 @@
+{
+  "normal": {
+    "horizon_min": 480,
+    "arrival_interval_min": 6,
+    "m1_proc_min": 4,
+    "m2_proc_min": 6,
+    "policy": "FIFO"
+  },
+  "high_demand": {
+    "horizon_min": 480,
+    "arrival_interval_min": 4,
+    "m1_proc_min": 4,
+    "m2_proc_min": 6,
+    "policy": "FIFO"
+  },
+  "machine_fault": {
+    "horizon_min": 480,
+    "arrival_interval_min": 6,
+    "m1_proc_min": 4,
+    "m2_proc_min": 6,
+    "policy": "FIFO",
+    "fault_machine": "M2",
+    "fault_start_min": 124,
+    "fault_end_min": 184
+  }
+}

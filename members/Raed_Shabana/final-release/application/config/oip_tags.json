@@ -1,0 +1,28 @@
+{
+  "endpoint": "http://127.0.0.1:5190",
+  "read_tags": [
+    "Plant_State",
+    "SimWallSec",
+    "SimTimeMin",
+    "AGV_Step",
+    "AGV_Deliveries",
+    "M1_Step",
+    "M1_ElapsedSec",
+    "M2_Step",
+    "M2_ElapsedSec",
+    "M2_DowntimeSec",
+    "M2_FaultActive",
+    "FIFO_Occupancy",
+    "Orders_Released",
+    "Jobs_Completed",
+    "Alarm_Watchdog"
+  ],
+  "allowlisted_write_tags": [
+    "Cmd_Start",
+    "Cmd_Pause",
+    "Cmd_Resume",
+    "Cmd_Reset",
+    "Cmd_FaultInject_M2",
+    "Cmd_ScenarioId"
+  ]
+}

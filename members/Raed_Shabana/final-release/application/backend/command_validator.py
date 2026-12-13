@@ -1,0 +1,266 @@
+"""R4 & R8 Virtual Command Validation Gate with tamper-evident SHA-256 audit chain.
+
+Validates every virtual command before execution:
+- Command ID uniqueness (rejects duplicates)
+- Target allowlist (rejects unknown targets or physical industrial control endpoints)
+- Action allowlist (virtual simulation controls only; zero physical actuation paths)
+- State version freshness (rejects stale commands whose expected_state_version < current)
+- Command age (rejects expired commands older than max_age_sec)
+- Fault-state interlock (rejects production start/resume/speed-increase on a faulted asset)
+- Mode / connection check (rejects OIP_LIVE writes when Live Link is disconnected or stale)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+from dataclasses import dataclass, asdict
+from datetime import datetime, timezone
+from typing import Any
+
+ALLOWED_TARGETS = {"SIMULATION", "M1", "M2", "AGV1", "BUF1", "QC1", "DSP1", "RCV1"}
+ALLOWED_ACTIONS = {
+    "start",
+    "pause",
+    "resume",
+    "stop",
+    "reset",
+    "step",
+    "set_speed",
+    "set_scenario",
+    "set_mode",
+    "inject_fault",
+    "clear_fault",
+    "ack_alarm",
+}
+FORBIDDEN_PHYSICAL_ACTIONS = {
+    "plc_force_output",
+    "write_physical_coil",
+    "modbus_write",
+    "opcua_write_node",
+    "energize_actuator",
+    "bypass_safety_interlock",
+}
+
+
+@dataclass
+class CommandDecision:
+    command_id: str
+    target: str
+    action: str
+    accepted: bool
+    reason_code: str
+    reason: str
+    state_version_at_check: int
+    expected_state_version: int | None
+    mode: str
+    timestamp_utc: str
+    prev_hash: str
+    entry_hash: str
+    params: dict[str, Any]
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+class CommandValidator:
+    def __init__(self, max_age_sec: float = 30.0) -> None:
+        self.max_age_sec = max_age_sec
+        self._seen_ids: set[str] = set()
+        self._audit_head: str = "GENESIS"
+        self._history: list[CommandDecision] = []
+
+    def reset_audit(self) -> None:
+        self._seen_ids.clear()
+        self._audit_head = "GENESIS"
+        self._history.clear()
+
+    def _record(
+        self,
+        command_id: str,
+        target: str,
+        action: str,
+        accepted: bool,
+        reason_code: str,
+        reason: str,
+        state_version: int,
+        expected_version: int | None,
+        mode: str,
+        params: dict[str, Any],
+    ) -> CommandDecision:
+        ts = datetime.now(timezone.utc).isoformat()
+        payload = {
+            "command_id": command_id,
+            "target": target,
+            "action": action,
+            "accepted": accepted,
+            "reason_code": reason_code,
+            "state_version": state_version,
+            "expected_version": expected_version,
+            "mode": mode,
+            "timestamp_utc": ts,
+            "prev_hash": self._audit_head,
+        }
+        entry_hash = hashlib.sha256(
+            json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        decision = CommandDecision(
+            command_id=command_id,
+            target=target,
+            action=action,
+            accepted=accepted,
+            reason_code=reason_code,
+            reason=reason,
+            state_version_at_check=state_version,
+            expected_state_version=expected_version,
+            mode=mode,
+            timestamp_utc=ts,
+            prev_hash=self._audit_head,
+            entry_hash=entry_hash,
+            params=params,
+        )
+        self._audit_head = entry_hash
+        self._history.append(decision)
+        if len(self._history) > 500:
+            self._history = self._history[-500:]
+        return decision
+
+    def validate(
+        self,
+        *,
+        command_id: str,
+        target: str,
+        action: str,
+        current_state_version: int,
+        expected_state_version: int | None,
+        mode: str,
+        sim_state: str,
+        equipment_states: dict[str, str],
+        oip_connected: bool = False,
+        issued_at_epoch: float | None = None,
+        params: dict[str, Any] | None = None,
+    ) -> CommandDecision:
+        params = dict(params or {})
+        cid = str(command_id or "").strip()
+        tgt = str(target or "").strip().upper()
+        act = str(action or "").strip().lower()
+
+        if not cid or len(cid) > 64:
+            return self._record(
+                cid or "MISSING", tgt, act, False, "INVALID_COMMAND_ID",
+                "Command ID is required and must be <= 64 characters.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
+        if cid in self._seen_ids:
+            return self._record(
+                cid, tgt, act, False, "DUPLICATE_COMMAND",
+                f"Duplicate command_id '{cid}' rejected to prevent replay.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
+        if act in FORBIDDEN_PHYSICAL_ACTIONS or params.get("physical_actuation") is True:
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "PHYSICAL_CONTROL_FORBIDDEN",
+                f"Action '{act}' violates R8 virtual-only boundary (zero physical industrial control paths).",
+                current_state_version, expected_state_version, mode, params,
+            )
+
+        if tgt not in ALLOWED_TARGETS:
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "UNKNOWN_TARGET",
+                f"Target '{tgt}' is not in the virtual asset allowlist.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
+        if act not in ALLOWED_ACTIONS:
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "DISALLOWED_ACTION",
+                f"Action '{act}' is not in the permitted virtual action allowlist.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
+        if issued_at_epoch is not None:
+            age = time.time() - float(issued_at_epoch)
+            if age > self.max_age_sec:
+                self._seen_ids.add(cid)
+                return self._record(
+                    cid, tgt, act, False, "EXPIRED_COMMAND",
+                    f"Command age {age:.1f}s exceeds {self.max_age_sec:.0f}s freshness window.",
+                    current_state_version, expected_state_version, mode, params,
+                )
+
+        if expected_state_version is not None and int(expected_state_version) < int(current_state_version):
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "STALE_STATE_VERSION",
+                f"Stale command: expected state_version={expected_state_version} < current={current_state_version}.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
+        # Fault-state interlock: block start/resume/set_speed on a faulted target or when system is FAULTED
+        target_state = equipment_states.get(tgt, "")
+        is_faulted = (target_state == "FAULTED") or (tgt == "SIMULATION" and sim_state == "FAULTED")
+        if is_faulted and act in {"start", "resume", "set_speed"}:
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "FAULT_STATE_INTERLOCK",
+                f"Action '{act}' rejected while '{tgt}' is FAULTED. Clear/recover fault before resuming.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
+        # Live Link guard: never accept live OIP actuation when disconnected
+        if mode == "OIP_LIVE" and act not in {"set_mode", "set_scenario"} and not oip_connected:
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "OIP_DISCONNECTED",
+                "OIP Live Link is disconnected; virtual command blocked rather than fabricating live execution.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
+        # Parameter sanity checks
+        if act == "set_speed":
+            spd = params.get("speed")
+            if not isinstance(spd, (int, float)) or not (0.25 <= float(spd) <= 60.0):
+                self._seen_ids.add(cid)
+                return self._record(
+                    cid, tgt, act, False, "INVALID_SPEED",
+                    "Speed multiplier must be between 0.25x and 60.0x.",
+                    current_state_version, expected_state_version, mode, params,
+                )
+
+        self._seen_ids.add(cid)
+        return self._record(
+            cid, tgt, act, True, "ACCEPTED",
+            f"Virtual command '{act}' on '{tgt}' validated and accepted.",
+            current_state_version, expected_state_version, mode, params,
+        )
+
+    def verify_chain(self) -> dict[str, Any]:
+        prev = "GENESIS"
+        for idx, dec in enumerate(self._history):
+            payload = {
+                "command_id": dec.command_id,
+                "target": dec.target,
+                "action": dec.action,
+                "accepted": dec.accepted,
+                "reason_code": dec.reason_code,
+                "state_version": dec.state_version_at_check,
+                "expected_version": dec.expected_state_version,
+                "mode": dec.mode,
+                "timestamp_utc": dec.timestamp_utc,
+                "prev_hash": prev,
+            }
+            expected = hashlib.sha256(
+                json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            ).hexdigest()
+            if dec.prev_hash != prev or dec.entry_hash != expected:
+                return {"valid": False, "checked": idx + 1, "head": self._audit_head}
+            prev = dec.entry_hash
+        return {"valid": True, "checked": len(self._history), "head": self._audit_head}
+
+    def history(self, limit: int = 50) -> list[dict[str, Any]]:
+        return [d.to_dict() for d in reversed(self._history[-limit:])]

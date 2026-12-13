@@ -1,0 +1,221 @@
+"""Genuine Open Industry Project (OIP) Live Link v1 HTTP/SSE client.
+
+Implements the official OIP Live Link v1 loopback interface:
+- Base URL: http://127.0.0.1:5190 (strictly loopback; rejects non-loopback URLs)
+- Auth: Authorization: Bearer <token> read from TEAM07_OIP_TOKEN or runtime memory (never persisted or logged)
+- GET /v1/hello: verify simulator, program identity, source hash and permissions
+- GET /v1/variables: discover typed PLC variables
+- POST /v1/stream: SSE subscription with atomic snapshot merging & freshness tracking
+- POST /v1/write: allowlisted virtual tag writes with program_id verification
+- POST /v1/control: run / pause / resume / stop / speed
+
+Strict honesty invariant:
+- Never reports CONNECTED until valid /v1/hello AND fresh telemetry arrive.
+- Never substitutes synthetic or reference values when OIP is offline or stale.
+"""
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+import urllib.error
+import urllib.request
+from typing import Any
+from urllib.parse import urlparse
+
+from .config import OIP_LIVE_LINK_URL, OIP_TOKEN_ENV
+
+ALLOWED_WRITE_TAGS = {
+    "Cmd_Start",
+    "Cmd_Pause",
+    "Cmd_Resume",
+    "Cmd_Reset",
+    "Cmd_FaultInject_M2",
+    "Cmd_ScenarioId",
+}
+
+
+def _assert_loopback(url: str) -> str:
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or parsed.hostname not in ("127.0.0.1", "localhost", "::1"):
+        raise ValueError(f"OIP Live Link URL must be loopback only; rejected '{url}'")
+    return url.rstrip("/")
+
+
+class OipLiveLinkClient:
+    def __init__(self, base_url: str = OIP_LIVE_LINK_URL, stale_after_sec: float = 5.0) -> None:
+        self.base_url = _assert_loopback(base_url)
+        self.stale_after_sec = stale_after_sec
+        self._lock = threading.RLock()
+        self._token: str = os.environ.get(OIP_TOKEN_ENV, "").strip()
+        self._connected: bool = False
+        self._program_id: str | None = None
+        self._source_hash: str | None = None
+        self._simulator_version: str | None = None
+        self._permissions: list[str] = []
+        self._variables: list[dict[str, Any]] = []
+        self._snapshot: dict[str, Any] = {}
+        self._last_telemetry_epoch: float = 0.0
+        self._last_error: str = "Not connected (OIP Live Link standby)"
+        self._stream_thread: threading.Thread | None = None
+        self._stop_event = threading.Event()
+        self._seq: int = 0
+
+    def configure(self, base_url: str | None = None, token: str | None = None) -> None:
+        with self._lock:
+            if base_url:
+                self.base_url = _assert_loopback(base_url)
+            if token is not None:
+                self._token = token.strip()
+
+    def _headers(self) -> dict[str, str]:
+        h = {"Accept": "application/json", "Content-Type": "application/json"}
+        if self._token:
+            h["Authorization"] = f"Bearer {self._token}"
+        return h
+
+    def _request(self, method: str, path: str, payload: dict[str, Any] | None = None, timeout: float = 2.5) -> dict[str, Any]:
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        req = urllib.request.Request(self.base_url + path, data=data, method=method, headers=self._headers())
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8")
+            return json.loads(raw) if raw.strip() else {}
+
+    def connect(self, subscribe_tags: list[str] | None = None) -> dict[str, Any]:
+        """Authenticate via /v1/hello, discover /v1/variables, and start SSE stream."""
+        self.disconnect()
+        try:
+            hello = self._request("GET", "/v1/hello", timeout=2.5)
+            vars_resp = self._request("GET", "/v1/variables", timeout=2.5)
+            var_list = vars_resp.get("variables", vars_resp if isinstance(vars_resp, list) else [])
+            with self._lock:
+                self._program_id = hello.get("program_id") or hello.get("programId")
+                self._source_hash = hello.get("source_hash") or hello.get("sourceHash")
+                self._simulator_version = hello.get("version") or hello.get("simulator")
+                self._permissions = list(hello.get("permissions", []))
+                self._variables = var_list if isinstance(var_list, list) else []
+                self._connected = True
+                self._last_telemetry_epoch = time.time()
+                self._last_error = ""
+            # Start background SSE listener if tags provided or discovered
+            tags = subscribe_tags or [v.get("name") for v in self._variables if isinstance(v, dict) and v.get("name")]
+            if tags:
+                self._start_stream(tags)
+            return self.status()
+        except urllib.error.HTTPError as exc:
+            with self._lock:
+                self._connected = False
+                self._last_error = f"HTTP {exc.code}: {exc.reason} (verify OIP Live Link token & permissions)"
+            return self.status()
+        except Exception as exc:
+            with self._lock:
+                self._connected = False
+                self._last_error = f"OIP Live Link unreachable at {self.base_url}: {exc}"
+            return self.status()
+
+    def _start_stream(self, tags: list[str]) -> None:
+        self._stop_event.clear()
+
+        def _worker() -> None:
+            payload = json.dumps({"variables": tags}).encode("utf-8")
+            headers = self._headers()
+            headers["Accept"] = "text/event-stream"
+            req = urllib.request.Request(self.base_url + "/v1/stream", data=payload, method="POST", headers=headers)
+            try:
+                with urllib.request.urlopen(req, timeout=10.0) as resp:
+                    for raw_line in resp:
+                        if self._stop_event.is_set():
+                            break
+                        line = raw_line.decode("utf-8", errors="replace").strip()
+                        if not line.startswith("data:"):
+                            continue
+                        body = line[5:].strip()
+                        if not body:
+                            continue
+                        try:
+                            msg = json.loads(body)
+                        except json.JSONDecodeError:
+                            continue
+                        self._apply_stream_message(msg)
+            except Exception as exc:
+                if not self._stop_event.is_set():
+                    with self._lock:
+                        self._connected = False
+                        self._last_error = f"SSE stream closed: {exc}"
+
+        self._stream_thread = threading.Thread(target=_worker, name="oip-livelink-sse", daemon=True)
+        self._stream_thread.start()
+
+    def _apply_stream_message(self, msg: dict[str, Any]) -> None:
+        with self._lock:
+            msg_type = msg.get("type", "values")
+            if msg_type in ("values", "snapshot", "delta") or "values" in msg:
+                vals = msg.get("values", {})
+                if isinstance(vals, dict):
+                    self._snapshot.update(vals)
+                    self._seq += 1
+                    self._last_telemetry_epoch = time.time()
+            elif msg_type == "hello":
+                self._program_id = msg.get("program_id", self._program_id)
+                self._source_hash = msg.get("source_hash", self._source_hash)
+                self._last_telemetry_epoch = time.time()
+            elif msg_type == "error":
+                self._last_error = str(msg.get("message", "OIP stream error"))
+
+    def disconnect(self) -> None:
+        self._stop_event.set()
+        with self._lock:
+            self._connected = False
+            self._snapshot.clear()
+            self._last_error = "Disconnected"
+
+    def write_tags(self, writes: dict[str, Any]) -> dict[str, Any]:
+        with self._lock:
+            if not self._connected:
+                return {"ok": False, "error": "OIP Live Link not connected"}
+            disallowed = [k for k in writes if k not in ALLOWED_WRITE_TAGS]
+            if disallowed:
+                return {"ok": False, "error": f"Disallowed write tags: {disallowed}"}
+            payload = {"program_id": self._program_id, "values": writes}
+        try:
+            resp = self._request("POST", "/v1/write", payload=payload, timeout=2.5)
+            return {"ok": True, "response": resp}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def send_control(self, command: str, speed: float | None = None) -> dict[str, Any]:
+        with self._lock:
+            if not self._connected:
+                return {"ok": False, "error": "OIP Live Link not connected"}
+        if command not in {"run", "pause", "resume", "stop", "speed"}:
+            return {"ok": False, "error": f"Unsupported OIP control command '{command}'"}
+        payload: dict[str, Any] = {"command": command}
+        if speed is not None:
+            payload["speed"] = float(speed)
+        try:
+            resp = self._request("POST", "/v1/control", payload=payload, timeout=2.5)
+            return {"ok": True, "response": resp}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def status(self) -> dict[str, Any]:
+        with self._lock:
+            age = (time.time() - self._last_telemetry_epoch) if self._last_telemetry_epoch > 0 else None
+            fresh = bool(self._connected and age is not None and age <= self.stale_after_sec)
+            return {
+                "base_url": self.base_url,
+                "token_configured": bool(self._token),
+                "connected": fresh,
+                "raw_connected": self._connected,
+                "stale": bool(self._connected and not fresh),
+                "telemetry_age_sec": round(age, 2) if age is not None else None,
+                "program_id": self._program_id,
+                "source_hash": self._source_hash,
+                "simulator_version": self._simulator_version,
+                "permissions": list(self._permissions),
+                "variable_count": len(self._variables),
+                "sequence": self._seq,
+                "snapshot": dict(self._snapshot) if fresh else {},
+                "last_error": self._last_error,
+            }

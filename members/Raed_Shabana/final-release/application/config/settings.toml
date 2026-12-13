@@ -1,0 +1,19 @@
+# TEAM07 Autonomous Factory Digital Twin — Configuration (Loopback-only, R8 compliant)
+[server]
+host = "127.0.0.1"
+port = 8000
+
+[simulation]
+default_mode = "REFERENCE"
+default_scenario = "normal"
+default_seed = 42
+shift_duration_min = 480.0
+m1_proc_min = 4.0
+m2_proc_min = 6.0
+worker_review_threshold_pct = 85.0
+
+[oip_live_link]
+base_url = "http://127.0.0.1:5190"
+token_env_var = "TEAM07_OIP_TOKEN"
+stale_after_sec = 5.0
+physical_control_enabled = false

@@ -1,0 +1,23 @@
+{
+  "worker_review_threshold_pct": 85.0,
+  "workers": [
+    {
+      "id": "W1",
+      "name": "Operator W1 (M1 Prep)",
+      "station": "M1",
+      "available_min": 480.0
+    },
+    {
+      "id": "W2",
+      "name": "Operator W2 (M2 Assembly)",
+      "station": "M2",
+      "available_min": 480.0
+    },
+    {
+      "id": "W3",
+      "name": "Technician W3 (QC / Material)",
+      "station": "QC1",
+      "available_min": 480.0
+    }
+  ]
+}

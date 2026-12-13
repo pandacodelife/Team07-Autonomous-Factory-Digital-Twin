@@ -1,0 +1,26 @@
+{
+  "dataset_id": "beverage_bottling",
+  "title": "Industrial Production Time-Series Dataset from a Beverage Bottling Line",
+  "doi": "10.5281/zenodo.18146866",
+  "license": "CC BY 4.0",
+  "provenance": "Real 2022-2023 beverage bottling line; beverage units preserved (NOT Team07 motor/assembly counts).",
+  "file_sha256": "0b1680dc522a74eb2f88e3e9881be44432eb73de2cd555084f5a8243923a359c",
+  "sheets": [
+    "processed_hourly",
+    "daily_operation_summary",
+    "hourly_operation_breakdown",
+    "downtime_event_log"
+  ],
+  "daily_rows": 59,
+  "hourly_rows": 265,
+  "summary_metrics": {
+    "total_monitored_hours": 226.09,
+    "total_operating_hours": 102.25,
+    "total_downtime_hours": 123.83,
+    "aggregate_efficiency_pct": 45.23,
+    "aggregate_downtime_fraction_pct": 54.77,
+    "mean_daily_gallons_per_hour": 412.16,
+    "total_bottles_produced": 60888
+  },
+  "processed_file": "data/processed/beverage_bottling_daily_normalized.csv"
+}

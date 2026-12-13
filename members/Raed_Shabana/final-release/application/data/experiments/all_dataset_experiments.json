@@ -1,0 +1,222 @@
+{
+  "mode": "DATASET_EXPERIMENT",
+  "provenance_notice": "External public research datasets kept strictly separate from Reference model outputs and OIP Live telemetry. No cross-dataset fabrication.",
+  "datasets": {
+    "ai4i_2020": {
+      "dataset_id": "ai4i_2020",
+      "title": "AI4I 2020 Predictive Maintenance Dataset",
+      "license": "CC BY 4.0",
+      "provenance": "UCI ML Repository (Matzka, 2020) \u2014 synthetic maintenance research benchmark; NOT OIP telemetry.",
+      "file_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+      "rows": 10000,
+      "columns": [
+        "UDI",
+        "Product ID",
+        "Type",
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]",
+        "Machine failure",
+        "TWF",
+        "HDF",
+        "PWF",
+        "OSF",
+        "RNF"
+      ],
+      "missing_values": {
+        "UDI": 0,
+        "Product ID": 0,
+        "Type": 0,
+        "Air temperature [K]": 0,
+        "Process temperature [K]": 0,
+        "Rotational speed [rpm]": 0,
+        "Torque [Nm]": 0,
+        "Tool wear [min]": 0,
+        "Machine failure": 0,
+        "TWF": 0,
+        "HDF": 0,
+        "PWF": 0,
+        "OSF": 0,
+        "RNF": 0
+      },
+      "class_balance": {
+        "failures": 339,
+        "healthy": 9661,
+        "failure_rate_pct": 3.39
+      },
+      "model_experiment": {
+        "model": "Class-weighted L2 Logistic Regression (NumPy)",
+        "seed": 42,
+        "split": "80/20 stratified holdout",
+        "features_used": [
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]",
+          "Type_L",
+          "Type_M"
+        ],
+        "excluded_leakage_columns": [
+          "UDI",
+          "Product ID",
+          "TWF",
+          "HDF",
+          "PWF",
+          "OSF",
+          "RNF"
+        ],
+        "decision_threshold": 0.7,
+        "precision": 0.255,
+        "recall": 0.5588,
+        "f1": 0.3502,
+        "pr_auc": 0.3436,
+        "confusion_matrix": {
+          "tp": 38,
+          "fp": 111,
+          "tn": 1822,
+          "fn": 30
+        }
+      },
+      "processed_file": "data/processed/ai4i_2020_normalized.csv"
+    },
+    "beverage_bottling": {
+      "dataset_id": "beverage_bottling",
+      "title": "Industrial Production Time-Series Dataset from a Beverage Bottling Line",
+      "doi": "10.5281/zenodo.18146866",
+      "license": "CC BY 4.0",
+      "provenance": "Real 2022-2023 beverage bottling line; beverage units preserved (NOT Team07 motor/assembly counts).",
+      "file_sha256": "0b1680dc522a74eb2f88e3e9881be44432eb73de2cd555084f5a8243923a359c",
+      "sheets": [
+        "processed_hourly",
+        "daily_operation_summary",
+        "hourly_operation_breakdown",
+        "downtime_event_log"
+      ],
+      "daily_rows": 59,
+      "hourly_rows": 265,
+      "summary_metrics": {
+        "total_monitored_hours": 226.09,
+        "total_operating_hours": 102.25,
+        "total_downtime_hours": 123.83,
+        "aggregate_efficiency_pct": 45.23,
+        "aggregate_downtime_fraction_pct": 54.77,
+        "mean_daily_gallons_per_hour": 412.16,
+        "total_bottles_produced": 60888
+      },
+      "processed_file": "data/processed/beverage_bottling_daily_normalized.csv"
+    },
+    "workers_assembly": {
+      "dataset_id": "workers_assembly",
+      "title": "Dataset of Workers Operation Durations in Assembly Tasks",
+      "doi": "10.5281/zenodo.15340717",
+      "license": "CC BY 4.0",
+      "provenance": "External appliance assembly study (anonymous workstation IDs CW1-4, MW1-4); NOT Team07 worker measurements.",
+      "file_count": 8,
+      "total_valid_cycles": 1819,
+      "file_sha256": {
+        "CW1.csv": "5636da73cbdb39d800440026b5c58ebb58e4c80b6479f83366b5f9ec2fa4c03f",
+        "CW2.csv": "6e201c88d2b189ca0598c1f09ab22fb130de13f0e93fe98ca715cd5030a12308",
+        "CW3.csv": "432afb4d1e948c7ff9b3cdd8c993c653a066423338707e4b38ba530680a67b72",
+        "CW4.csv": "96ed11e5c9cf1f51bf1c202404a55349fb4b045acae33d99685d47cdf5543f7d",
+        "MW1.csv": "596d5337da3f59ec8d078d871fc43f8948a7229fd601b45417e21b8ab611b6e1",
+        "MW2.csv": "7f830b1878a3906805f60ed679cecafe0f2ac312cdef832178cfd4109c605e04",
+        "MW3.csv": "b96c9f6fa7c6b4a6d8442c689f85222a00c145f9545b4a9b5ce7b930975ec972",
+        "MW4.csv": "6ddcd4f17f1d504730f200abbbe5e778d52e05f3beafef5d2302545fca190c7d"
+      },
+      "workstation_summary": [
+        {
+          "workstation_id": "CW1",
+          "type": "collaborative",
+          "valid_cycles": 196,
+          "mean_duration_min": 1.728,
+          "median_duration_min": 1.642,
+          "p90_duration_min": 2.092,
+          "std_duration_min": 0.275,
+          "shift_240_task_utilization_pct": 86.42,
+          "shift_240_task_review_flag": true
+        },
+        {
+          "workstation_id": "CW2",
+          "type": "collaborative",
+          "valid_cycles": 286,
+          "mean_duration_min": 1.669,
+          "median_duration_min": 1.633,
+          "p90_duration_min": 1.817,
+          "std_duration_min": 0.145,
+          "shift_240_task_utilization_pct": 83.44,
+          "shift_240_task_review_flag": false
+        },
+        {
+          "workstation_id": "CW3",
+          "type": "collaborative",
+          "valid_cycles": 240,
+          "mean_duration_min": 1.83,
+          "median_duration_min": 1.7,
+          "p90_duration_min": 2.337,
+          "std_duration_min": 0.371,
+          "shift_240_task_utilization_pct": 91.48,
+          "shift_240_task_review_flag": true
+        },
+        {
+          "workstation_id": "CW4",
+          "type": "collaborative",
+          "valid_cycles": 184,
+          "mean_duration_min": 1.828,
+          "median_duration_min": 1.725,
+          "p90_duration_min": 2.207,
+          "std_duration_min": 0.344,
+          "shift_240_task_utilization_pct": 91.38,
+          "shift_240_task_review_flag": true
+        },
+        {
+          "workstation_id": "MW1",
+          "type": "manual",
+          "valid_cycles": 283,
+          "mean_duration_min": 0.999,
+          "median_duration_min": 1.0,
+          "p90_duration_min": 1.3,
+          "std_duration_min": 0.374,
+          "shift_240_task_utilization_pct": 49.94,
+          "shift_240_task_review_flag": false
+        },
+        {
+          "workstation_id": "MW2",
+          "type": "manual",
+          "valid_cycles": 198,
+          "mean_duration_min": 0.891,
+          "median_duration_min": 0.833,
+          "p90_duration_min": 1.277,
+          "std_duration_min": 0.266,
+          "shift_240_task_utilization_pct": 44.57,
+          "shift_240_task_review_flag": false
+        },
+        {
+          "workstation_id": "MW3",
+          "type": "manual",
+          "valid_cycles": 220,
+          "mean_duration_min": 1.081,
+          "median_duration_min": 1.033,
+          "p90_duration_min": 1.45,
+          "std_duration_min": 0.306,
+          "shift_240_task_utilization_pct": 54.06,
+          "shift_240_task_review_flag": false
+        },
+        {
+          "workstation_id": "MW4",
+          "type": "manual",
+          "valid_cycles": 212,
+          "mean_duration_min": 0.575,
+          "median_duration_min": 0.458,
+          "p90_duration_min": 1.08,
+          "std_duration_min": 0.302,
+          "shift_240_task_utilization_pct": 28.77,
+          "shift_240_task_review_flag": false
+        }
+      ],
+      "processed_file": "data/processed/workers_assembly_normalized.csv"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "dataset_id": "ai4i_2020",
+  "title": "AI4I 2020 Predictive Maintenance Dataset",
+  "license": "CC BY 4.0",
+  "provenance": "UCI ML Repository (Matzka, 2020) \u2014 synthetic maintenance research benchmark; NOT OIP telemetry.",
+  "file_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "rows": 10000,
+  "columns": [
+    "UDI",
+    "Product ID",
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "missing_values": {
+    "UDI": 0,
+    "Product ID": 0,
+    "Type": 0,
+    "Air temperature [K]": 0,
+    "Process temperature [K]": 0,
+    "Rotational speed [rpm]": 0,
+    "Torque [Nm]": 0,
+    "Tool wear [min]": 0,
+    "Machine failure": 0,
+    "TWF": 0,
+    "HDF": 0,
+    "PWF": 0,
+    "OSF": 0,
+    "RNF": 0
+  },
+  "class_balance": {
+    "failures": 339,
+    "healthy": 9661,
+    "failure_rate_pct": 3.39
+  },
+  "model_experiment": {
+    "model": "Class-weighted L2 Logistic Regression (NumPy)",
+    "seed": 42,
+    "split": "80/20 stratified holdout",
+    "features_used": [
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]",
+      "Type_L",
+      "Type_M"
+    ],
+    "excluded_leakage_columns": [
+      "UDI",
+      "Product ID",
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ],
+    "decision_threshold": 0.7,
+    "precision": 0.255,
+    "recall": 0.5588,
+    "f1": 0.3502,
+    "pr_auc": 0.3436,
+    "confusion_matrix": {
+      "tp": 38,
+      "fp": 111,
+      "tn": 1822,
+      "fn": 30
+    }
+  },
+  "processed_file": "data/processed/ai4i_2020_normalized.csv"
+}

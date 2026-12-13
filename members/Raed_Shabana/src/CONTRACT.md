@@ -1,16 +1,22 @@
-# Initial simulation data contract (Raed R1)
+# Simulation data contracts
 
-Source: Assignment 2, section 6, two-machine reference example. Inputs are assumed, not factory measurements.
+## Original member prototype
 
-- `scenario_id`, `factory_id`, `horizon_min`, `seed`, `policy`, processing durations and arrival interval identify each scenario.
-- Time is integer minutes. Arrivals occur in `[0, horizon)`. Completions at the horizon count. FIFO, initially empty, one job per machine, unlimited queues.
-- The first model has two machines (M1 then M2). M2 has an optional single fault interval; interrupted processing will resume after repair. No workers, transport or stochastic arrivals in this reference model. The seed is retained for future stochastic extensions.
-- An event will contain `run_id`, `event_id`, `time_min`, `sequence`, `event_type`, `job_id`, `resource_id` and `state_version`. Job IDs are fictional. Each run ID is unique; identical runs may have different IDs but the event content and metrics should match.
-- Run results will include scenario metadata, events and final machine/queue state. The analytics interface is provisional until agreed with Alaa and Eymen.
+The original two-station model uses integer minutes, FIFO, an initially empty line and one job per machine. Arrivals occur before the horizon; completions at the horizon count. Scenario IDs: `normal`, `high_demand`, `machine_fault`. Seed, arrival jitter and dedicated workers are optional validated inputs.
 
-Run the initial input tests from the repository root using PowerShell:
+Events include `run_id`, `event_id`, `time_min`, `sequence`, `event_type`, `job_id`, `resource_id`, `state_version`. Run results contain `scenario`, `summary`, `state`, `events`. The API exposes saved runs, replay by minute and CSV/JSON exports. The dedicated operator review threshold is strictly greater than 85%.
 
-```powershell
-$env:PYTHONPATH = 'members/Raed_Shabana/src'
-python -m unittest discover -s members/Raed_Shabana/tests -v
-```
+## Final integrated release
+
+The release has a different API contract, exposed by `../../../src/backend/server.py` (relative to this file). `RuntimeManager` is the shared state authority for the browser and terminal clients. The reference model and native OIP mode are separate; disconnected OIP telemetry is not replaced by reference data.
+
+| Interface | Contract |
+|---|---|
+| `/api/health` | Status, mode, simulation state, version, physical-control flag |
+| `/api/state` | Current runtime snapshot, equipment and worker data |
+| `/api/scenarios` | Reference scenario definitions |
+| `/api/commands` | Virtual command, target, expected state version, parameters; accepted/rejected result |
+
+Time is measured in simulation minutes, with wall-clock timestamps separately identified. No physical machine control path is part of the project.
+
+See [architecture](../../../src/docs/ARCHITECTURE.md) and the final application's tests for exact field definitions.

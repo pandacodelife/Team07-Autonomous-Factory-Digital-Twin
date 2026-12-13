@@ -4,257 +4,151 @@
 
 ## Project overview
 
-The Autonomous Factory Digital Twin is a proposed software-only manufacturing decision-support system. It represents a small production line as a virtual factory, runs repeatable experiments, measures its performance, and recommends or validates changes to scheduling, maintenance and resource allocation. A dashboard connects the simulated factory, its data and the decision engine into a single application.
+The Autonomous Factory Digital Twin is a local software-only manufacturing decision-support system. It represents a factory with machines, queues, transport and virtual controls. The application supports production scenarios, monitoring, policy comparison and data export. Native Open Industry Project (OIP) scenes provide an interactive factory simulation alongside the mathematical reference model.
 
-The project addresses a practical industrial problem: a local machine breakdown, queue, staffing shortage or change in order volume may affect the entire line. An isolated machine dashboard cannot explain all of those interactions. A connected model allows the team to compare alternatives before implementing changes in a real factory.
+**Current state:** the final application and expanded OIP scenes are implemented. The reference model and native scene have separate results; neither is connected to physical equipment.
 
-**Current state:** design and development workspace. The application has not yet been implemented in this repository. All records in the four dataset files are empty starter structures, not measured or simulated results.
+![Factory dashboard](src/docs/screenshots/01_factory_3d_isometric_normal.png)
 
 ## Objectives and scope
 
-- Represent products, orders, machines, queues, shared workers and transport as interacting resources.
-- Model demand, processing times, machine breakdowns, repairs and resource contention.
-- Record state transitions, event history, run configurations and performance indicators.
-- Compare scheduling, maintenance and allocation policies under matched experimental conditions.
-- Provide interpretable recommendations and validate simulated control commands before applying them.
-- Present results, warnings and experiment comparisons in an interactive local dashboard.
-- Support reproducible experiments, independent industrial engineering calculations and incremental improvement.
-
-The initial design has no physical sensors, PLCs, actuators or production connection. It is a **digital-twin prototype** using simulated state and telemetry, not a verified operational twin synchronized with real equipment. The term autonomous refers to the proposed ability to make bounded, explainable decisions inside the virtual environment, not unrestricted AI control. Research, architecture, technologies and project direction remain open to team-led changes.
+- Compare normal demand, high demand and machine faults.
+- Record production flow, waiting time, work in progress, downtime and resource utilization.
+- Compare scheduling and maintenance policies across shared random seeds.
+- Validate and audit virtual commands before applying changes.
+- Provide browser and terminal monitoring, replay in the original prototype, and CSV/JSON exports.
+- Run locally on a laptop without custom hardware.
 
 ## Factory model
 
-The initial conceptual layout is a job-oriented production line. Eymen defines actual station capacities, routes, processing distributions and resource assumptions; the following is a candidate design, not a fixed specification.
-
 ```mermaid
 flowchart LR
-    O[Incoming orders] --> Q[Input buffer]
-    Q --> M1[Processing station]
-    M1 --> B[Intermediate buffer]
-    B --> M2[Assembly station]
-    M2 --> I[Inspection]
-    I --> F[Finished products]
-    W[Workers and transport] -. Shared resources .-> M1
-    W -. Shared resources .-> M2
+    R[Receiving] --> A[AGV transport]
+    A --> M1[M1 machining]
+    M1 --> B[FIFO buffer]
+    B --> M2[M2 assembly]
+    M2 --> Q[Quality control]
+    Q --> D[Dispatch]
+    Q --> X[Reject spur]
 ```
 
-| Entity | State and behavior |
-| --- | --- |
-| Order/job | ID, product type, release time, route, due date, priority, completion status |
-| Machine | ID, capability, capacity, idle/busy/blocked/fault/repair state, processing and downtime |
-| Buffer | Capacity, contents, entry and exit times, blocking and waiting |
-| Worker | Role, skills, availability, assigned work, busy duration |
-| Transport | Capacity, travel time, availability, pickup and delivery events |
-| Product route | Ordered operations, required resources, processing-time assumptions |
-| Failure/repair | Affected machine, triggering conditions, duration, recovery state |
-| Scenario | Demand, time horizon, resource limits, failure assumptions, seed and decision policy |
-
-An order arrives, waits for required resources, is processed according to its route, moves between stations and either completes or remains unfinished at the observation horizon. A breakdown may interrupt work or delay a queued job according to an explicitly chosen interruption policy. Finite buffers can block upstream stations. Workers and transport may constrain otherwise available machines. Optional energy estimates depend on documented power assumptions; they are not real energy measurements.
+The native scene additionally includes wrapping and rack storage. The mathematical reference model isolates the two-station production calculation, with M1 at 4 minutes per job and M2 at 6 minutes per job. A shift is 480 simulated minutes. Native full scenes include 129 scene components and 137 connected tags.
 
 ## System architecture
 
 ```mermaid
 flowchart LR
-    S[Scenario and factory data] --> F[Discrete-event simulation]
-    F --> E[State and event history]
-    E --> K[Analytics and KPIs]
-    K --> P[Scheduling and decision policies]
-    P --> V[Virtual command validation]
-    V --> F
-    E --> API[Backend API]
-    K --> API
-    API <--> D[Dashboard]
-    D --> V
-    E --> DB[Persistence and exports]
+    H[Browser HMI] <--> A[FastAPI]
+    T[Terminal HMI] <--> A
+    A <--> R[Runtime manager]
+    R <--> S[Reference simulation]
+    R <--> V[Virtual command validator]
+    R --> K[KPI and policy analysis]
+    R <--> D[(SQLite)]
+    R <--> L[Local OIP Live Link]
+    L <--> O[Native virtual factory]
 ```
-
-| Component | Planned functionality | Lead |
-| --- | --- | --- |
-| Factory specification | Process map, resource capacity, routing and assumptions | Eymen |
-| Simulation engine | Event clock, resource contention, job flow, failures and repairs | Raed |
-| State and data layer | Run IDs, event ordering, state snapshots, persistence and export | Raed |
-| Analytics engine | KPI calculation, comparisons and bottleneck indicators | Alaa |
-| Decision engine | Feasible scheduling and maintenance policies, candidate evaluation | Alaa |
-| Command validator | State/version checks, resource feasibility, accepted/rejected decision records | Alaa |
-| API and dashboard | Scenario selection, execution status, visualization, comparisons, exports | Raed |
-| Validation | Independent calculations, scenario realism, result interpretation | Eymen with both SE members |
 
 ### Simulation engine
 
-A discrete-event engine advances time to the next scheduled event rather than repeatedly updating every possible state. Candidate events include order arrival, queue entry, resource acquisition, operation start/end, transport, failure, repair and completion. SimPy offers process-based simulation and shared limited-capacity resources [1]. Reproducibility requires storing the input scenario, random seed, policy, observation horizon and code revision. Stable ordering for simultaneous events and explicit time units are part of the data contract.
+The reference engine tracks scenario timing, processing, queue waits, fault intervals, jobs and KPIs. OIP scenes implement a separate virtual factory with part behavior and virtual PLC logic. Mode selection is explicit; disconnected native telemetry is not silently replaced with reference values.
 
 ### Decision engine and autonomy
 
-The initial baseline may use FIFO. An alternative may use shortest processing time or due-date priority with deterministic tie-breaking. Both must respect route precedence, machine availability, worker qualifications and capacity. OR-Tools provides a reference for constrained job-shop scheduling [2]; a solver is optional until the baseline works.
-
-The proposed loop is observe state → calculate KPIs → generate a candidate decision → check feasibility and state version → apply only to the simulation → record outcome → reevaluate. A stale command, unavailable resource or incompatible machine state produces a rejection record rather than an untracked state change. The policy may abstain when no feasible improvement exists. Later experiments may investigate optimization or ML, but improvement claims require comparison with a baseline under controlled conditions.
+The analytics module compares FIFO/reactive maintenance with SPT/preventive maintenance using ten paired seeds. The runtime validates command identity, state version, target and virtual safety constraints, and records accepted and rejected commands. All decisions affect virtual equipment only.
 
 ### API and dashboard
 
-The following interfaces are proposed, not implemented endpoints.
-
-| Method and route | Intended result |
+| Method and route | Function |
 | --- | --- |
-| `GET /scenarios` | List available scenario definitions |
-| `POST /runs` | Start a run with scenario, seed and policy |
-| `GET /runs/{id}` | Return progress and run metadata |
-| `GET /runs/{id}/state` | Current machine/job/worker snapshot and version |
-| `GET /runs/{id}/events` | Ordered run event records |
-| `GET /runs/{id}/kpis` | Computed metrics with units and scope |
-| `POST /runs/{id}/commands` | Validate and record a virtual command |
-| `GET /runs/{id}/export` | Export experiment data |
-
-The dashboard is intended to show a factory flow view, machine status, queue sizes, order progress, worker workload, scenario controls, KPI cards, event history, decision outcomes and policy comparisons. A simple 2D interface is sufficient; 3D visualization is optional. UI data originates from shared state and analytics rather than independently generated numbers.
+| `GET /api/health` | Runtime status and virtual-only control flag |
+| `GET /api/scenarios` | Available reference scenarios |
+| `GET /api/state` | Current mode and runtime state |
+| `POST /api/commands` | Validated virtual action |
+| `GET /api/commands/history` | Command audit history |
+| `GET /api/history` | Stored state history |
+| `GET /api/events` | Runtime events |
+| `GET /api/analytics/reference` | Reference scenario calculations |
+| `GET /api/analytics/policy-comparison` | Paired policy experiment |
+| `GET /api/export/report.csv` | Reference KPI export |
+| `GET /api/export/report.json` | Full evidence export |
 
 ## Data architecture
 
-There are four actual JSON dataset files, each located inside a source-code directory. They are separate working data collections with a common concept of run identity, units and provenance; the shared file represents agreed integration data.
+`src/config/` holds input definitions. `src/data/` contains public benchmark data, provenance and experiment outputs. SQLite stores runtime histories and command decisions locally. `src/dataset.json` is the generated reference fixture catalog, not a collection of physical factory measurements.
 
-| Dataset | Intended contents |
-| --- | --- |
-| [Shared dataset](src/dataset.json) | Factory definitions, scenarios, runs, events, KPIs and decisions |
-| [Raed's dataset](members/Raed_Shabana/src/dataset.json) | Simulation events, state snapshots, API/dashboard test data |
-| [Alaa's dataset](members/Alaa_Nassief/src/dataset.json) | Metric definitions, experiments, decisions and analytics results |
-| [Eymen's dataset](members/Eymen_Deniz/src/dataset.json) | Process routes, capacities, worker assumptions, scenarios and validation calculations |
+### Shared record contracts
 
-### Proposed shared record contracts
-
-| Record | Fields |
-| --- | --- |
-| Factory | `factory_id`, `machines`, `buffers`, `workers`, `transport`, `routes` |
-| Scenario | `scenario_id`, `factory_id`, `horizon_min`, `seed`, `demand`, `failure_model`, `policy` |
-| Run | `run_id`, `scenario_id`, `seed`, `policy`, `code_revision`, `status` |
-| Event | `run_id`, `event_id`, `time_min`, `sequence`, `event_type`, `job_id`, `resource_id`, `state_version` |
-| KPI | `run_id`, `metric`, `value`, `unit`, `scope`, `definition_id` |
-| Decision | `run_id`, `decision_id`, `time_min`, `expected_state_version`, `action`, `status`, `reason` |
-
-Data validation covers unique IDs, valid entity references, nonnegative durations, capacity limits, consistent units, ordered event sequences and defined handling of missing values. Provenance distinguishes assumed inputs, synthetic/generated data, independent calculations and observed data. Large run histories may eventually use SQLite or CSV exports rather than growing one JSON file indefinitely. The dataset files are intentionally empty until the team adds data with a known origin.
+Scenario inputs identify time units, horizon, arrival interval, processing durations, fault conditions and seed. Runtime state includes mode, state version, machine/resource information and run identity. Commands include target, action, expected version and parameters. The original two-machine member API remains in `members/Raed_Shabana/src/` and has its own contract.
 
 ## Performance indicators
 
-Let T be the observation duration, C the number of jobs completed within that duration, and WIP(t) the number of released but unfinished jobs at time t. The proposed metrics are:
+| Scenario | Orders | Completed | Unfinished | Throughput (jobs/h) | Mean waiting (min) | Mean WIP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Normal | 80 | 79 | 1 | 9.875 | 0.00 | 1.66 |
+| High demand | 120 | 79 | 41 | 9.875 | 78.00 | 21.66 |
+| Machine fault | 80 | 69 | 11 | 8.625 | 42.61 | 8.39 |
 
-| Metric | Calculation / interpretation |
-| --- | --- |
-| Throughput | C / T, expressed in jobs per minute or converted to jobs per hour |
-| Queue waiting | Mean sum of queue waits per completed job; separately report unfinished jobs and their accrued waits |
-| Cycle time | Mean completion time minus release time for completed jobs |
-| Time-weighted WIP | Integral of WIP(t) over the horizon divided by T |
-| Machine utilization | Busy duration / eligible observation duration; capacity-weighted for parallel units |
-| Downtime | Total fault/repair duration within the horizon; avoid overlapping double counts |
-| Worker utilization | Assigned busy duration / available scheduled duration, per worker; undefined if availability is zero |
-| On-time completion | Jobs completed by due date / completed jobs with a due date; separately report overdue unfinished jobs |
-| Makespan | Last completion minus first release for a finite completed batch; incomplete batches reported separately |
-| Bottleneck indicator | Combined evidence from queue growth, utilization, blocking and response to capacity changes |
-
-The team agrees on horizon boundaries, warm-up, denominator conventions, unfinished work and units before comparing outputs. A worker review flag is a configurable threshold, not a diagnosis or a validated ergonomic limit. Little's law can serve as a consistency check when its assumptions and matching measurement scope are satisfied.
+The paired experiment changes mean completed jobs from 68.70 to 73.90 (+7.57%) and mean downtime from 36 to 22 minutes (−38.89%). These are simulated reference results. The native scene reports its own shift results separately.
 
 ## Experiments and validation
 
-| Experiment | Proposed acceptance evidence |
-| --- | --- |
-| Normal demand | Throughput, queue wait, WIP, resource utilization |
-| High demand | Queue and bottleneck changes relative to baseline |
-| Machine fault | Downtime, delay propagation and recovery |
-| Deterministic repeatability | Three identical runs with same settings and seed produce matching KPI values |
-| Policy comparison | At least ten paired seeds across two policies; report average output, downtime and variability |
-| Command validation | Valid, stale and fault-state actions; accepted or blocked outcomes and reasons |
-| Local usability | Select a scenario, execute it, view results and export |
-| Worker use | Per-worker utilization and documented review threshold |
+- 17 integrated application tests and 5 shared engineering checks passed in the reorganized development package.
+- Seven native scripted tests passed in the supplied OIP verification.
+- Windows operation was tested successfully by Raed.
+- Full keyboard evaluation, detailed native desktop Live Link and a timed native soak are not recorded.
 
-Validation includes tiny deterministic examples with hand-calculated outputs, unit tests for analytics and state transitions, integration tests linking API and simulation, and independent checks of industrial assumptions. Paired comparisons use matched exogenous input conditions and separate random streams where possible; seed equality alone may not guarantee matched disturbances if policy decisions change the order of random draws. Conclusions are conditional on model assumptions, not claims about a real factory. The acceptance criteria are initial project targets, not completed work.
+See [shared tests](tests/README.md), [application test evidence](src/docs/TEST_RESULTS.md) and [native verification](factory/engineering/VERIFICATION.md).
 
 ## Team and tasks
 
 ### [Raed Shabana](members/Raed_Shabana/README.md)
-**Software Engineering — Simulation, dashboard, data and system integration**
 
-| Task | Responsibility / result |
-| --- | --- |
-| R1 — Shared data model | Example scenario and event schemas with sample records. |
-| R2 — Factory simulation | Runnable simulation producing event history and machine states. |
-| R3 — Simulation data and event history | Persistent or exportable run data with unique IDs and scenario/seed metadata. |
-| R4 — Backend API | Local API with documented endpoints and error responses. |
-| R5 — Dashboard and visual interface | Browser dashboard connected to live simulation/API data. |
-| R6 — System integration | One end-to-end application flow with traceable run/state IDs. |
-| R7 — Testing and usability | Test suite and reproducible local demonstration. |
+Software Engineering: simulation data, API, dashboard, event history, exports and integration.
 
 ### [Alaa Nassief](members/Alaa_Nassief/README.md)
-**Software Engineering — Analytics, scheduling, decision intelligence and virtual control**
 
-| Task | Responsibility / result |
-| --- | --- |
-| A1 — KPI definitions and analytics inputs | Metric definitions, input schema and hand-calculated reference values. |
-| A2 — Analytics engine | Reusable KPI module and unit tests. |
-| A3 — Scheduling and maintenance rules | Two explainable decision policies with feasibility tests. |
-| A4 — Strategy comparison | Reproducible experiment data and comparison report. |
-| A5 — Virtual decision validation | Simulator-only command validator and decision event records. |
-| A6 — Analytics and control integration | Integrated analytics/decision interfaces and regression tests. |
-| A7 — Optimization and intelligent analysis | Optional tested improvement with baseline comparison. |
+Software Engineering: analytics, scheduling/maintenance decision rules and virtual command validation (assigned area).
 
 ### [Eymen Deniz](members/Eymen_Deniz/README.md)
-**Industrial Engineering — Factory process design, industrial modeling and independent validation**
 
-| Task | Responsibility / result |
-| --- | --- |
-| E1 — Factory process design | Process map and machine/worker/resource specification. |
-| E2 — Factory input data and capacity | Baseline scenario data and capacity calculations. |
-| E3 — Industrial KPI definitions | KPI specification and small worked numerical examples. |
-| E4 — Independent simulation validation | Spreadsheet or calculation sheet with expected versus actual values. |
-| E5 — Scenario design and experiments | Scenario configurations and experiment summary with assumptions and uncertainty. |
-| E6 — Bottlenecks and process improvements | Prioritized improvements supported by scenario results. |
-| E7 — Final validation and usability | Validation evidence and documented discrepancies or limitations. |
+Industrial Engineering: process design, resource assumptions, KPI calculations and engineering validation (assigned area).
 
-## Technology options
+The member folders preserve individual prototypes and records. The shared application is the integrated team deliverable.
 
-| Layer | Initial option | Reason |
-| --- | --- | --- |
-| Language | Python | Simulation, data processing and backend ecosystem |
-| Simulation | SimPy | Discrete events and limited-capacity resources |
-| Optimization | OR-Tools | Job precedence and resource constraints |
-| Backend | FastAPI | Typed HTTP APIs and validation |
-| Data | JSON, CSV, SQLite | Simple exchange formats and local persistence |
-| Analytics | Python, pandas | Aggregation, statistics and experiment comparisons |
-| Dashboard | HTML, CSS, JavaScript | Lightweight local browser interface |
-| Testing | pytest, independent calculations | Repeatability and verification |
+## Technology stack
 
-These are proposed starting choices, not fixed restrictions. The initial deliverable is a coherent local application with verified data flow; more advanced techniques are optional research directions.
+Python, FastAPI, Uvicorn, SQLite, HTML/CSS/JavaScript, Rich terminal UI and Open Industry Project. Node.js is used for renderer verification. The earlier C# Windows Forms client is retained as a reference prototype.
+
+## Run on Windows
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe src/team07.py serve
+```
+
+Open http://127.0.0.1:8000. In a second terminal, run `.venv\Scripts\python.exe src/team07.py terminal`. Node.js must be available to run the renderer tests. The native `.oip` files can be opened in the installed OIP runtime.
 
 ## Development direction
 
-The project starts with one understandable factory model and data contract, progresses to simulation and independent validation, integrates analytics and a dashboard, and then compares decision policies. Detailed responsibilities, task-specific skills, outputs, dependencies and learning resources are in the member READMEs. The [project plan](PROJECT.md) records the proposed milestones; the [team log](TEAM_LOG.md) records shared progress and decisions.
+The current deliverable supports reference-mode experiments and native factory scenarios. Future work includes stronger desktop Live Link validation, sustained native runtime measurements and a representative keyboard usability evaluation.
 
 ## Repository structure
 
-| Location | Contents |
-| --- | --- |
-| [src/](src/) | Shared integrated source and dataset file |
-| [members/Raed_Shabana/](members/Raed_Shabana/) | Raed's tasks, logs, checkpoint, source and dataset |
-| [members/Alaa_Nassief/](members/Alaa_Nassief/) | Alaa's tasks, logs, checkpoint, source and dataset |
-| [members/Eymen_Deniz/](members/Eymen_Deniz/) | Eymen's tasks, logs, checkpoint, source and dataset |
-| [tests/](tests/) | Shared validation and tests |
-| [PROJECT.md](PROJECT.md) | Project plan |
-| [TEAM_LOG.md](TEAM_LOG.md) | Team decisions and progress |
-
-Personal source folders contain individual prototypes and contributions. Integrated implementations and agreed data belong in the shared source folder. All source folders are currently ready for future code, not a runnable application.
+- [`src/`](src/README.md): shared application source, configuration, datasets and documentation.
+- [`factory/`](factory/engineering/README.md): native factory files and editable scenes.
+- [`tests/`](tests/README.md): shared automated tests.
+- [`members/`](members/): individual tasks, development records and earlier prototypes.
+- [`PROJECT.md`](PROJECT.md): requirements and project milestones.
+- [`TEAM_LOG.md`](TEAM_LOG.md): dated project records.
 
 ## Research and technical references
 
-| Reference | Relevance |
-| --- | --- |
-| [1] [SimPy documentation](https://simpy.readthedocs.io/en/stable/) and [shared resources](https://simpy.readthedocs.io/en/stable/simpy_intro/shared_resources.html) | Event simulation, queues and resource contention |
-| [2] [Google OR-Tools — The Job Shop Problem](https://developers.google.com/optimization/scheduling/job_shop) | Scheduling constraints and makespan optimization |
-| [3] Wooley, A., Silva, D. F., & Bitencourt, J. (2023). [When is a simulation a digital twin? A systematic literature review](https://doi.org/10.1016/j.mfglet.2023.08.014). Manufacturing Letters. | Distinguishing simulation from digital twinning |
-| [4] Ahmadi, A., Costa, F., & Portioli Staudacher, A. (2025). [Enhancing Labor Flexibility in Industry 5.0: Integrating Discrete Event Simulation and Digital Twin for Human-Centric Production Efficiency](https://doi.org/10.1016/j.ifacol.2025.09.219). IFAC-PapersOnLine. | Human resource flexibility and production efficiency |
-| [5] [NIST — Manufacturing Digital Twin Standards](https://www.nist.gov/publications/manufacturing-digital-twin-standards) | ISO 23247 framework context; not a claim of compliance |
-| [6] [NIST — Digital Twins for Advanced Manufacturing](https://www.nist.gov/programs-projects/digital-twins-advanced-manufacturing) | Verification, validation and uncertainty research |
-| [7] [Eclipse Sparkplug specification 3.0](https://sparkplug.eclipse.org/specification/version/3.0/) | Industrial state and message interoperability; conceptual reference |
-| [8] [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) | Backend API design |
-| [9] [SQLite documentation](https://sqlite.org/docs.html) | Local persistence |
-| [10] [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/) | Experiment design, statistics and variability |
-| [11] [Python tutorial](https://docs.python.org/3/tutorial/) | Programming fundamentals |
-| [12] [pandas documentation](https://pandas.pydata.org/docs/) | Tabular analytics |
-| [13] [pytest documentation](https://docs.pytest.org/en/stable/) | Automated software tests |
-| [14] [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web) | Browser UI and web development |
-
-The original proposal informs the problem, team roles and initial acceptance targets. External sources support the design; they do not establish that the proposed system has been implemented or validated.
+- [FastAPI documentation](https://fastapi.tiangolo.com/)
+- [SQLite documentation](https://sqlite.org/docs.html)
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- [Architecture](src/docs/ARCHITECTURE.md)
+- [Dataset sources and licenses](src/data/DATA_SOURCES.md)
+- [Native engineering evidence](factory/engineering/VERIFICATION.md)

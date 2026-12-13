@@ -22,3 +22,7 @@
 - **WebGL2 Renderer:** `PASS` (`ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`, `19 FPS`, `0.5 ms` frame time).
 - **Software2D Fallback:** `PASS` (`12 FPS`, `30.6 ms`, zero floor-sorting artifacts).
 - **R4/R8 Live UI Rejection Proof:** Confirmed `PHYSICAL_CONTROL_FORBIDDEN`, `STALE_STATE_VERSION`, and `FAULT_STATE_INTERLOCK` rejections live in the Academic R4 Audit Chain table.
+
+## Shared repository verification — 13 December 2026
+
+The reorganized source tree passed all 22 tests (17 application tests and five shared tests) on Linux. The current command is `python -m pytest -q` from the repository root. The prior native and browser measurements above are historical release evidence. Windows operation was reported successful by Raed; detailed native desktop soak and Live Link logs are not available.

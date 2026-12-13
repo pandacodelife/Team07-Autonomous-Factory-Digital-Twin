@@ -1,65 +1,61 @@
 # Project plan
 
-**Status:** Proposed.
+**Status:** Final integrated application available; shared-source update prepared for team review.
 
 ## Initial goal
-Build a local, software-only virtual factory to compare scheduling, maintenance and resource decisions. Show throughput, queue waiting, work-in-progress (WIP), utilization and downtime. No physical factory is connected.
+
+Build a local, software-only virtual factory to compare scheduling, maintenance and resource decisions. Show throughput, queue waiting, work-in-progress (WIP), utilization and downtime without connecting to physical equipment.
 
 ## Development milestones
 
-| Step | What to build | Lead / support | Done when |
+| Step | What to build | Lead / support | Status and evidence |
 | --- | --- | --- | --- |
-| 1 | Agree on process, inputs, KPI definitions and data format | Eymen / both SE members | One understandable example factory and shared data contract |
-| 2 | Simulate jobs, machines, queues, workers and faults | Raed / Eymen | Repeatable seeded run and exported events |
-| 3 | Compute KPIs and compare simple decisions | Alaa / Eymen | Baseline metrics match independent calculations |
-| 4 | API, dashboard and scenario selection | Raed / Alaa | User can run a scenario and see the correct results |
-| 5 | Validate virtual control actions and record decisions | Alaa / Raed | Accepted and rejected commands leave a trace |
-| 6 | Integrate, test and improve | All | One reproducible end-to-end demonstration |
+| 1 | Process, inputs, KPI definitions and data format | Eymen / both SE members | Reference scenarios and configuration documented. |
+| 2 | Simulate jobs, machines, queues, workers and faults | Raed / Eymen | Reference engine and four native OIP scenes available. |
+| 3 | Compute KPIs and compare decisions | Alaa / Eymen | Three reference cases and ten-seed policy comparison verified. |
+| 4 | API, dashboard and scenario selection | Raed / Alaa | Browser HMI and terminal share local API; exports tested. |
+| 5 | Validate and record virtual controls | Alaa / Raed | Accepted and rejected command cases tested; state and audit records available. |
+| 6 | Integrate, test and improve | All | Integrated release imported; Windows operation reported; shared package passes 22 tests. |
 
-
-
-## Suggested architecture
+## System architecture
 
 ```mermaid
 flowchart LR
-    P[Factory process and scenarios] --> S[Simulation]
-    S --> E[Events and state]
-    E --> A[Analytics and KPIs]
-    A --> C[Decision rules and scheduling]
-    C --> V[Virtual control validation]
-    V --> S
-    E --> API[API]
-    A --> API
-    API --> D[Dashboard]
-    D --> API
-    API --> V
+    P[Scenario data] --> S[Reference engine]
+    S <--> R[Runtime manager]
+    O[Native OIP factory] <--> L[Local Live Link]
+    L <--> R
+    R <--> V[Virtual command validation]
+    R --> K[KPI and policy analysis]
+    R <--> DB[(SQLite)]
+    R <--> API[FastAPI]
+    API <--> H[Browser HMI]
+    API <--> T[Terminal HMI]
 ```
 
-**Potential stack:** Python, SimPy, FastAPI, OR-Tools, SQLite and a browser UI.
+**Technology stack:** Python, FastAPI, SQLite, HTML/CSS/JavaScript, native OIP scene and virtual PLC logic. The original C# HMI is preserved in the member prototype, not a second backend.
 
-**Shared data contracts:** scenario (units, routes, times, capacities, workers, failures, seed, horizon); event (run ID, event ID, simulation time, job/machine ID, type, state version); KPI (name, value, unit, definition, run ID).
+## Quality checks
 
-## Initial quality checks
+| Requirement | Evidence | Status |
+| --- | --- | --- |
+| R1 — three scenarios | Reference completions 79 / 79 / 69; waiting and WIP recorded | Pass in reference model |
+| R2 — repeatability | Three equal KPI runs per scenario | Pass |
+| R3 — policy comparison | Ten shared seeds; output and downtime comparison | Pass |
+| R4 — virtual command validation | Accepted, duplicate, stale, fault and physical-action cases | Pass in tested cases |
+| R5 — laptop operation and exports | API export checks; successful Windows operation reported | Pass in tested scope |
+| R6 — worker monitoring | 85% / 90% boundary checked | Pass |
+| R7 — HMI readability | Text contrast and state labels; keyboard walkthrough not recorded | Partly verified |
+| R8 — virtual-only scope | Loopback interface and rejection of physical commands | Pass in tested scope |
 
-**Status:** Untested.
-
-| Check | Evidence to collect |
-| --- | --- |
-| Normal demand, high demand, machine fault | Output, waiting and WIP for each |
-| Reproducibility | Same scenario/settings/seed, three matching KPI runs |
-| Compare two rules | At least ten paired seeds; compare average output and downtime; report variation |
-| Virtual control safety | Accepted, stale and fault-state command tests; record decisions |
-| Usability | Run locally, change scenario, view/export data |
-| Worker use | Percentage and documented review threshold |
-
-**Validation scope:** KPI definitions, observation horizon, unfinished jobs, assumptions, unit tests, integration tests and independent hand calculations. Experiment metadata: command, configuration, seed, commit and output path.
+The final shared source is in `src/`; shared checks are in `tests/`; native scenes are in `factory/`. The two models have different boundaries. Native desktop Live Link and timed soak measurements are not recorded.
 
 ## Learning references
-- [Git documentation](https://git-scm.com/doc)
-- [Python tutorial](https://docs.python.org/3/tutorial/)
-- [SimPy](https://simpy.readthedocs.io/)
-- [FastAPI](https://fastapi.tiangolo.com/tutorial/)
-- [OR-Tools job-shop scheduling](https://developers.google.com/optimization/scheduling/job_shop)
-- [SQLite](https://sqlite.org/docs.html)
 
-The original proposal also cites Wooley et al. (2023), DOI `10.1016/j.mfglet.2023.08.014`, Ahmadi et al. (2025), DOI `10.1016/j.ifacol.2025.09.219`, and Eclipse Sparkplug 3.0.
+- [Python tutorial](https://docs.python.org/3/tutorial/)
+- [FastAPI](https://fastapi.tiangolo.com/tutorial/)
+- [SQLite](https://sqlite.org/docs.html)
+- [Git documentation](https://git-scm.com/doc)
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+
+The proposal and analysis describe the initial research and design choices. See [architecture](src/docs/ARCHITECTURE.md), [verification](tests/README.md), and [native verification](factory/engineering/VERIFICATION.md).

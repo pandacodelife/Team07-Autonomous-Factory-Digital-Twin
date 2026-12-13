@@ -1,27 +1,33 @@
 # Raed Shabana — AI log
 
-## Entry
-
-- Date / task ID:
-- Tool / model:
-- Prompt / purpose:
-- Output / suggestions:
-- Human changes:
-- Verification / evidence:
-
 ## 2026-12-09 — R1–R5 starter
 
-- Tool: ChatGPT (GPT-6.2).
-- Purpose: Development support for the factory simulation and dashboard.
-- Output: AI-generated scenario model, simulation, storage, API, browser UI, documentation and tests.
-- Human contribution: repository setup, Git configuration and publishing the initial commits.
-- Verification: eight automated Python tests passed.
+- Tool / model: ChatGPT (GPT-6.2).
+- Prompt / purpose: assistance with the factory simulation, data model and dashboard.
+- Output / suggestions: generated and reviewed scenario definitions, simulation, event storage, API, browser interface, documentation and tests.
+- Human changes: repository setup, Git configuration and publishing the initial commits.
+- Verification / evidence: 8 automated Python tests passed; the reference scenarios were checked against Assignment 2.
 
-### C# SCADA HMI and simulation improvements
+## 2026-12-09 — C# SCADA HMI and simulation improvements
 
-- Tool: ChatGPT.
-- Purpose: C# HMI development, simulation improvements and debugging.
-- Output: AI-assisted implementation of the HMI, API integration, replay, worker monitoring, export and tests.
-- Verification: 15 automated Python tests passed; browser JavaScript syntax check passed.
+- Tool / model: ChatGPT.
+- Prompt / purpose: help with desktop monitoring, API integration, debugging and simulation improvements.
+- Output / suggestions: assisted with C# HMI implementation, state replay, worker monitoring, run history, exports and tests.
+- Human changes: applied and published the development commits.
+- Verification / evidence: 15 automated Python tests and browser JavaScript syntax check passed. These checks did not establish the native C# build.
 
-AI assistance: ChatGPT organized the existing Team 07 final release into ten component imports, checked the package and prepared the import runner. The snapshot is team work; these commits record integration, not original development authorship.
+## 2026-12-13 — Final release and documentation
+
+- Tool / model: ChatGPT.
+- Prompt / purpose: assist with final application review, repository integration, report and presentation.
+- Output / suggestions: contributed code, debugging, test review, documentation, and scripts for importing the existing team release in ten components. Assisted in drafting the technical report and slides using actual project evidence.
+- Human changes: applied and published the ten imports and tested application operation on Windows.
+- Verification / evidence: 17 application tests passed in the development environment; Windows operation was reported successful. The ten commits record integration of the team release, not ten separately dated development events.
+
+## 2026-12-13 — Shared source and test preparation
+
+- Tool / model: ChatGPT.
+- Prompt / purpose: help organize shared source, checkpoints, task records, and reproducible tests for final delivery.
+- Output / suggestions: prepared repository migration, shared dataset, five additional engineering checks, and updated documentation.
+- Human changes: final shared update remains subject to review and application in the team checkout.
+- Verification / evidence: 22 automated tests passed in the reorganized development package.

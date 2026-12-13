@@ -6,98 +6,103 @@
 
 | Task | Required skills | Output |
 | --- | --- | --- |
-| R1 — Shared data model | Python dictionaries and classes; JSON/CSV; data types, units and validation; basic factory terminology. | Example scenario and event schemas with sample records. |
-| R2 — Factory simulation | Python functions/classes; discrete-event simulation; SimPy resources, processes and timeouts; seeded randomness; debugging. | Runnable simulation producing event history and machine states. |
-| R3 — Simulation data and event history | JSON/CSV serialization; SQLite tables and basic SQL; data schemas, state versions and file I/O. | Persistent or exportable run data with unique IDs and scenario/seed metadata. |
-| R4 — Backend API | HTTP methods/status codes; REST; FastAPI routing and input validation; exceptions; JSON. | Local API with documented endpoints and error responses. |
-| R5 — Dashboard and visual interface | HTML, CSS, JavaScript; fetch and JSON; charting; accessibility; loading/error/empty states. | Browser dashboard connected to live simulation/API data. |
-| R6 — System integration | Module interfaces; Git merge basics; API debugging; event/state consistency; integration testing. | One end-to-end application flow with traceable run/state IDs. |
-| R7 — Testing and usability | pytest; regression and integration tests; dependency management; performance basics; bug diagnosis. | Test suite and reproducible local demonstration. |
+| R1 — Shared data model | Python dictionaries and classes; JSON/CSV; types, units and validation; factory terminology. | Scenario and event schemas, reference records and integrated configuration. |
+| R2 — Factory simulation | Python functions/classes; event simulation; seeded randomness; debugging. | Reference simulation engine and native factory scenarios. |
+| R3 — Simulation data and event history | JSON/CSV serialization; SQLite; state versions and file I/O. | Persistent history, state snapshots, JSON and CSV exports. |
+| R4 — Backend API | HTTP methods and status codes; REST; FastAPI; input validation. | Loopback-only REST API with command validation and error responses. |
+| R5 — Dashboard and visual interface | HTML, CSS, JavaScript; fetch; data visualization; accessibility. | Browser 3D HMI and terminal monitor; original C# client preserved. |
+| R6 — System integration | Module interfaces; Git; API debugging; event/state consistency; integration testing. | Shared runtime and database, mode-specific OIP connection, virtual command audit and native factory files. |
+| R7 — Testing and usability | pytest; regression and integration tests; dependencies; performance and debugging. | Application and shared test suite, Windows launch scripts and final technical documentation. |
 
 ## Detailed tasks
 
 ### R1 — Shared data model
 
-- [ ] **Status:** Open
-- **Required skills:** Python dictionaries and classes; JSON/CSV; data types, units and validation; basic factory terminology.
-- **Work:** Define scenario, job, machine, worker and event records. Agree IDs, timestamps, units and run identifiers with the team.
-- **Deliverable:** Example scenario and event schemas with sample records.
-- **Complete when:** The same example is understood and read by simulation, analytics and validation.
+- **Status:** Implemented in shared release.
+- **Required skills:** Python dictionaries and classes; JSON/CSV; types, units and validation; factory terminology.
+- **Work:** Define scenario, job, machine, worker and event records.
+- **Deliverable:** Scenario and event schemas, reference records and integrated configuration.
+- **Complete when / evidence:** Configuration and reference catalog are readable by simulation and analytics; catalog matches engine output.
 - **Dependencies / collaboration:** E1–E3; A1
-- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [GitHub](https://docs.github.com/en/get-started)
+- **Files:** src/backend/config.py; src/config/; src/dataset.json.
+- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [FastAPI](https://fastapi.tiangolo.com/tutorial/), [pytest](https://docs.pytest.org/en/stable/)
 
 ### R2 — Factory simulation
 
-- [ ] **Status:** Open
-- **Required skills:** Python functions/classes; discrete-event simulation; SimPy resources, processes and timeouts; seeded randomness; debugging.
-- **Work:** Model arrivals, processing, queues, finite resources, workers and machine faults/repairs. Start with a deterministic small line.
-- **Deliverable:** Runnable simulation producing event history and machine states.
-- **Complete when:** Known small example matches E4; same inputs and seed give identical KPI-relevant events.
+- **Status:** Implemented in reference and native models.
+- **Required skills:** Python functions/classes; event simulation; seeded randomness; debugging.
+- **Work:** Model arrivals, processing, queues, resources and machine faults; start with a deterministic line.
+- **Deliverable:** Reference simulation engine and native factory scenarios.
+- **Complete when / evidence:** Normal, high-demand and fault results match the analytical reference; repeatability and independent capacity tests pass.
 - **Dependencies / collaboration:** R1; E1–E2
-- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [SimPy](https://simpy.readthedocs.io/en/latest/)
+- **Files:** src/backend/reference_engine.py; factory/native/; tests/test_shared_release.py.
+- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [FastAPI](https://fastapi.tiangolo.com/tutorial/), [pytest](https://docs.pytest.org/en/stable/)
 
 ### R3 — Simulation data and event history
 
-- [ ] **Status:** Open
-- **Required skills:** JSON/CSV serialization; SQLite tables and basic SQL; data schemas, state versions and file I/O.
-- **Work:** Capture job/machine/worker events, simulation timestamps, run metadata, state changes and export results.
-- **Deliverable:** Persistent or exportable run data with unique IDs and scenario/seed metadata.
-- **Complete when:** Alaa can calculate metrics from the export; runs remain distinguishable and queryable.
+- **Status:** Implemented.
+- **Required skills:** JSON/CSV serialization; SQLite; state versions and file I/O.
+- **Work:** Capture events, run metadata, state changes and export results.
+- **Deliverable:** Persistent history, state snapshots, JSON and CSV exports.
+- **Complete when / evidence:** API and storage regression tests pass; run history and export are available.
 - **Dependencies / collaboration:** R1–R2; A1
-- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [SQLite](https://sqlite.org/docs.html)
+- **Files:** src/backend/database.py; src/backend/runtime.py; tests/test_runtime_api.py.
+- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [FastAPI](https://fastapi.tiangolo.com/tutorial/), [pytest](https://docs.pytest.org/en/stable/)
 
 ### R4 — Backend API
 
-- [ ] **Status:** Open
-- **Required skills:** HTTP methods/status codes; REST; FastAPI routing and input validation; exceptions; JSON.
-- **Work:** Expose scenario selection, run creation, state, KPI results and export; connect analytics and virtual commands without duplicating their rules.
-- **Deliverable:** Local API with documented endpoints and error responses.
-- **Complete when:** Valid requests work; malformed input is rejected; outputs match the simulator and analytics.
+- **Status:** Implemented.
+- **Required skills:** HTTP methods and status codes; REST; FastAPI; input validation.
+- **Work:** Expose scenarios, state, analytics, exports and virtual commands.
+- **Deliverable:** Loopback-only REST API with command validation and error responses.
+- **Complete when / evidence:** Tested requests return consistent state and invalid or unsafe virtual commands are rejected and logged.
 - **Dependencies / collaboration:** R2–R3; A2, A5–A6
-- **Learning resources:** [FastAPI](https://fastapi.tiangolo.com/tutorial/), [pytest](https://docs.pytest.org/en/stable/)
+- **Files:** src/backend/server.py; src/backend/command_validator.py; tests/test_academic_r1_r8.py.
+- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [FastAPI](https://fastapi.tiangolo.com/tutorial/), [pytest](https://docs.pytest.org/en/stable/)
 
 ### R5 — Dashboard and visual interface
 
-- [ ] **Status:** Open
-- **Required skills:** HTML, CSS, JavaScript; fetch and JSON; charting; accessibility; loading/error/empty states.
-- **Work:** Build scenario controls, machine and queue views, KPI cards, comparisons, event history and export.
-- **Deliverable:** Browser dashboard connected to live simulation/API data.
-- **Complete when:** A teammate can run two scenarios, inspect results and export data without editing code.
+- **Status:** Implemented; full keyboard walkthrough not recorded.
+- **Required skills:** HTML, CSS, JavaScript; fetch; data visualization; accessibility.
+- **Work:** Build scenario controls, equipment and queue views, KPI comparisons, alarms, events and export.
+- **Deliverable:** Browser 3D HMI and terminal monitor; original C# client preserved.
+- **Complete when / evidence:** Browser interface and export work in tested cases; renderer fallback tests pass; Windows operation reported successful.
 - **Dependencies / collaboration:** R4; A2; E3
-- **Learning resources:** [MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development)
+- **Files:** src/frontend/; src/terminal/; ScadaHmi/.
+- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [FastAPI](https://fastapi.tiangolo.com/tutorial/), [pytest](https://docs.pytest.org/en/stable/)
 
 ### R6 — System integration
 
-- [ ] **Status:** Open
-- **Required skills:** Module interfaces; Git merge basics; API debugging; event/state consistency; integration testing.
-- **Work:** Connect simulator, analytics, scheduler, validator and UI; display recommendation reasons and rejected/accepted command history.
-- **Deliverable:** One end-to-end application flow with traceable run/state IDs.
-- **Complete when:** The UI, exported data and analytics agree; rejected commands do not change virtual state.
+- **Status:** Implemented for reference mode; native desktop verification partial.
+- **Required skills:** Module interfaces; Git; API debugging; event/state consistency; integration testing.
+- **Work:** Connect simulator, analytics, decision validation, data and UI.
+- **Deliverable:** Shared runtime and database, mode-specific OIP connection, virtual command audit and native factory files.
+- **Complete when / evidence:** Reference-mode integration tests pass; mocked OIP interface passes. Full desktop Live Link remains a separate check.
 - **Dependencies / collaboration:** R2–R5; A3–A6
-- **Learning resources:** [GitHub](https://docs.github.com/en/get-started), [FastAPI](https://fastapi.tiangolo.com/tutorial/), [pytest](https://docs.pytest.org/en/stable/)
+- **Files:** src/backend/runtime.py; src/backend/live_link.py; tests/test_live_link.py.
+- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [FastAPI](https://fastapi.tiangolo.com/tutorial/), [pytest](https://docs.pytest.org/en/stable/)
 
 ### R7 — Testing and usability
 
-- [ ] **Status:** Open
-- **Required skills:** pytest; regression and integration tests; dependency management; performance basics; bug diagnosis.
-- **Work:** Add repeatable tests, fix integration issues, document real launch steps once code exists and review usability with the team.
-- **Deliverable:** Test suite and reproducible local demonstration.
-- **Complete when:** Fresh setup works with documented dependencies; core flow passes tests; limitations are known.
+- **Status:** Implemented in tested scope.
+- **Required skills:** pytest; regression and integration tests; dependencies; performance and debugging.
+- **Work:** Add repeatable tests, fix integration issues and document local launch.
+- **Deliverable:** Application and shared test suite, Windows launch scripts and final technical documentation.
+- **Complete when / evidence:** 22 development-package tests pass; Windows operation reported successful. No full keyboard or timed desktop result is recorded.
 - **Dependencies / collaboration:** R6; E7; A6
-- **Learning resources:** [pytest](https://docs.pytest.org/en/stable/), [Python](https://docs.python.org/3/tutorial/)
+- **Files:** tests/; src/docs/; src/scripts/.
+- **Learning resources:** [Python](https://docs.python.org/3/tutorial/), [FastAPI](https://fastapi.tiangolo.com/tutorial/), [pytest](https://docs.pytest.org/en/stable/)
 
 ## Shared foundation
 
-GitHub web editing, commits and pull requests; reading project data; research and source evaluation; explaining and verifying AI-assisted work. Basic Python is useful for all members, but industrial-engineering deliverables may be diagrams, spreadsheets or calculations.
+Git, local API integration, reproducible simulation and documented verification. The integrated release is team work; individual member prototypes remain separate.
 
 ## Personal records
 
-[Work log](LOG.md) · [AI log](AI_LOG.md) · [Checkpoints](CHECKPOINT.md)
+[Work log](LOG.md) · [AI log](AI_LOG.md) · [Checkpoints](CHECKPOINT.md) · [Tasks](TASKS.md)
 
 ## Source and dataset
 
-[Personal source folder](src/) — individual implementation, prototypes and calculations.
+[Personal source](src/) · [Reference dataset](src/dataset.json) · [C# SCADA HMI](ScadaHmi/)
 
-[dataset.json](src/dataset.json) — scenario inputs, runs, events, state snapshots, api test cases, dashboard test cases. The dataset is currently empty.
-
-[Shared source](../../src/) · [Shared dataset](../../src/dataset.json)
+[Shared source](../../src/) · [Shared dataset](../../src/dataset.json) · [Shared tests](../../tests/)

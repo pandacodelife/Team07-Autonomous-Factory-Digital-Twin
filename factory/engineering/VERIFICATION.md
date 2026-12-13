@@ -14,8 +14,8 @@ All automated schema, Structured Text compilation, signal wiring (`--strict`), p
 | `Team07-AGV-commissioning.oip` | 66,368 | `44846240d0c634de62cb0691c43672c036300577d1f74ae300da4a89423504a1` | 15 | 6 | 3 | 9 | 24 | 2 (`Gate C Pick/Lift/Dispatch`, `Gate C Idle Hold`) |
 
 **Exported Engineering Registers (`generate_registers.mjs`):**
-- [EQUIPMENT_AND_INTERFACES.csv](file:///home/antigravity/Team07_OIP/engineering/EQUIPMENT_AND_INTERFACES.csv): `129` equipment instance rows (`0..128` mapped to scene parts, roles, coordinates, and interfaces)
-- [PLC_TAG_MAP.csv](file:///home/antigravity/Team07_OIP/engineering/PLC_TAG_MAP.csv): `183` global PLC tag declarations across all `Main` ST GVL/tag tables (`137` bound to hardware/annotation signals)
+- [EQUIPMENT_AND_INTERFACES.csv](EQUIPMENT_AND_INTERFACES.csv): `129` equipment instance rows (`0..128` mapped to scene parts, roles, coordinates, and interfaces)
+- [PLC_TAG_MAP.csv](PLC_TAG_MAP.csv): `183` global PLC tag declarations across all `Main` ST GVL/tag tables (`137` bound to hardware/annotation signals)
 
 ---
 
@@ -55,7 +55,7 @@ All automated schema, Structured Text compilation, signal wiring (`--strict`), p
 
 ## 4. Full 480-Minute (`2880 s`) Shift Simulation Results
 
-Source: [shift_results.json](file:///home/antigravity/Team07_OIP/tools/shift_results.json) (captured `2026-12-11T14:11:12.705Z` directly from packed `.oip` archives via `run_full_shifts.mjs`).
+Source: `shift_results.json` (original verification run output) (captured `2026-12-11T14:11:12.705Z` directly from packed `.oip` archives via `run_full_shifts.mjs`).
 
 | Metric | `Team07-normal.oip` | `Team07-high-demand.oip` | `Team07-machine-fault.oip` |
 | :--- | ---: | ---: | ---: |
@@ -120,14 +120,14 @@ Captured headlessly via `capture_evidence.mjs` in Chromium (`1280 × 800`, `capt
 
 | File | Scenario | Sim Time | Camera `[px, py, pz -> tx, ty, tz]` | Observed Live Telemetry |
 | :--- | :--- | ---: | :--- | :--- |
-| [01_overview_iso.png](file:///home/antigravity/Team07_OIP/engineering/evidence/01_overview_iso.png) | `Team07-normal` | `120.00 s` | `[23.5, 19.5, 25 -> 0, 1.2, 1.5]` | `FactoryState=1`, `Arrived=4`, `M1Processed=3`, `BufferCount=1`, `M2Processed=1`, `QCPassed=1`, `Completed=1`, `AGV1Trips=3`, `AGV2Trips=1`, `AGV3Trips=4`, `WrappedCount=4`, `RackPutawayCount=4` |
-| [02_overview_top.png](file:///home/antigravity/Team07_OIP/engineering/evidence/02_overview_top.png) | `Team07-normal` | `120.00 s` | `[0, 44, 2.2 -> 0, 0.8, 2]` | Clean overhead full-hall plan view: 8 clear steel columns, docks, NW/NE/SE racks, walkways, robots, utility bridges, and SE cell |
-| [03_agv1_receiving_carry.png](file:///home/antigravity/Team07_OIP/engineering/evidence/03_agv1_receiving_carry.png) | `Team07-normal` | `8.50 s` | `[-7.5, 4.8, 5.2 -> -15.5, 1.2, -4]` | `AGV1State=20`, `AGV1_Fork=true`, `Arrived=1`, `Spawned=1` (open West trailer dock & stocked `RAW-01/02` racks) |
-| [04_m1_robot_machining_closeup.png](file:///home/antigravity/Team07_OIP/engineering/evidence/04_m1_robot_machining_closeup.png) | `Team07-normal` | `22.00 s` | `[-4.2, 3.5, 4.4 -> -8, 1.45, -0.4]` | `M1State=3`, `M1_Busy=true`, `M1_Clamped=true`, `M1_HeadDown=true`, `M1_Progress=23.06%`, `Robot1_Cmd=2`, `RecScanCount=1` |
-| [05_m2_gantry_cover_pick.png](file:///home/antigravity/Team07_OIP/engineering/evidence/05_m2_gantry_cover_pick.png) | `Team07-normal` | `56.50 s` | `[7.4, 3.7, 4.2 -> 3.6, 1.45, -0.4]` | `M2State=16`, `Gantry_Holding=true`, overhead vision camera & utility bridge visible |
-| [06_m2_robot_press_closeup.png](file:///home/antigravity/Team07_OIP/engineering/evidence/06_m2_robot_press_closeup.png) | `Team07-normal` | `62.50 s` | `[6.8, 3.2, 4.4 -> 3.6, 1.35, 0.3]` | `M2State=20`, `M2_HasCover=true`, `M2_RamDown=true`, `M2_Progress=6.38%`, `Robot2_Cmd=2` |
-| [07_qc_outbound_dispatch.png](file:///home/antigravity/Team07_OIP/engineering/evidence/07_qc_outbound_dispatch.png) | `Team07-normal` | `98.00 s` | `[19.2, 6.2, 6.4 -> 10.5, 1.3, -2.5]` | `QCPassed=1`, `AGV2State=20`, `AGV2_Fork=true` carrying assembled unit across East lane |
-| [08_se_stretch_wrapper_active.png](file:///home/antigravity/Team07_OIP/engineering/evidence/08_se_stretch_wrapper_active.png) | `Team07-normal` | `7.50 s` | `[11.8, 3.6, 10 -> 7.8, 1.35, 13.8]` | `Wrap_InPos=true`, `Wrap_Busy=true`, `Wrap_Done=false`, rotary arm actively wrapping strapped pallet; South exit door visible |
-| [09_se_agv3_rack_putaway.png](file:///home/antigravity/Team07_OIP/engineering/evidence/09_se_agv3_rack_putaway.png) | `Team07-normal` | `27.00 s` | `[11.2, 3.9, 9 -> 17.8, 1.65, 13.6]` | `WrappedCount=1`, `Agv3State=10`, `AGV3Fault=false` lifting pallet cleanly into `FG-ACT` Bay W L1 |
-| [10_high_demand_fifo_congestion.png](file:///home/antigravity/Team07_OIP/engineering/evidence/10_high_demand_fifo_congestion.png) | `Team07-high-demand` | `336.00 s` | `[4.8, 6.4, 8.2 -> -1.8, 1.1, 0]` | `Arrived=14`, `M1Processed=11`, `BufferCount=3`, `DemandBacklog=1`, `M2Processed=7`, `Completed=7`, `FifoOrderViolated=false` |
-| [11_machine_fault_outage.png](file:///home/antigravity/Team07_OIP/engineering/evidence/11_machine_fault_outage.png) | `Team07-machine-fault` | `132.00 s` | `[6.5, 5.2, 7 -> 1.5, 1.2, 0]` | `FactoryState=3`, `M2Fault=true`, `BufferCount=2`, `M2DowntimeMin=7.83`, M2 fault annotation & red lamp active |
+| [01_overview_iso.png](evidence/01_overview_iso.png) | `Team07-normal` | `120.00 s` | `[23.5, 19.5, 25 -> 0, 1.2, 1.5]` | `FactoryState=1`, `Arrived=4`, `M1Processed=3`, `BufferCount=1`, `M2Processed=1`, `QCPassed=1`, `Completed=1`, `AGV1Trips=3`, `AGV2Trips=1`, `AGV3Trips=4`, `WrappedCount=4`, `RackPutawayCount=4` |
+| [02_overview_top.png](evidence/02_overview_top.png) | `Team07-normal` | `120.00 s` | `[0, 44, 2.2 -> 0, 0.8, 2]` | Clean overhead full-hall plan view: 8 clear steel columns, docks, NW/NE/SE racks, walkways, robots, utility bridges, and SE cell |
+| [03_agv1_receiving_carry.png](evidence/03_agv1_receiving_carry.png) | `Team07-normal` | `8.50 s` | `[-7.5, 4.8, 5.2 -> -15.5, 1.2, -4]` | `AGV1State=20`, `AGV1_Fork=true`, `Arrived=1`, `Spawned=1` (open West trailer dock & stocked `RAW-01/02` racks) |
+| [04_m1_robot_machining_closeup.png](evidence/04_m1_robot_machining_closeup.png) | `Team07-normal` | `22.00 s` | `[-4.2, 3.5, 4.4 -> -8, 1.45, -0.4]` | `M1State=3`, `M1_Busy=true`, `M1_Clamped=true`, `M1_HeadDown=true`, `M1_Progress=23.06%`, `Robot1_Cmd=2`, `RecScanCount=1` |
+| [05_m2_gantry_cover_pick.png](evidence/05_m2_gantry_cover_pick.png) | `Team07-normal` | `56.50 s` | `[7.4, 3.7, 4.2 -> 3.6, 1.45, -0.4]` | `M2State=16`, `Gantry_Holding=true`, overhead vision camera & utility bridge visible |
+| [06_m2_robot_press_closeup.png](evidence/06_m2_robot_press_closeup.png) | `Team07-normal` | `62.50 s` | `[6.8, 3.2, 4.4 -> 3.6, 1.35, 0.3]` | `M2State=20`, `M2_HasCover=true`, `M2_RamDown=true`, `M2_Progress=6.38%`, `Robot2_Cmd=2` |
+| [07_qc_outbound_dispatch.png](evidence/07_qc_outbound_dispatch.png) | `Team07-normal` | `98.00 s` | `[19.2, 6.2, 6.4 -> 10.5, 1.3, -2.5]` | `QCPassed=1`, `AGV2State=20`, `AGV2_Fork=true` carrying assembled unit across East lane |
+| [08_se_stretch_wrapper_active.png](evidence/08_se_stretch_wrapper_active.png) | `Team07-normal` | `7.50 s` | `[11.8, 3.6, 10 -> 7.8, 1.35, 13.8]` | `Wrap_InPos=true`, `Wrap_Busy=true`, `Wrap_Done=false`, rotary arm actively wrapping strapped pallet; South exit door visible |
+| [09_se_agv3_rack_putaway.png](evidence/09_se_agv3_rack_putaway.png) | `Team07-normal` | `27.00 s` | `[11.2, 3.9, 9 -> 17.8, 1.65, 13.6]` | `WrappedCount=1`, `Agv3State=10`, `AGV3Fault=false` lifting pallet cleanly into `FG-ACT` Bay W L1 |
+| [10_high_demand_fifo_congestion.png](evidence/10_high_demand_fifo_congestion.png) | `Team07-high-demand` | `336.00 s` | `[4.8, 6.4, 8.2 -> -1.8, 1.1, 0]` | `Arrived=14`, `M1Processed=11`, `BufferCount=3`, `DemandBacklog=1`, `M2Processed=7`, `Completed=7`, `FifoOrderViolated=false` |
+| [11_machine_fault_outage.png](evidence/11_machine_fault_outage.png) | `Team07-machine-fault` | `132.00 s` | `[6.5, 5.2, 7 -> 1.5, 1.2, 0]` | `FactoryState=3`, `M2Fault=true`, `BufferCount=2`, `M2DowntimeMin=7.83`, M2 fault annotation & red lamp active |

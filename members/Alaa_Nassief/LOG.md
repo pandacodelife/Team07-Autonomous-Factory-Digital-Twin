@@ -10,3 +10,12 @@
 - Problems: Some KPI formulas were confusing at first, especially the difference between waiting time, cycle time, and WIP. I also need to confirm how downtime affects machine utilization.
 - Next step: Finish the downtime and worker utilization cards, understand the input schema, check the reference values, and confirm some details with Eymen.
 - Files / commit: `members/Alaa_Nassief/src/notes_A1.md` and `members/Alaa_Nassief/src/peek_run.py`.
+
+## 2026-12-13 — A5 validator tests and A2 KPI calculator
+
+- Date / task ID: 2026-12-13, A1 (finished), A5 and A2
+- Work and research: I finished A1 with the downtime and worker use cards, the input schema and the hand-calculated reference values. I found that the team already has a command validator (src/backend/command_validator.py), and I wrote 6 tests for it: valid command, stale command, faulted machine, duplicate command ID, physical action rejection, and audit log integrity. I also wrote a KPI calculator (members/Alaa_Nassief/src/kpis.py) to calculate throughput, cycle time, waiting time, WIP, machine utilization, downtime and worker use.
+- Results / evidence: 13 tests pass. The KPI calculator gives the same numbers as my hand calculation for the 20-minute case (throughput 6 jobs/hour, WIP 1.5 jobs, M1 70%, M2 80%).
+- Problems: Understanding the difference between cycle time, waiting time and WIP took some time. I also had to check how unfinished jobs and machine downtime should be counted. The validator review also pointed out 3 problems in command_validator.py that need further checking.
+- Next step: Review the 3 validator problems with the team, confirm the KPI rules, and test the calculator with more simulation cases.
+- Files / commit: members/Alaa_Nassief/tests/test_validator_basic.py, members/Alaa_Nassief/src/kpis.py, members/Alaa_Nassief/tests/test_kpis.py

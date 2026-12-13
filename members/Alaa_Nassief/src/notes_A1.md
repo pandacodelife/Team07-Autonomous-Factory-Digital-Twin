@@ -109,3 +109,38 @@ Shift length = 20 minutes. Events (minute, event, job, machine):
 18 job_arrived J0004
 18 queue_entered J0004 M1
 18 operation_started J0004 M1
+
+### My hand calculation (shift = 20 minutes)
+
+Completed jobs (have a job_completed line): 2 (J0001, J0002)
+Unfinished jobs: 2 (J0003, J0004)
+
+1. Throughput = completed jobs ÷ 20 × 60 = 6 jobs/hour
+
+2. Cycle time:
+   J0001 = 10 min
+   J0002 = 10 min
+   Mean = 10 min
+
+3. Waiting time:
+   J0001 = 0 min
+   J0002 = 0 min
+   Mean = 0 min
+
+4. WIP:
+   J0001 = 10 job-minutes
+   J0002 = 10 job-minutes
+   J0003 = 8 job-minutes
+   J0004 = 2 job-minutes
+   Total = 30
+   ÷ 20 = 1.5 jobs
+
+5. M1 busy periods: 0–4, 6–10, 12–16, 18–20
+   Busy minutes = 14
+   Utilization = 70%
+
+6. M2 busy periods: 4–10, 10–16, 16–20
+   Busy minutes = 16
+   Utilization = 80%
+
+7. Downtime = 0 min

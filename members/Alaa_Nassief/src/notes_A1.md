@@ -58,3 +58,11 @@ M2 is busier, so M2 is probably the bottleneck: jobs wait for it.
 
 Example result (machine_fault run): M2 = 60 min, M1 = 0 min.
 
+**Worker use**
+- Plain meaning: the share of the shift that a worker spends working on jobs.
+- Formula: worker busy minutes ÷ 480 × 100.
+- Unit: percent (%).
+- Review flag: above 85% means "review required".
+- Assumption: there is one operator per machine, and they only work on their own machine.
+
+Example result (machine_fault run): W1 = 66.7%, W2 = 86.7%, review flag on W2.

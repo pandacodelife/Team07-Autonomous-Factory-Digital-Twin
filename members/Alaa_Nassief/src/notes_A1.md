@@ -45,7 +45,9 @@
 - Formula: busy minutes ÷ 480 × 100.
 - Unit: percent (%).
 - Unfinished jobs: a job still being worked on at minute 480 counts as busy until minute 480.
-- To confirm with Eymen: should the 480 minutes exclude the time a machine is broken?
+- To confirm with Eymen:  Second version, as agreed with Eymen (report both): busy minutes ÷ (480 broken minutes) × 100. It measures how much of the machine's available working time was actually used, excluding downtime caused by faults.
+
+Example (machine_fault run): M2 = 86.7% of total time, 99.0% of available time. Reason both are reported: 86.7% shows machine use across the full shift, while 99.0% shows how heavily the machine was used when it was not broken. Reporting both gives a clearer picture.
 
 Example result (machine_fault run): M1 = 66.7%, M2 = 86.7%.
 M2 is busier, so M2 is probably the bottleneck: jobs wait for it.

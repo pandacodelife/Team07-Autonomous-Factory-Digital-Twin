@@ -144,3 +144,12 @@ Unfinished jobs: 2 (J0003, J0004)
    Utilization = 80%
 
 7. Downtime = 0 min
+
+## 2026-12-13 — A5 validator tests and A2 KPI calculator
+
+- Date / task ID: 2026-12-13, A5 and A2
+- Work and research: I found that the team already has a command validator (src/backend/command_validator.py). I tested it on valid, stale, fault, duplicate and physical commands, and also checked the audit log. I added a KPI calculator (members/Alaa_Nassief/src/kpis.py) that calculates the main factory numbers from events.
+- Results / evidence: All 13 tests passed. The KPI calculator gives the same numbers as my hand calculation for the 20-minute case (throughput 6 jobs/hour, WIP 1.5 jobs, M1 70%, M2 80%).
+- Problems: Some validator rules were hard to understand at first, especially old versions, duplicate commands, and the audit log.
+- Next step: Test the KPI calculator with more cases, check its results, and make sure it works with the team's event data.
+- Files / commit: members/Alaa_Nassief/tests/test_validator_basic.py, members/Alaa_Nassief/src/kpis.py, members/Alaa_Nassief/tests/test_kpis.py

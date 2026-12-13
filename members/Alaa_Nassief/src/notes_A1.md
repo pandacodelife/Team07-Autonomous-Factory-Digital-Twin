@@ -66,3 +66,17 @@ Example result (machine_fault run): M2 = 60 min, M1 = 0 min.
 - Assumption: there is one operator per machine, and they only work on their own machine.
 
 Example result (machine_fault run): W1 = 66.7%, W2 = 86.7%, review flag on W2.
+
+## Input schema
+
+Every event has these fields: run_id, event_id, time_min, sequence, event_type, job_id, resource_id, state_version.
+The run also gives: horizon_min (480), time unit = minute.
+
+| KPI | Events it reads |
+|---|---|
+| Throughput | job_completed |
+| Cycle time | job_arrived and job_completed |
+| Waiting time | queue_entered and operation_started |
+| WIP | job_arrived and job_completed |
+| Machine utilization / Worker use | operation_started, operation_finished, operation_paused and operation_resumed |
+| Downtime | fault_started and fault_ended |

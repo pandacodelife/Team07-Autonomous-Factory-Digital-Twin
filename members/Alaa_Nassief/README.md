@@ -18,7 +18,7 @@
 
 ### A1 — KPI definitions and analytics inputs
 
-- [ ] **Status:** Open
+- [ ] **Status:** Nearly done. KPI cards, input schema and hand-calculated reference values are in src/notes_A1.md. Eymen decided to report both utilization versions. Eymen has not yet reviewed the reference values.
 - **Required skills:** Python data structures; descriptive statistics; rates, ratios, units and denominators; factory event semantics.
 - **Work:** Agree throughput, waiting time, time-weighted WIP, utilization, downtime and worker use with Eymen; align event input with Raed.
 - **Deliverable:** Metric definitions, input schema and hand-calculated reference values.
@@ -28,7 +28,7 @@
 
 ### A2 — Analytics engine
 
-- [ ] **Status:** Open
+- [ ] **Status:** In progress. KPI calculator and tests done (src/kpis.py, tests/test_kpis.py); not yet connected to the app.
 - **Required skills:** Python functions; pandas or standard-library aggregation; grouping; time-weighted averages; pytest.
 - **Work:** Compute all agreed KPIs from events and produce machine/job/worker summaries. Cover empty data and invalid denominators.
 - **Deliverable:** Reusable KPI module and unit tests.
@@ -38,7 +38,7 @@
 
 ### A3 — Scheduling and maintenance rules
 
-- [ ] **Status:** Open
+- [ ] **Status:** In progress. FIFO and SPT rules with feasibility checks done (src/policies.py, tests/test_policies.py); standalone, not connected to the app.
 - **Required skills:** Algorithms; sorting and priority queues; job-shop precedence; resource constraints; FIFO and shortest processing time.
 - **Work:** Implement FIFO and one alternative rule; enforce feasible machine/worker availability and job sequence. Evaluate optional maintenance rules.
 - **Deliverable:** Two explainable decision policies with feasibility tests.
@@ -58,7 +58,7 @@
 
 ### A5 — Virtual decision validation
 
-- [ ] **Status:** Open
+- [ ] **Status:** In progress. Tests written for the team's validator; 3 problems documented in tests/test_validator_known_issues.py. Not yet verified that rejected commands leave the state unchanged.
 - **Required skills:** Finite-state models; version checks; boolean rules; error handling; unit testing.
 - **Work:** Validate allowed actions, state versions, fault state and resource limits; return reasons and record accepted/rejected decisions.
 - **Deliverable:** Simulator-only command validator and decision event records.

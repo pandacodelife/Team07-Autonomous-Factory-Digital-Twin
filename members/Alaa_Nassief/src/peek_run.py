@@ -8,3 +8,7 @@ for e in [x for x in run["events"] if x["job_id"] == "J0002"]:
     print(e["time_min"], e["event_type"], e["job_id"], e["resource_id"])
 print("total events:", len(run["events"]))
 print(run["state"]["machines"])
+
+for e in run["events"]:
+    if e["event_type"] in ("fault_started", "fault_ended"):
+        print(e["time_min"], e["event_type"], e["resource_id"])

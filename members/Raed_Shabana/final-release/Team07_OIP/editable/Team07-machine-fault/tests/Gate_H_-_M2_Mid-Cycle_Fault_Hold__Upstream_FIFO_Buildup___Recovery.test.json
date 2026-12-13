@@ -1,0 +1,99 @@
+{
+  "name": "Gate H - M2 Mid-Cycle Fault Hold, Upstream FIFO Buildup & Recovery",
+  "duration": 210,
+  "inputs": [
+    {
+      "at": 85,
+      "tag": "CmdFaultInject",
+      "value": true
+    },
+    {
+      "at": 135,
+      "tag": "CmdFaultInject",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "at": 100,
+      "tag": "M2Fault",
+      "equals": true
+    },
+    {
+      "at": 100,
+      "tag": "FactoryState",
+      "equals": 3
+    },
+    {
+      "at": 100,
+      "probe": {
+        "lamp": {
+          "part": "m2_press",
+          "lamp": "fault"
+        }
+      },
+      "equals": true
+    },
+    {
+      "eventually": true,
+      "from": 90,
+      "until": 140,
+      "tag": "BufferCount",
+      "min": 1
+    },
+    {
+      "at": 145,
+      "tag": "M2Fault",
+      "equals": false
+    },
+    {
+      "eventually": true,
+      "from": 136,
+      "until": 208,
+      "tag": "M2Processed",
+      "min": 2
+    },
+    {
+      "eventually": true,
+      "from": 140,
+      "until": 209,
+      "tag": "Completed",
+      "min": 2
+    },
+    {
+      "always": true,
+      "tag": "FifoOrderViolated",
+      "equals": false
+    },
+    {
+      "always": true,
+      "tag": "AGV1Fault",
+      "equals": false
+    },
+    {
+      "always": true,
+      "tag": "AGV2Fault",
+      "equals": false
+    },
+    {
+      "always": true,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              -22,
+              -1,
+              -15
+            ],
+            "max": [
+              22,
+              0.7,
+              15
+            ]
+          }
+        }
+      },
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "id": "team07.m2-gantry",
+  "name": "M2 Precision Assembly Gantry",
+  "category": "Machines",
+  "description": "Heavy-duty overhead servo assembly gantry spanning the M2 cover feeder and assembly press, equipped with a typed TA-700 cover vacuum/jaw end-effector and real grip confirmation.",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "leg0_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.12,
+            2.75,
+            0.12
+          ]
+        },
+        "offset": [
+          -0.86,
+          1.375,
+          -1.32
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "leg0_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.12,
+            2.75,
+            0.12
+          ]
+        },
+        "offset": [
+          -0.86,
+          1.375,
+          1.82
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "leg1_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.12,
+            2.75,
+            0.12
+          ]
+        },
+        "offset": [
+          0.86,
+          1.375,
+          -1.32
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "leg1_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.12,
+            2.75,
+            0.12
+          ]
+        },
+        "offset": [
+          0.86,
+          1.375,
+          1.82
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "foot0_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.03,
+            0.22
+          ]
+        },
+        "offset": [
+          -0.86,
+          0.015,
+          -1.32
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "foot0_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.03,
+            0.22
+          ]
+        },
+        "offset": [
+          -0.86,
+          0.015,
+          1.82
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "foot1_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.03,
+            0.22
+          ]
+        },
+        "offset": [
+          0.86,
+          0.015,
+          -1.32
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "foot1_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.03,
+            0.22
+          ]
+        },
+        "offset": [
+          0.86,
+          0.015,
+          1.82
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "railBeam0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            0.16,
+            3.26
+          ]
+        },
+        "offset": [
+          -0.86,
+          2.68,
+          0.25
+        ],
+        "color": [
+          0.07,
+          0.32,
+          0.42
+        ],
+        "metalness": 0.45,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "railBeam1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            0.16,
+            3.26
+          ]
+        },
+        "offset": [
+          0.86,
+          2.68,
+          0.25
+        ],
+        "color": [
+          0.07,
+          0.32,
+          0.42
+        ],
+        "metalness": 0.45,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "tieBeam0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.84,
+            0.14,
+            0.12
+          ]
+        },
+        "offset": [
+          0,
+          2.68,
+          -1.32
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.5,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "tieBeam1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.84,
+            0.14,
+            0.12
+          ]
+        },
+        "offset": [
+          0,
+          2.68,
+          1.82
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.5,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "bridge",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.88,
+            0.16,
+            0.24
+          ]
+        },
+        "offset": [
+          0,
+          2.52,
+          0
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.3,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "bridgeMotor",
+        "parent": "bridge",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.34,
+            0.24,
+            0.3
+          ]
+        },
+        "offset": [
+          0,
+          0.14,
+          0
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.45,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "quill",
+        "parent": "bridge",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.1,
+            0.52,
+            0.1
+          ]
+        },
+        "offset": [
+          0,
+          -0.05,
+          0
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.85,
+        "roughness": 0.2,
+        "collision": "none"
+      },
+      {
+        "name": "toolPlate",
+        "parent": "quill",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.36,
+            0.04,
+            0.28
+          ]
+        },
+        "offset": [
+          0,
+          -0.22,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.65,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "vacuumLamp",
+        "parent": "toolPlate",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.025,
+          "height": 0.04
+        },
+        "offset": [
+          0.14,
+          0.03,
+          0
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "vacuum",
+            "emissive": [
+              0.12,
+              0.88,
+              0.96
+            ],
+            "offColor": [
+              0.05,
+              0.15,
+              0.18
+            ]
+          }
+        ]
+      },
+      {
+        "name": "gripper",
+        "parent": "toolPlate",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0,
+          -0.02,
+          0
+        ],
+        "grip": {
+          "zone": {
+            "size": [
+              0.56,
+              0.28,
+              0.46
+            ],
+            "offset": [
+              0,
+              -0.08,
+              0
+            ]
+          },
+          "takes": {
+            "part": "team07.actuator-cover",
+            "at": [
+              0,
+              -0.05,
+              0
+            ],
+            "reach": 0.22,
+            "maxTurn": 180
+          }
+        }
+      }
+    ],
+    "joints": [
+      {
+        "name": "gy",
+        "link": "bridge",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "min": -0.95,
+        "max": 0.95
+      },
+      {
+        "name": "gz",
+        "link": "quill",
+        "type": "prismatic",
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "min": 0,
+        "max": 1.45
+      }
+    ],
+    "bounds": {
+      "length": 2,
+      "width": 3.4,
+      "centerZ": 0.25,
+      "top": 2.85
+    }
+  },
+  "materials": [],
+  "sdk": {
+    "level": 34,
+    "of": "v2:7882:98kdz7rf1l"
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "id": "team07.cover-magazine",
+  "name": "M2 Cover Feeder Magazine",
+  "category": "Machines",
+  "description": "Industrial component magazine and precision pick-nest table supplying real TA-700 actuator covers to the M2 assembly gantry.",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "nestTable",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.68,
+            0.06,
+            0.58
+          ]
+        },
+        "offset": [
+          0,
+          -0.03,
+          0
+        ],
+        "color": [
+          0.56,
+          0.59,
+          0.63
+        ],
+        "metalness": 0.65,
+        "roughness": 0.3
+      },
+      {
+        "name": "leg0_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.06,
+            0.74,
+            0.06
+          ]
+        },
+        "offset": [
+          -0.28,
+          -0.43,
+          -0.23
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.5,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "leg0_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.06,
+            0.74,
+            0.06
+          ]
+        },
+        "offset": [
+          -0.28,
+          -0.43,
+          0.23
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.5,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "leg1_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.06,
+            0.74,
+            0.06
+          ]
+        },
+        "offset": [
+          0.28,
+          -0.43,
+          -0.23
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.5,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "leg1_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.06,
+            0.74,
+            0.06
+          ]
+        },
+        "offset": [
+          0.28,
+          -0.43,
+          0.23
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.5,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "nestRailL",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.04,
+            0.44
+          ]
+        },
+        "offset": [
+          -0.265,
+          0.02,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.35,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "nestRailR",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.04,
+            0.44
+          ]
+        },
+        "offset": [
+          0.265,
+          0.02,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.35,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "magTowerBase",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.62,
+            0.8,
+            0.46
+          ]
+        },
+        "offset": [
+          0,
+          -0.4,
+          -0.5
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.25,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "chutePost0_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.04,
+            1.05,
+            0.04
+          ]
+        },
+        "offset": [
+          -0.27,
+          0.525,
+          -0.68
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.6,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "chutePost0_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.04,
+            1.05,
+            0.04
+          ]
+        },
+        "offset": [
+          -0.27,
+          0.525,
+          -0.32
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.6,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "chutePost1_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.04,
+            1.05,
+            0.04
+          ]
+        },
+        "offset": [
+          0.27,
+          0.525,
+          -0.68
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.6,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "chutePost1_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.04,
+            1.05,
+            0.04
+          ]
+        },
+        "offset": [
+          0.27,
+          0.525,
+          -0.32
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.6,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "stackVis0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.46,
+            0.08,
+            0.36
+          ]
+        },
+        "offset": [
+          0,
+          0.16,
+          -0.5
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.55,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "stackVis1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.46,
+            0.08,
+            0.36
+          ]
+        },
+        "offset": [
+          0,
+          0.275,
+          -0.5
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.55,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "stackVis2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.46,
+            0.08,
+            0.36
+          ]
+        },
+        "offset": [
+          0,
+          0.39,
+          -0.5
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.55,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "stackVis3",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.46,
+            0.08,
+            0.36
+          ]
+        },
+        "offset": [
+          0,
+          0.505,
+          -0.5
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.55,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "stackVis4",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.46,
+            0.08,
+            0.36
+          ]
+        },
+        "offset": [
+          0,
+          0.62,
+          -0.5
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.55,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "stackVis5",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.46,
+            0.08,
+            0.36
+          ]
+        },
+        "offset": [
+          0,
+          0.7350000000000001,
+          -0.5
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.55,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "pusherRam",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.3,
+            0.05,
+            0.22
+          ]
+        },
+        "offset": [
+          0,
+          0.05,
+          -0.4
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.45,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "lampReady",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.03,
+          "height": 0.06
+        },
+        "offset": [
+          0.25,
+          1.08,
+          -0.5
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "ready",
+            "emissive": [
+              0.1,
+              0.9,
+              0.25
+            ],
+            "offColor": [
+              0.05,
+              0.16,
+              0.07
+            ]
+          }
+        ]
+      },
+      {
+        "name": "magLabel",
+        "shape": {
+          "kind": "label",
+          "textFrom": "status",
+          "size": [
+            0.9,
+            0.22
+          ]
+        },
+        "offset": [
+          0,
+          1.24,
+          -0.5
+        ],
+        "collision": "none"
+      },
+      {
+        "name": "nestZone",
+        "hidden": true,
+        "collision": "none",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.58,
+            0.26,
+            0.48
+          ]
+        },
+        "offset": [
+          0,
+          0.11,
+          0
+        ],
+        "zone": {
+          "size": [
+            0.58,
+            0.26,
+            0.48
+          ]
+        }
+      }
+    ],
+    "joints": [
+      {
+        "name": "pusher",
+        "link": "pusherRam",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 0.16
+      }
+    ],
+    "bounds": {
+      "length": 0.72,
+      "width": 1.45,
+      "centerZ": -0.25,
+      "bottom": -0.8,
+      "top": 1.35
+    }
+  },
+  "materials": [],
+  "sdk": {
+    "level": 34,
+    "of": "v2:6524:fbj1i3qahm"
+  }
+}

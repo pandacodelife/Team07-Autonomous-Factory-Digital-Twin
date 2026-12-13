@@ -1,0 +1,517 @@
+{
+  "id": "team07.shipping-pallet",
+  "name": "TA-700 Export Shipping Pallet",
+  "category": "Products",
+  "description": "Palletized multi-unit TA-700 actuator export pack on ISO 6780 four-way fork-pocket base, designed for rotary stretch-wrapping and multi-level rack put-away.",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "runner0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.095,
+            0.0245,
+            1.02
+          ]
+        },
+        "offset": [
+          -0.5625,
+          -0.34775,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "runner1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.095,
+            0.0245,
+            1.02
+          ]
+        },
+        "offset": [
+          0,
+          -0.34775,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "runner2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.095,
+            0.0245,
+            1.02
+          ]
+        },
+        "offset": [
+          0.5625,
+          -0.34775,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "block0_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          -0.556,
+          -0.31275,
+          -0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block0_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          -0.556,
+          -0.31275,
+          0
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block0_2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          -0.556,
+          -0.31275,
+          0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block1_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0,
+          -0.31275,
+          -0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block1_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0,
+          -0.31275,
+          0
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block1_2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0,
+          -0.31275,
+          0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block2_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0.556,
+          -0.31275,
+          -0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block2_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0.556,
+          -0.31275,
+          0
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block2_2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0.556,
+          -0.31275,
+          0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "palletDeck",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.22,
+            0.0405,
+            1.02
+          ]
+        },
+        "offset": [
+          0,
+          -0.24525,
+          0
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.5,
+        "roughness": 0.5
+      },
+      {
+        "name": "cratePack",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.14,
+            0.585,
+            0.94
+          ]
+        },
+        "offset": [
+          0,
+          0.0675,
+          0
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.12,
+        "roughness": 0.68
+      },
+      {
+        "name": "splitGroove",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.59,
+            0.948
+          ]
+        },
+        "offset": [
+          0,
+          0.0675,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.4,
+        "roughness": 0.6,
+        "collision": "none"
+      },
+      {
+        "name": "topCap0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.46,
+            0.03,
+            0.78
+          ]
+        },
+        "offset": [
+          -0.28,
+          0.348,
+          0
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.35,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "topCap1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.46,
+            0.03,
+            0.78
+          ]
+        },
+        "offset": [
+          0.28,
+          0.348,
+          0
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.35,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "strapX0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.6,
+            0.955
+          ]
+        },
+        "offset": [
+          -0.28,
+          0.0675,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.2,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "strapX1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.6,
+            0.955
+          ]
+        },
+        "offset": [
+          0.28,
+          0.0675,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.2,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "bandL",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.15,
+            0.024,
+            0.014
+          ]
+        },
+        "offset": [
+          0,
+          -0.245,
+          -0.511
+        ],
+        "color": [
+          0.07,
+          0.32,
+          0.42
+        ],
+        "metalness": 0.25,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "bandR",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.15,
+            0.024,
+            0.014
+          ]
+        },
+        "offset": [
+          0,
+          -0.245,
+          0.511
+        ],
+        "color": [
+          0.07,
+          0.32,
+          0.42
+        ],
+        "metalness": 0.25,
+        "roughness": 0.45,
+        "collision": "none"
+      }
+    ],
+    "joints": []
+  },
+  "materials": [],
+  "cargo": {
+    "friction": 0.5,
+    "massParam": "mass",
+    "forkPockets": true,
+    "heavy": true,
+    "loadBase": true
+  },
+  "sdk": {
+    "level": 34,
+    "of": "v2:3999:m2yjprzrmx"
+  }
+}

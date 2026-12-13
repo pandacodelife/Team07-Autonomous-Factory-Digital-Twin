@@ -1,0 +1,87 @@
+{
+  "name": "Gate E - High Demand FIFO Accumulation & Order Verification",
+  "duration": 320,
+  "checks": [
+    {
+      "eventually": true,
+      "from": 20,
+      "until": 300,
+      "tag": "M1Processed",
+      "min": 6
+    },
+    {
+      "eventually": true,
+      "from": 60,
+      "until": 315,
+      "tag": "M2Processed",
+      "min": 4
+    },
+    {
+      "eventually": true,
+      "from": 80,
+      "until": 318,
+      "tag": "Completed",
+      "min": 3
+    },
+    {
+      "eventually": true,
+      "from": 80,
+      "until": 310,
+      "tag": "BufferCount",
+      "min": 3
+    },
+    {
+      "eventually": true,
+      "from": 80,
+      "until": 310,
+      "probe": {
+        "count": {
+          "product": "team07.workpiece-machined",
+          "zone": {
+            "min": [
+              -7,
+              0.8,
+              -0.7
+            ],
+            "max": [
+              2.6,
+              1.5,
+              0.7
+            ]
+          }
+        }
+      },
+      "min": 3
+    },
+    {
+      "always": true,
+      "tag": "FifoOrderViolated",
+      "equals": false
+    },
+    {
+      "always": true,
+      "tag": "AnyFault",
+      "equals": false
+    },
+    {
+      "always": true,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              -22,
+              -1,
+              -15
+            ],
+            "max": [
+              22,
+              0.7,
+              15
+            ]
+          }
+        }
+      },
+      "equals": 0
+    }
+  ]
+}

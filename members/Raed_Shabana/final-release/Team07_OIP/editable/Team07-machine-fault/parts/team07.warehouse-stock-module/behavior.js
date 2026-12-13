@@ -1,0 +1,5 @@
+definePart({
+  params: {},
+  step() {},
+})
+

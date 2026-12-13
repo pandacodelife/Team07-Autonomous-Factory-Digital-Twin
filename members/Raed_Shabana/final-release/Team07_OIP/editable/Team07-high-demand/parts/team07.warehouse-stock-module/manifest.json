@@ -1,0 +1,265 @@
+{
+  "id": "team07.warehouse-stock-module",
+  "name": "Wrapped Warehouse Stock Pair",
+  "category": "Storage",
+  "description": "Dual shrink-wrapped industrial pallet loads sized for standard 2.7 m / 2.8 m selective pallet rack bays and dock staging lanes (non-colliding static warehouse stock).",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "palletBase0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.16,
+            0.135,
+            0.96
+          ]
+        },
+        "offset": [
+          -0.64,
+          0.0675,
+          0
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.45,
+        "roughness": 0.55,
+        "collision": "none"
+      },
+      {
+        "name": "lowerTier0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.1,
+            0.42,
+            0.9
+          ]
+        },
+        "offset": [
+          -0.64,
+          0.345,
+          0
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.2,
+        "roughness": 0.6,
+        "collision": "none"
+      },
+      {
+        "name": "upperTier0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.06,
+            0.42,
+            0.86
+          ]
+        },
+        "offset": [
+          -0.64,
+          0.775,
+          0
+        ],
+        "color": [
+          0.07,
+          0.32,
+          0.42
+        ],
+        "metalness": 0.3,
+        "roughness": 0.5,
+        "collision": "none"
+      },
+      {
+        "name": "wrapFilm0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.14,
+            0.88,
+            0.94
+          ]
+        },
+        "offset": [
+          -0.64,
+          0.575,
+          0
+        ],
+        "color": [
+          0.65,
+          0.8,
+          0.88
+        ],
+        "opacity": 0.32,
+        "metalness": 0.1,
+        "roughness": 0.15,
+        "collision": "none"
+      },
+      {
+        "name": "palletLabel0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.24,
+            0.16,
+            0.01
+          ]
+        },
+        "offset": [
+          -0.64,
+          0.58,
+          0.475
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.1,
+        "roughness": 0.5,
+        "collision": "none"
+      },
+      {
+        "name": "palletBase1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.16,
+            0.135,
+            0.96
+          ]
+        },
+        "offset": [
+          0.64,
+          0.0675,
+          0
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.45,
+        "roughness": 0.55,
+        "collision": "none"
+      },
+      {
+        "name": "lowerTier1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.1,
+            0.42,
+            0.9
+          ]
+        },
+        "offset": [
+          0.64,
+          0.345,
+          0
+        ],
+        "color": [
+          0.4,
+          0.42,
+          0.45
+        ],
+        "metalness": 0.2,
+        "roughness": 0.6,
+        "collision": "none"
+      },
+      {
+        "name": "upperTier1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.06,
+            0.42,
+            0.86
+          ]
+        },
+        "offset": [
+          0.64,
+          0.775,
+          0
+        ],
+        "color": [
+          0.56,
+          0.59,
+          0.63
+        ],
+        "metalness": 0.3,
+        "roughness": 0.5,
+        "collision": "none"
+      },
+      {
+        "name": "wrapFilm1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.14,
+            0.88,
+            0.94
+          ]
+        },
+        "offset": [
+          0.64,
+          0.575,
+          0
+        ],
+        "color": [
+          0.65,
+          0.8,
+          0.88
+        ],
+        "opacity": 0.32,
+        "metalness": 0.1,
+        "roughness": 0.15,
+        "collision": "none"
+      },
+      {
+        "name": "palletLabel1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.24,
+            0.16,
+            0.01
+          ]
+        },
+        "offset": [
+          0.64,
+          0.58,
+          0.475
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.1,
+        "roughness": 0.5,
+        "collision": "none"
+      }
+    ],
+    "joints": [],
+    "bounds": {
+      "length": 2.4,
+      "width": 1,
+      "bottom": 0,
+      "top": 1.05
+    }
+  },
+  "materials": [],
+  "sdk": {
+    "level": 34,
+    "of": "v2:2197:fqrgbywyq0"
+  }
+}

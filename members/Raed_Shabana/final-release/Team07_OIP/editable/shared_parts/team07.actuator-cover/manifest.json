@@ -1,0 +1,168 @@
+{
+  "id": "team07.actuator-cover",
+  "name": "TA-700 Actuator Top Cover",
+  "category": "Products",
+  "description": "Anodized teal aluminum top cover assembly with bearing collar and output shaft stub, installed by M2 onto the machined TA-700 housing.",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "coverPlate",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.48,
+            0.06,
+            0.38
+          ]
+        },
+        "offset": [
+          0,
+          -0.02,
+          0
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.55,
+        "roughness": 0.32
+      },
+      {
+        "name": "bearingBoss",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.04,
+            0.22
+          ]
+        },
+        "offset": [
+          0,
+          0.03,
+          0
+        ],
+        "color": [
+          0.07,
+          0.32,
+          0.42
+        ],
+        "metalness": 0.6,
+        "roughness": 0.3
+      },
+      {
+        "name": "outputShaft",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.045,
+          "height": 0.035
+        },
+        "offset": [
+          0,
+          0.042,
+          0
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.9,
+        "roughness": 0.15,
+        "collision": "none"
+      },
+      {
+        "name": "bolt0_0",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.014,
+          "height": 0.016
+        },
+        "offset": [
+          -0.19,
+          0.016,
+          -0.14
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.85,
+        "roughness": 0.2,
+        "collision": "none"
+      },
+      {
+        "name": "bolt0_1",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.014,
+          "height": 0.016
+        },
+        "offset": [
+          -0.19,
+          0.016,
+          0.14
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.85,
+        "roughness": 0.2,
+        "collision": "none"
+      },
+      {
+        "name": "bolt1_0",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.014,
+          "height": 0.016
+        },
+        "offset": [
+          0.19,
+          0.016,
+          -0.14
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.85,
+        "roughness": 0.2,
+        "collision": "none"
+      },
+      {
+        "name": "bolt1_1",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.014,
+          "height": 0.016
+        },
+        "offset": [
+          0.19,
+          0.016,
+          0.14
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.85,
+        "roughness": 0.2,
+        "collision": "none"
+      }
+    ],
+    "joints": []
+  },
+  "cargo": {
+    "friction": 0.5,
+    "massParam": "mass"
+  },
+  "materials": []
+}

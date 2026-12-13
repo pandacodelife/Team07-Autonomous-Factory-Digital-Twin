@@ -1,0 +1,3271 @@
+{
+  "version": 4,
+  "parts": [
+    {
+      "id": "bld_hall",
+      "name": "Team07 Production Hall",
+      "locked": true,
+      "type": "building",
+      "position": [
+        0,
+        0,
+        2
+      ],
+      "rotationY": 0,
+      "params": {
+        "lengthSections": 5,
+        "widthSections": 3,
+        "heightSections": 1,
+        "columnSpacing": 1,
+        "rules": [
+          {
+            "wall": "B",
+            "run": 1,
+            "gap": 1,
+            "count": 2,
+            "start": 1,
+            "doorCount": 1,
+            "trailer": true
+          },
+          {
+            "wall": "personnel_door",
+            "run": 1,
+            "gap": 1,
+            "count": 1,
+            "start": 6,
+            "doorCount": 1,
+            "trailer": false
+          },
+          {
+            "wall": "dock_door",
+            "run": 1,
+            "gap": 1,
+            "count": 1,
+            "start": 10,
+            "doorCount": 2,
+            "trailer": true
+          },
+          {
+            "wall": "dock_door",
+            "run": 1,
+            "gap": 1,
+            "count": 1,
+            "start": 13,
+            "doorCount": 2,
+            "trailer": true
+          }
+        ],
+        "floorVisible": true,
+        "wallsVisible": true,
+        "roofVisible": true,
+        "brightness": 1,
+        "backgroundColor": "#9fb1c4",
+        "openDoors": [
+          "10:0",
+          "13:1"
+        ]
+      }
+    },
+    {
+      "id": "conv_rec",
+      "name": "Receiving Staging Stand",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -16.5,
+        0.8,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.4,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvRec_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_rec",
+      "name": "PE_Rec",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        -16.4,
+        0.8150000000000001,
+        -6.117
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_Rec"
+      }
+    },
+    {
+      "id": "spawner_raw",
+      "name": "Raw Material Order Admitter",
+      "type": "part",
+      "packageId": "oip.box-spawner",
+      "position": [
+        -16.4,
+        1.215,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "boxesPerMinute": 60,
+        "fixedRate": true,
+        "product": "team07.workpiece-raw",
+        "productSettings": "",
+        "boxColor": "#ffffff",
+        "boxColors": "",
+        "mixAttribute": "",
+        "mixValues": "",
+        "randomColors": false,
+        "length": 0.6,
+        "width": 0.4,
+        "height": 0.4,
+        "randomSize": false,
+        "mass": 10,
+        "turn": 180,
+        "turnSpread": 0,
+        "disable": false,
+        "release": "enable",
+        "keepSpacing": false,
+        "conveyorId": "",
+        "runTag": "RawSpawnCmd",
+        "countTag": "RawSpawnedCount"
+      }
+    },
+    {
+      "id": "rack_raw",
+      "name": "Raw Storage Rack 01 (North-West)",
+      "type": "part",
+      "packageId": "oip.rack",
+      "position": [
+        -19.5,
+        0,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 8.1,
+        "depth": 1.1,
+        "numShelves": 3,
+        "shelfSpacing": 1.6,
+        "enableAutoPoles": true,
+        "poleInterval": 2.7,
+        "shelfColor": "#8e939a",
+        "frameColor": "#2e5c96",
+        "beamColor": "#e86a1c",
+        "aisle": "RAW-01",
+        "locationLabels": true
+      }
+    },
+    {
+      "id": "rack_raw_2",
+      "name": "Raw Storage Rack 02 (North-West)",
+      "type": "part",
+      "packageId": "oip.rack",
+      "position": [
+        -19.5,
+        0,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 8.1,
+        "depth": 1.1,
+        "numShelves": 3,
+        "shelfSpacing": 1.6,
+        "enableAutoPoles": true,
+        "poleInterval": 2.7,
+        "shelfColor": "#8e939a",
+        "frameColor": "#2e5c96",
+        "beamColor": "#e86a1c",
+        "aisle": "RAW-02",
+        "locationLabels": true
+      }
+    },
+    {
+      "id": "stock_raw1_l1_0",
+      "name": "RAW-01 L1 Stock B1",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -22.2,
+        1.62,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw1_l2_0",
+      "name": "RAW-01 L2 Stock B1",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -22.2,
+        3.22,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw2_l1_0",
+      "name": "RAW-02 L1 Stock B1",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -22.2,
+        1.62,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw2_l2_0",
+      "name": "RAW-02 L2 Stock B1",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -22.2,
+        3.22,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw1_l1_1",
+      "name": "RAW-01 L1 Stock B2",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -19.5,
+        1.62,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw1_l2_1",
+      "name": "RAW-01 L2 Stock B2",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -19.5,
+        3.22,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw2_l1_1",
+      "name": "RAW-02 L1 Stock B2",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -19.5,
+        1.62,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw2_l2_1",
+      "name": "RAW-02 L2 Stock B2",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -19.5,
+        3.22,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw1_l1_2",
+      "name": "RAW-01 L1 Stock B3",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -16.8,
+        1.62,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw1_l2_2",
+      "name": "RAW-01 L2 Stock B3",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -16.8,
+        3.22,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw2_l1_2",
+      "name": "RAW-02 L1 Stock B3",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -16.8,
+        1.62,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_raw2_l2_2",
+      "name": "RAW-02 L2 Stock B3",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -16.8,
+        3.22,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "dock_raw_stage",
+      "name": "West Receiving Dock Staging Stock",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        -21.8,
+        0,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "bollards_raw1",
+      "name": "RAW-01 Rack End Protectors",
+      "type": "part",
+      "packageId": "oip.bollards",
+      "position": [
+        -15.05,
+        0,
+        -11.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "count": 2,
+        "spacing": 0.9,
+        "height": 1,
+        "radius": 0.06,
+        "color": "#f2b90c"
+      }
+    },
+    {
+      "id": "bollards_raw2",
+      "name": "RAW-02 Rack End Protectors",
+      "type": "part",
+      "packageId": "oip.bollards",
+      "position": [
+        -15.05,
+        0,
+        -8.8
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "count": 2,
+        "spacing": 0.9,
+        "height": 1,
+        "radius": 0.06,
+        "color": "#f2b90c"
+      }
+    },
+    {
+      "id": "mark_raw_zone",
+      "name": "RAW Warehouse Floor Zone",
+      "type": "part",
+      "packageId": "oip.floor-marking",
+      "position": [
+        -19.5,
+        0,
+        -10.15
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 9,
+        "width": 4.8,
+        "style": "border",
+        "stripeSize": 0.3,
+        "borderWidth": 0.14,
+        "primaryColor": "#2563eb",
+        "secondaryColor": "#1a1a1a00"
+      }
+    },
+    {
+      "id": "conv_in",
+      "name": "Z01 Inbound AGV Dock",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -10,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvIn_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_in",
+      "name": "PE_In",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        -9.65,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_In"
+      }
+    },
+    {
+      "id": "conv_m1",
+      "name": "Z02 M1 Machining Bed",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -8,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvM1_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "m1_cell",
+      "name": "M1 CNC Machining Cell",
+      "type": "part",
+      "packageId": "team07.m1-machining-cell",
+      "position": [
+        -8,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "cycleTimeSec": 24,
+        "enableTag": "LineEnable",
+        "pauseTag": "LinePause",
+        "stopCmdTag": "M1_StopCmd",
+        "clampCmdTag": "M1_ClampCmd",
+        "cycleCmdTag": "M1_CycleCmd",
+        "partPresentTag": "M1_PartPresent",
+        "isRawTag": "M1_IsRaw",
+        "isMachinedTag": "M1_IsMachined",
+        "clampedTag": "M1_Clamped",
+        "headDownTag": "M1_HeadDown",
+        "busyTag": "M1_Busy",
+        "cycleDoneTag": "M1_CycleDone",
+        "progressTag": "M1_Progress",
+        "faultTag": "M1_Fault"
+      }
+    },
+    {
+      "id": "conv_b1",
+      "name": "Z03 FIFO Buffer 1",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -6.2,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.6,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvB1_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_b1",
+      "name": "PE_B1",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        -5.7,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_B1"
+      }
+    },
+    {
+      "id": "conv_b2",
+      "name": "Z04 FIFO Buffer 2",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -4.6,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.6,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvB2_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_b2",
+      "name": "PE_B2",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        -4.1,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_B2"
+      }
+    },
+    {
+      "id": "conv_b3",
+      "name": "Z05 FIFO Buffer 3",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -3,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.6,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvB3_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_b3",
+      "name": "PE_B3",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        -2.5,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_B3"
+      }
+    },
+    {
+      "id": "conv_b4",
+      "name": "Z06 FIFO Buffer 4",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        -1.4,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.6,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvB4_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_b4",
+      "name": "PE_B4",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        -0.9,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_B4"
+      }
+    },
+    {
+      "id": "conv_b5",
+      "name": "Z07 FIFO Buffer 5",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        0.2,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.6,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvB5_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_b5",
+      "name": "PE_B5",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        0.7,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_B5"
+      }
+    },
+    {
+      "id": "conv_b6",
+      "name": "Z08 FIFO Buffer 6",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        1.8,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.6,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvB6_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_b6",
+      "name": "PE_B6",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        2.3,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_B6"
+      }
+    },
+    {
+      "id": "conv_m2",
+      "name": "Z09 M2 Assembly Bed",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        3.6,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvM2_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "cover_mag",
+      "name": "M2 Cover Feeder Magazine",
+      "type": "part",
+      "packageId": "team07.cover-magazine",
+      "position": [
+        3.6,
+        0.8,
+        -1.65
+      ],
+      "rotationY": 0,
+      "params": {
+        "enableTag": "M2_Enable",
+        "dispenseTag": "Mag_Dispense",
+        "coverReadyTag": "Mag_CoverReady",
+        "busyTag": "Mag_Busy",
+        "dispensedCountTag": "Mag_DispensedCount"
+      }
+    },
+    {
+      "id": "m2_gantry",
+      "name": "M2 Precision Assembly Gantry",
+      "type": "part",
+      "packageId": "team07.m2-gantry",
+      "position": [
+        3.6,
+        0,
+        -0.825
+      ],
+      "rotationY": 0,
+      "params": {
+        "speed": 1.4,
+        "enableTag": "M2_Enable",
+        "pauseTag": "M2_HoldOrFault",
+        "commandTag": "Gantry_Cmd",
+        "executeTag": "Gantry_Exec",
+        "gripTag": "Gantry_Grip",
+        "doneTag": "Gantry_Done",
+        "holdingTag": "Gantry_Holding",
+        "actualYTag": "Gantry_ActualY",
+        "actualZTag": "Gantry_ActualZ"
+      }
+    },
+    {
+      "id": "m2_press",
+      "name": "M2 Hydraulic Assembly Press",
+      "type": "part",
+      "packageId": "team07.m2-assembly-press",
+      "position": [
+        3.6,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "pressHoldSec": 23.5,
+        "enableTag": "M2_Enable",
+        "pauseTag": "LinePause",
+        "faultInTag": "M2Fault",
+        "stopCmdTag": "M2_StopCmd",
+        "clampCmdTag": "M2_ClampCmd",
+        "pressCmdTag": "M2_PressCmd",
+        "partPresentTag": "M2_PartPresent",
+        "hasM1Tag": "M2_HasM1",
+        "hasCoverTag": "M2_HasCover",
+        "hasM2Tag": "M2_HasM2",
+        "clampedTag": "M2_Clamped",
+        "ramDownTag": "M2_RamDown",
+        "ramUpTag": "M2_RamUp",
+        "busyTag": "M2_Busy",
+        "pressDoneTag": "M2_PressDone",
+        "progressTag": "M2_Progress"
+      }
+    },
+    {
+      "id": "conv_qc",
+      "name": "Z10 QC Inspection Bed",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        5.6,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [
+          [
+            0.15,
+            1.85,
+            1
+          ]
+        ],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvQC_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "qc_tunnel",
+      "name": "QC Optical Verification Tunnel",
+      "type": "part",
+      "packageId": "team07.qc-tunnel",
+      "position": [
+        5.6,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "stopCmdTag": "QC_StopCmd",
+        "approvePassTag": "QC_ApprovePass",
+        "rejectPushTag": "QC_RejectPush",
+        "presentTag": "QC_Present",
+        "hasM1Tag": "QC_HasM1",
+        "hasCoverTag": "QC_HasCover",
+        "hasM2Tag": "QC_HasM2",
+        "validProductTag": "QC_ValidProduct",
+        "pusherHomeTag": "QC_PusherHome",
+        "pusherOutTag": "QC_PusherOut"
+      }
+    },
+    {
+      "id": "conv_rej",
+      "name": "QC Quarantine Reject Spur",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        5.6,
+        0.8,
+        1.65
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "length": 2,
+        "width": 1.4,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.45,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvRej_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_quarantine",
+      "name": "PE_Quarantine",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        6.356999999999999,
+        0.8150000000000001,
+        1.8499999999999999
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "maxRange": 1.44,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_Quarantine"
+      }
+    },
+    {
+      "id": "conv_out",
+      "name": "Z11 Outbound AGV Dock",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        7.6,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvOut_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_out",
+      "name": "PE_Out",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        8.12,
+        0.8150000000000001,
+        -0.6170000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_Out"
+      }
+    },
+    {
+      "id": "conv_disp",
+      "name": "Finished Goods Dispatch Dock",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        15.2,
+        0.8,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 3.6,
+        "width": 1.12,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.85,
+        "accelTime": 0.08,
+        "decelTime": 0.08,
+        "friction": 0.48,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.14,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvDisp_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_disp",
+      "name": "PE_Disp_Landed",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        14.3,
+        0.8150000000000001,
+        -6.117
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.1600000000000001,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_Disp_Landed"
+      }
+    },
+    {
+      "id": "disp_gate",
+      "name": "Shipping Dispatch Boundary",
+      "type": "part",
+      "packageId": "oip.despawner",
+      "position": [
+        17.4,
+        0.8,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.4,
+        "width": 1.4,
+        "height": 1.2,
+        "countOnly": "team07.workpiece-machined",
+        "showReadout": true,
+        "countTag": "DispatchCount",
+        "rateTag": "",
+        "cycleTag": "",
+        "blockTag": "DispBlock"
+      }
+    },
+    {
+      "id": "rack_fg",
+      "name": "FG Storage Rack 01 (North-East)",
+      "type": "part",
+      "packageId": "oip.rack",
+      "position": [
+        19.5,
+        0,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 8.1,
+        "depth": 1.1,
+        "numShelves": 3,
+        "shelfSpacing": 1.6,
+        "enableAutoPoles": true,
+        "poleInterval": 2.7,
+        "shelfColor": "#8e939a",
+        "frameColor": "#2e5c96",
+        "beamColor": "#e86a1c",
+        "aisle": "FG-01",
+        "locationLabels": true
+      }
+    },
+    {
+      "id": "rack_fg_2",
+      "name": "FG Storage Rack 02 (North-East)",
+      "type": "part",
+      "packageId": "oip.rack",
+      "position": [
+        19.5,
+        0,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 8.1,
+        "depth": 1.1,
+        "numShelves": 3,
+        "shelfSpacing": 1.6,
+        "enableAutoPoles": true,
+        "poleInterval": 2.7,
+        "shelfColor": "#8e939a",
+        "frameColor": "#2e5c96",
+        "beamColor": "#e86a1c",
+        "aisle": "FG-02",
+        "locationLabels": true
+      }
+    },
+    {
+      "id": "stock_fg1_l1_0",
+      "name": "FG-01 L1 Stock B1",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        16.8,
+        1.62,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg1_l2_0",
+      "name": "FG-01 L2 Stock B1",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        16.8,
+        3.22,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg2_l1_0",
+      "name": "FG-02 L1 Stock B1",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        16.8,
+        1.62,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg2_l2_0",
+      "name": "FG-02 L2 Stock B1",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        16.8,
+        3.22,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg1_l1_1",
+      "name": "FG-01 L1 Stock B2",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        19.5,
+        1.62,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg1_l2_1",
+      "name": "FG-01 L2 Stock B2",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        19.5,
+        3.22,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg2_l1_1",
+      "name": "FG-02 L1 Stock B2",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        19.5,
+        1.62,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg2_l2_1",
+      "name": "FG-02 L2 Stock B2",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        19.5,
+        3.22,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg1_l1_2",
+      "name": "FG-01 L1 Stock B3",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        22.2,
+        1.62,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg1_l2_2",
+      "name": "FG-01 L2 Stock B3",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        22.2,
+        3.22,
+        -11.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg2_l1_2",
+      "name": "FG-02 L1 Stock B3",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        22.2,
+        1.62,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_fg2_l2_2",
+      "name": "FG-02 L2 Stock B3",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        22.2,
+        3.22,
+        -8.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "dock_fg_stage",
+      "name": "East Shipping Dock Staging Stock",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        21.8,
+        0,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "bollards_fg1",
+      "name": "FG-01 Rack End Protectors",
+      "type": "part",
+      "packageId": "oip.bollards",
+      "position": [
+        15.05,
+        0,
+        -11.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "count": 2,
+        "spacing": 0.9,
+        "height": 1,
+        "radius": 0.06,
+        "color": "#f2b90c"
+      }
+    },
+    {
+      "id": "bollards_fg2",
+      "name": "FG-02 Rack End Protectors",
+      "type": "part",
+      "packageId": "oip.bollards",
+      "position": [
+        15.05,
+        0,
+        -8.8
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "count": 2,
+        "spacing": 0.9,
+        "height": 1,
+        "radius": 0.06,
+        "color": "#f2b90c"
+      }
+    },
+    {
+      "id": "mark_fg_zone",
+      "name": "FG Warehouse Floor Zone",
+      "type": "part",
+      "packageId": "oip.floor-marking",
+      "position": [
+        19.5,
+        0,
+        -10.15
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 9,
+        "width": 4.8,
+        "style": "border",
+        "stripeSize": 0.3,
+        "borderWidth": 0.14,
+        "primaryColor": "#2563eb",
+        "secondaryColor": "#1a1a1a00"
+      }
+    },
+    {
+      "id": "scanner_in",
+      "name": "Inbound Line Barcode Scanner",
+      "type": "part",
+      "packageId": "oip.barcode-scanner",
+      "position": [
+        -9.3,
+        0,
+        0
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "width": 1.24,
+        "surfaceHeight": 0.8,
+        "clearance": 0.7,
+        "readDepth": 0.5,
+        "codeMark": "code",
+        "showBeam": true,
+        "beamColor": "#00d4ff",
+        "readTag": "RecScanRead",
+        "countTag": "RecScanCount",
+        "codeTag": "",
+        "labelTag": ""
+      }
+    },
+    {
+      "id": "scanner_qc",
+      "name": "Post-QC Barcode Scanner",
+      "type": "part",
+      "packageId": "oip.barcode-scanner",
+      "position": [
+        6.55,
+        0,
+        0
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "width": 1.24,
+        "surfaceHeight": 0.8,
+        "clearance": 0.7,
+        "readDepth": 0.5,
+        "codeMark": "code",
+        "showBeam": true,
+        "beamColor": "#00d4ff",
+        "readTag": "QCScanRead",
+        "countTag": "QCScanCount",
+        "codeTag": "",
+        "labelTag": ""
+      }
+    },
+    {
+      "id": "scanner_disp",
+      "name": "Shipping Dispatch Barcode Scanner",
+      "type": "part",
+      "packageId": "oip.barcode-scanner",
+      "position": [
+        16.45,
+        0,
+        -5.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "width": 1.24,
+        "surfaceHeight": 0.8,
+        "clearance": 0.7,
+        "readDepth": 0.5,
+        "codeMark": "code",
+        "showBeam": true,
+        "beamColor": "#00d4ff",
+        "readTag": "DispScanRead",
+        "countTag": "DispScanCount",
+        "codeTag": "",
+        "labelTag": ""
+      }
+    },
+    {
+      "id": "lc_in",
+      "name": "Cell Infeed Safety Light Curtain",
+      "type": "part",
+      "packageId": "oip.light-curtain",
+      "position": [
+        -9.5,
+        0,
+        0
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "width": 1.44,
+        "fieldBottom": 0.72,
+        "fieldHeight": 1.25,
+        "showBeam": true,
+        "tag": "LC_In_Clear",
+        "mutingLampTag": "LineEnable"
+      }
+    },
+    {
+      "id": "lc_out",
+      "name": "Cell Outfeed Safety Light Curtain",
+      "type": "part",
+      "packageId": "oip.light-curtain",
+      "position": [
+        6.8,
+        0,
+        0
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "width": 1.44,
+        "fieldBottom": 0.72,
+        "fieldHeight": 1.25,
+        "showBeam": true,
+        "tag": "LC_Out_Clear",
+        "mutingLampTag": "LineEnable"
+      }
+    },
+    {
+      "id": "cam_qc",
+      "name": "QC Optical Inspection Vision Camera",
+      "type": "part",
+      "packageId": "oip.vision-camera",
+      "position": [
+        5.6,
+        0,
+        -1.35
+      ],
+      "rotationY": 0,
+      "params": {
+        "mountHeight": 2.35,
+        "reach": 1.05,
+        "tiltDeg": -10,
+        "fovDeg": 55,
+        "resX": 640,
+        "resY": 480,
+        "fps": 15
+      }
+    },
+    {
+      "id": "robot_m1_ped",
+      "name": "M1 Robot Pedestal",
+      "type": "part",
+      "packageId": "oip.shape",
+      "position": [
+        -8,
+        0,
+        -1.75
+      ],
+      "rotationY": 0,
+      "params": {
+        "shape": "cylinder",
+        "length": 0.9,
+        "width": 0.9,
+        "height": 0.55,
+        "sides": 24,
+        "color": "#3f4650",
+        "solid": true
+      }
+    },
+    {
+      "id": "robot_m1",
+      "name": "M1 CNC Tending 6-Axis Robot",
+      "type": "part",
+      "packageId": "oip.six-axis-robot",
+      "position": [
+        -8,
+        0.55,
+        -1.75
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "speed": 120,
+        "accel": 720,
+        "jointSpeeds": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "jointAccels": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "scale": 0.72,
+        "tool": "gripper",
+        "toolSizeX": 0.5,
+        "toolSizeZ": 0.5,
+        "cupPitchX": 0.1,
+        "cupPitchZ": 0.1,
+        "cupMarginX": 0.05,
+        "cupMarginZ": 0.05,
+        "cupsEnabled": false,
+        "commandTag": "Robot1_Cmd",
+        "executeTag": "Robot1_Exec",
+        "doneTag": "Robot1_Done",
+        "readyTag": "Robot1_Ready",
+        "busyTag": "Robot1_Busy",
+        "homeTag": "",
+        "faultTag": "Robot1_Fault",
+        "resetTag": "",
+        "enableTag": "Robot1_Enable",
+        "gripperTag": "Robot1_Grip",
+        "in1Tag": "",
+        "in2Tag": "",
+        "in3Tag": "",
+        "in4Tag": "",
+        "out1Tag": "",
+        "out2Tag": "",
+        "out3Tag": "",
+        "out4Tag": "",
+        "waypoints": [
+          [
+            0,
+            -42,
+            88,
+            0,
+            75,
+            0
+          ],
+          [
+            0,
+            -22,
+            60,
+            0,
+            78,
+            0
+          ],
+          [
+            -14,
+            -18,
+            54,
+            0,
+            82,
+            0
+          ]
+        ],
+        "waypointNames": "Home\nPick\nPlace",
+        "blendWaypoints": [],
+        "blendDeg": 12,
+        "jobs": [],
+        "jobNames": "",
+        "pose": [
+          [
+            0,
+            -42,
+            88,
+            0,
+            75,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "robot_m2_ped",
+      "name": "M2 Robot Pedestal",
+      "type": "part",
+      "packageId": "oip.shape",
+      "position": [
+        3.6,
+        0,
+        1.7
+      ],
+      "rotationY": 0,
+      "params": {
+        "shape": "cylinder",
+        "length": 0.9,
+        "width": 0.9,
+        "height": 0.55,
+        "sides": 24,
+        "color": "#3f4650",
+        "solid": true
+      }
+    },
+    {
+      "id": "robot_m2",
+      "name": "M2 Assembly Assist 6-Axis Robot",
+      "type": "part",
+      "packageId": "oip.six-axis-robot",
+      "position": [
+        3.6,
+        0.55,
+        1.7
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "speed": 120,
+        "accel": 720,
+        "jointSpeeds": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "jointAccels": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "scale": 0.72,
+        "tool": "gripper",
+        "toolSizeX": 0.5,
+        "toolSizeZ": 0.5,
+        "cupPitchX": 0.1,
+        "cupPitchZ": 0.1,
+        "cupMarginX": 0.05,
+        "cupMarginZ": 0.05,
+        "cupsEnabled": false,
+        "commandTag": "Robot2_Cmd",
+        "executeTag": "Robot2_Exec",
+        "doneTag": "Robot2_Done",
+        "readyTag": "Robot2_Ready",
+        "busyTag": "Robot2_Busy",
+        "homeTag": "",
+        "faultTag": "Robot2_Fault",
+        "resetTag": "",
+        "enableTag": "Robot2_Enable",
+        "gripperTag": "Robot2_Grip",
+        "in1Tag": "",
+        "in2Tag": "",
+        "in3Tag": "",
+        "in4Tag": "",
+        "out1Tag": "",
+        "out2Tag": "",
+        "out3Tag": "",
+        "out4Tag": "",
+        "waypoints": [
+          [
+            0,
+            -42,
+            88,
+            0,
+            75,
+            0
+          ],
+          [
+            0,
+            -22,
+            60,
+            0,
+            78,
+            0
+          ],
+          [
+            14,
+            -18,
+            54,
+            0,
+            82,
+            0
+          ]
+        ],
+        "waypointNames": "Home\nPick\nPlace",
+        "blendWaypoints": [],
+        "blendDeg": 12,
+        "jobs": [],
+        "jobNames": "",
+        "pose": [
+          [
+            0,
+            -42,
+            88,
+            0,
+            75,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "util_bridge_w",
+      "name": "West Overhead Utility & Busway Bridge",
+      "type": "part",
+      "packageId": "team07.utility-bridge",
+      "position": [
+        -3,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "util_bridge_e",
+      "name": "East Overhead Utility & Busway Bridge",
+      "type": "part",
+      "packageId": "team07.utility-bridge",
+      "position": [
+        0.2,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "agv_1",
+      "name": "AGV-01 Inbound",
+      "type": "part",
+      "packageId": "oip.agv",
+      "position": [
+        -13.75,
+        0,
+        4.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "driveSpeed": 2.4,
+        "turnSpeed": 120,
+        "liftSpeed": 1.5,
+        "maxLiftHeight": 2.5,
+        "forkSpread": 0.46,
+        "reverseRange": 3.5,
+        "commandTag": "AGV1_Cmd",
+        "executeTag": "AGV1_Exec",
+        "doneTag": "AGV1_Done",
+        "forkTag": "AGV1_Fork",
+        "waypoints": [
+          [
+            -13.75,
+            4.5,
+            90,
+            0
+          ],
+          [
+            -12.75,
+            -5.5,
+            180,
+            0.819
+          ],
+          [
+            -14.95,
+            -5.5,
+            180,
+            0.819
+          ],
+          [
+            -14.95,
+            -5.5,
+            180,
+            0.901
+          ],
+          [
+            -12.75,
+            -5.5,
+            180,
+            0.901
+          ],
+          [
+            -13.75,
+            0,
+            0,
+            0.901
+          ],
+          [
+            -11.55,
+            0,
+            0,
+            0.901
+          ],
+          [
+            -11.55,
+            0,
+            0,
+            0.845
+          ],
+          [
+            -13.75,
+            0,
+            0,
+            0.819
+          ]
+        ]
+      }
+    },
+    {
+      "id": "agv_2",
+      "name": "AGV-02 Outbound",
+      "type": "part",
+      "packageId": "oip.agv",
+      "position": [
+        11.35,
+        0,
+        4.5
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "driveSpeed": 2.4,
+        "turnSpeed": 120,
+        "liftSpeed": 1.5,
+        "maxLiftHeight": 2.5,
+        "forkSpread": 0.46,
+        "reverseRange": 3.5,
+        "commandTag": "AGV2_Cmd",
+        "executeTag": "AGV2_Exec",
+        "doneTag": "AGV2_Done",
+        "forkTag": "AGV2_Fork",
+        "waypoints": [
+          [
+            11.35,
+            4.5,
+            90,
+            0
+          ],
+          [
+            11.35,
+            0,
+            180,
+            0.819
+          ],
+          [
+            9,
+            0,
+            180,
+            0.819
+          ],
+          [
+            9,
+            0,
+            180,
+            0.901
+          ],
+          [
+            11.35,
+            0,
+            180,
+            0.901
+          ],
+          [
+            10.65,
+            -5.5,
+            0,
+            0.901
+          ],
+          [
+            12.85,
+            -5.5,
+            0,
+            0.901
+          ],
+          [
+            12.85,
+            -5.5,
+            0,
+            0.845
+          ],
+          [
+            10.65,
+            -5.5,
+            0,
+            0.819
+          ]
+        ]
+      }
+    },
+    {
+      "id": "agv_3",
+      "name": "AGV-03 Pallet Rack Forklift",
+      "type": "part",
+      "packageId": "oip.agv",
+      "position": [
+        14.6,
+        0,
+        10.15
+      ],
+      "rotationY": 3.141592653589793,
+      "params": {
+        "driveSpeed": 2.4,
+        "turnSpeed": 120,
+        "liftSpeed": 1.5,
+        "maxLiftHeight": 3.6,
+        "forkSpread": 0.46,
+        "reverseRange": 3.5,
+        "commandTag": "AGV3_Cmd",
+        "executeTag": "AGV3_Exec",
+        "doneTag": "AGV3_Done",
+        "forkTag": "AGV3_Fork",
+        "waypoints": [
+          [
+            14.6,
+            10.15,
+            180,
+            0
+          ],
+          [
+            12.82,
+            10.15,
+            -90,
+            0
+          ],
+          [
+            12.82,
+            13.8,
+            180,
+            0
+          ],
+          [
+            12.82,
+            13.8,
+            180,
+            0.8190000000000001
+          ],
+          [
+            10.32,
+            13.8,
+            180,
+            0.8190000000000001
+          ],
+          [
+            10.32,
+            13.8,
+            180,
+            0.901
+          ],
+          [
+            12.82,
+            13.8,
+            180,
+            0.901
+          ],
+          [
+            12.82,
+            10.15,
+            0,
+            0.901
+          ],
+          [
+            17.1,
+            10.15,
+            -90,
+            1.701
+          ],
+          [
+            17.1,
+            12.35,
+            -90,
+            1.701
+          ],
+          [
+            17.1,
+            12.35,
+            -90,
+            1.665
+          ],
+          [
+            17.1,
+            10.15,
+            -90,
+            1.645
+          ],
+          [
+            19.9,
+            10.15,
+            -90,
+            1.701
+          ],
+          [
+            19.9,
+            12.35,
+            -90,
+            1.701
+          ],
+          [
+            19.9,
+            12.35,
+            -90,
+            1.665
+          ],
+          [
+            19.9,
+            10.15,
+            -90,
+            1.645
+          ],
+          [
+            17.1,
+            10.15,
+            -90,
+            3.301
+          ],
+          [
+            17.1,
+            12.35,
+            -90,
+            3.301
+          ],
+          [
+            17.1,
+            12.35,
+            -90,
+            3.265
+          ],
+          [
+            17.1,
+            10.15,
+            -90,
+            3.245
+          ],
+          [
+            19.9,
+            10.15,
+            -90,
+            3.301
+          ],
+          [
+            19.9,
+            12.35,
+            -90,
+            3.301
+          ],
+          [
+            19.9,
+            12.35,
+            -90,
+            3.265
+          ],
+          [
+            19.9,
+            10.15,
+            -90,
+            3.245
+          ]
+        ]
+      }
+    },
+    {
+      "id": "conv_wrap",
+      "name": "SE Pallet Stretch-Wrapper Infeed Conveyor",
+      "type": "part",
+      "packageId": "oip.roller-conveyor",
+      "position": [
+        7.8,
+        0.8,
+        13.8
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 3.4,
+        "width": 1.32,
+        "frameHeight": 0.17,
+        "fpmUnits": false,
+        "speedFpm": 197,
+        "speed": 0.55,
+        "accelTime": 0.2,
+        "decelTime": 0.2,
+        "friction": 0.42,
+        "skew": 0,
+        "tiltDeg": 0,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.15,
+        "guardOpenings": [],
+        "standHeight": 0.8,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "ConvWrap_Run",
+        "runningTag": "",
+        "speedAt30": 1,
+        "speedAt30Fpm": 197,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pe_pack_in",
+      "name": "PE_Pack_In",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        7.45,
+        0.8150000000000001,
+        13.083
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.4,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_Pack_In"
+      }
+    },
+    {
+      "id": "pe_rack_pick",
+      "name": "PE_Rack_Pick",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        9.35,
+        0.8150000000000001,
+        13.083
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.4,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "PE_Rack_Pick"
+      }
+    },
+    {
+      "id": "spawner_pack",
+      "name": "SE Shipping Pallet Admitter",
+      "type": "part",
+      "packageId": "oip.box-spawner",
+      "position": [
+        6.8,
+        1.38,
+        13.8
+      ],
+      "rotationY": 0,
+      "params": {
+        "boxesPerMinute": 60,
+        "fixedRate": true,
+        "product": "team07.shipping-pallet",
+        "productSettings": "",
+        "boxColor": "#ffffff",
+        "boxColors": "",
+        "mixAttribute": "",
+        "mixValues": "",
+        "randomColors": false,
+        "length": 0.6,
+        "width": 0.4,
+        "height": 0.4,
+        "randomSize": false,
+        "mass": 10,
+        "turn": 90,
+        "turnSpread": 0,
+        "disable": false,
+        "release": "enable",
+        "keepSpacing": false,
+        "conveyorId": "",
+        "runTag": "PackSpawnCmd",
+        "countTag": "PackSpawnedCount"
+      }
+    },
+    {
+      "id": "wrapper_fg",
+      "name": "Rotary Arm Pallet Stretch-Wrapper",
+      "type": "part",
+      "packageId": "oip.stretch-wrapper",
+      "position": [
+        7.8,
+        0.8,
+        13.8
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "rpm": 28,
+        "overlap": 60,
+        "liftSpeed": 0.45,
+        "baseTurns": 1,
+        "topTurns": 1,
+        "autoWrap": false,
+        "standHeight": 0.8,
+        "frameColor": "#24507a",
+        "armColor": "#f2bd0f",
+        "showBeam": true,
+        "startTag": "Wrap_Start",
+        "enableTag": "LineEnable",
+        "busyTag": "Wrap_Busy",
+        "doneTag": "Wrap_Done",
+        "inPositionTag": "Wrap_InPos"
+      }
+    },
+    {
+      "id": "rack_fg_active",
+      "name": "SE Active Put-Away Pallet Rack (AGV-03)",
+      "type": "part",
+      "packageId": "oip.rack",
+      "position": [
+        18.5,
+        0,
+        13.8
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 5.6,
+        "depth": 1.1,
+        "numShelves": 3,
+        "shelfSpacing": 1.6,
+        "enableAutoPoles": true,
+        "poleInterval": 2.8,
+        "shelfColor": "#8e939a",
+        "frameColor": "#2e5c96",
+        "beamColor": "#e86a1c",
+        "aisle": "FG-ACT",
+        "locationLabels": true
+      }
+    },
+    {
+      "id": "stock_active_l3_0",
+      "name": "SE Active Rack L3 Reserve B1",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        17.1,
+        4.82,
+        13.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "stock_active_l3_1",
+      "name": "SE Active Rack L3 Reserve B2",
+      "type": "part",
+      "packageId": "team07.warehouse-stock-module",
+      "position": [
+        19.9,
+        4.82,
+        13.8
+      ],
+      "rotationY": 0,
+      "params": {}
+    },
+    {
+      "id": "op_console",
+      "name": "Operator HMI Console",
+      "type": "part",
+      "packageId": "team07.operator-console",
+      "position": [
+        -1.5,
+        0,
+        4.2
+      ],
+      "rotationY": 0,
+      "params": {
+        "stateTag": "FactoryState",
+        "completedTag": "Completed",
+        "wipTag": "WipCount",
+        "faultTag": "AnyFault"
+      }
+    },
+    {
+      "id": "pb_start",
+      "name": "START Push Button",
+      "type": "part",
+      "packageId": "oip.push-button",
+      "position": [
+        -1.8,
+        1.08,
+        4.5600000000000005
+      ],
+      "rotationY": 0,
+      "params": {
+        "emergencyStop": false,
+        "text": "START",
+        "buttonColor": "#1f8a3b",
+        "momentary": true,
+        "startPressed": false,
+        "startStruck": false,
+        "normallyClosed": false,
+        "lampSource": "tag",
+        "tag": "PB_Start",
+        "lampTag": "LampRunning"
+      }
+    },
+    {
+      "id": "pb_pause",
+      "name": "PAUSE Push Button",
+      "type": "part",
+      "packageId": "oip.push-button",
+      "position": [
+        -1.6,
+        1.08,
+        4.5600000000000005
+      ],
+      "rotationY": 0,
+      "params": {
+        "emergencyStop": false,
+        "text": "PAUSE",
+        "buttonColor": "#d9910a",
+        "momentary": true,
+        "startPressed": false,
+        "startStruck": false,
+        "normallyClosed": false,
+        "lampSource": "tag",
+        "tag": "PB_Pause",
+        "lampTag": "LampPaused"
+      }
+    },
+    {
+      "id": "pb_stop",
+      "name": "STOP / E-STOP Button",
+      "type": "part",
+      "packageId": "oip.push-button",
+      "position": [
+        -1.4,
+        1.08,
+        4.5600000000000005
+      ],
+      "rotationY": 0,
+      "params": {
+        "emergencyStop": true,
+        "text": "E-STOP",
+        "buttonColor": "#b3140f",
+        "momentary": false,
+        "startPressed": false,
+        "startStruck": false,
+        "normallyClosed": false,
+        "lampSource": "press",
+        "tag": "PB_EStopOK",
+        "lampTag": ""
+      }
+    },
+    {
+      "id": "pb_fault",
+      "name": "M2 FAULT / RESET Button",
+      "type": "part",
+      "packageId": "oip.push-button",
+      "position": [
+        -1.2,
+        1.08,
+        4.5600000000000005
+      ],
+      "rotationY": 0,
+      "params": {
+        "emergencyStop": false,
+        "text": "FAULT",
+        "buttonColor": "#b83227",
+        "momentary": true,
+        "startPressed": false,
+        "startStruck": false,
+        "normallyClosed": false,
+        "lampSource": "tag",
+        "tag": "PB_FaultInject",
+        "lampTag": "M2Fault"
+      }
+    },
+    {
+      "id": "ctrl_cabinet",
+      "name": "Main PLC Control Cabinet",
+      "type": "part",
+      "packageId": "team07.control-cabinet",
+      "position": [
+        -6,
+        0,
+        4.4
+      ],
+      "rotationY": 0,
+      "params": {
+        "powerTag": "LineEnable",
+        "alarmTag": "AnyFault"
+      }
+    },
+    {
+      "id": "ctrl_cab_m1",
+      "name": "M1 Cell Drive & Robot Cabinet",
+      "type": "part",
+      "packageId": "team07.control-cabinet",
+      "position": [
+        -8.2,
+        0,
+        3.55
+      ],
+      "rotationY": 0,
+      "params": {
+        "powerTag": "LineEnable",
+        "alarmTag": "AnyFault"
+      }
+    },
+    {
+      "id": "ctrl_cab_m2",
+      "name": "M2 Cell Drive & Robot Cabinet",
+      "type": "part",
+      "packageId": "team07.control-cabinet",
+      "position": [
+        3.2,
+        0,
+        3.55
+      ],
+      "rotationY": 0,
+      "params": {
+        "powerTag": "LineEnable",
+        "alarmTag": "AnyFault"
+      }
+    },
+    {
+      "id": "master_stack",
+      "name": "Master Cell Stack Light",
+      "type": "part",
+      "packageId": "oip.stack-light",
+      "position": [
+        -6,
+        2.1,
+        4.4
+      ],
+      "rotationY": 0,
+      "params": {
+        "segments": 3,
+        "value": 1,
+        "tag": "MasterStackBits"
+      }
+    },
+    {
+      "id": "fence_n1",
+      "name": "North Fence West",
+      "type": "part",
+      "packageId": "oip.fence",
+      "position": [
+        -6.5,
+        0,
+        -3.4
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 6,
+        "height": 2,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "omitPostStart": false,
+        "omitPostEnd": false
+      }
+    },
+    {
+      "id": "fence_n2",
+      "name": "North Fence Mid",
+      "type": "part",
+      "packageId": "oip.fence",
+      "position": [
+        -0.5,
+        0,
+        -3.4
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 6,
+        "height": 2,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "omitPostStart": true,
+        "omitPostEnd": false
+      }
+    },
+    {
+      "id": "fence_n3",
+      "name": "North Fence East",
+      "type": "part",
+      "packageId": "oip.fence",
+      "position": [
+        4.5,
+        0,
+        -3.4
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 4,
+        "height": 2,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "omitPostStart": true,
+        "omitPostEnd": false
+      }
+    },
+    {
+      "id": "fence_wn",
+      "name": "West Return North",
+      "type": "part",
+      "packageId": "oip.fence",
+      "position": [
+        -9.5,
+        0,
+        -2.1
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "length": 2.6,
+        "height": 2,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "omitPostStart": true,
+        "omitPostEnd": false
+      }
+    },
+    {
+      "id": "fence_ws",
+      "name": "West Return South",
+      "type": "part",
+      "packageId": "oip.fence",
+      "position": [
+        -9.5,
+        0,
+        1.85
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "length": 2.1,
+        "height": 2,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "omitPostStart": false,
+        "omitPostEnd": true
+      }
+    },
+    {
+      "id": "fence_en",
+      "name": "East Return North",
+      "type": "part",
+      "packageId": "oip.fence",
+      "position": [
+        6.5,
+        0,
+        -2.1
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "length": 2.6,
+        "height": 2,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "omitPostStart": false,
+        "omitPostEnd": true
+      }
+    },
+    {
+      "id": "fence_s1",
+      "name": "South Fence West",
+      "type": "part",
+      "packageId": "oip.fence",
+      "position": [
+        -6.5,
+        0,
+        2.9
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 6,
+        "height": 2,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "omitPostStart": false,
+        "omitPostEnd": false
+      }
+    },
+    {
+      "id": "fence_s2",
+      "name": "South Fence Mid",
+      "type": "part",
+      "packageId": "oip.fence",
+      "position": [
+        -1.5,
+        0,
+        2.9
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 4,
+        "height": 2,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "omitPostStart": true,
+        "omitPostEnd": false
+      }
+    },
+    {
+      "id": "maint_gate",
+      "name": "M2 Maintenance Safety Gate",
+      "type": "part",
+      "packageId": "oip.safety-gate",
+      "position": [
+        1.2,
+        0,
+        2.9
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.4,
+        "open": false,
+        "openAngle": 110,
+        "openSpeed": 180,
+        "normallyClosed": false,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "handleColor": "#c91717",
+        "omitPostStart": true,
+        "omitPostEnd": false,
+        "tag": "SafetyGateOpen"
+      }
+    },
+    {
+      "id": "fence_s3",
+      "name": "South Fence East",
+      "type": "part",
+      "packageId": "oip.fence",
+      "position": [
+        3.2,
+        0,
+        2.9
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2.6,
+        "height": 2,
+        "postColor": "#f2bd0f",
+        "meshColor": "#0d0d0d",
+        "omitPostStart": true,
+        "omitPostEnd": false
+      }
+    },
+    {
+      "id": "mark_agv1_aisle",
+      "name": "AGV-01 Inbound Aisle",
+      "type": "part",
+      "packageId": "oip.floor-marking",
+      "position": [
+        -13.75,
+        0,
+        -1.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 3.4,
+        "width": 10.5,
+        "style": "border",
+        "stripeSize": 0.3,
+        "borderWidth": 0.14,
+        "primaryColor": "#d99a0b",
+        "secondaryColor": "#1a1a1a00"
+      }
+    },
+    {
+      "id": "mark_agv1_chg",
+      "name": "AGV-01 Charge Bay",
+      "type": "part",
+      "packageId": "oip.floor-marking",
+      "position": [
+        -13.75,
+        0,
+        4.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2.4,
+        "width": 2.8,
+        "style": "hazard",
+        "stripeSize": 0.25,
+        "borderWidth": 0.1,
+        "primaryColor": "#e5a812",
+        "secondaryColor": "#1c1f24"
+      }
+    },
+    {
+      "id": "mark_agv2_aisle",
+      "name": "AGV-02 Outbound Aisle",
+      "type": "part",
+      "packageId": "oip.floor-marking",
+      "position": [
+        11.35,
+        0,
+        -1.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 3.4,
+        "width": 10.5,
+        "style": "border",
+        "stripeSize": 0.3,
+        "borderWidth": 0.14,
+        "primaryColor": "#d99a0b",
+        "secondaryColor": "#1a1a1a00"
+      }
+    },
+    {
+      "id": "mark_agv2_chg",
+      "name": "AGV-02 Charge Bay",
+      "type": "part",
+      "packageId": "oip.floor-marking",
+      "position": [
+        11.35,
+        0,
+        4.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2.4,
+        "width": 2.8,
+        "style": "hazard",
+        "stripeSize": 0.25,
+        "borderWidth": 0.1,
+        "primaryColor": "#e5a812",
+        "secondaryColor": "#1c1f24"
+      }
+    },
+    {
+      "id": "mark_se_aisle",
+      "name": "AGV-03 SE Put-Away Aisle",
+      "type": "part",
+      "packageId": "oip.floor-marking",
+      "position": [
+        15.5,
+        0,
+        11.2
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 12,
+        "width": 5.8,
+        "style": "border",
+        "stripeSize": 0.3,
+        "borderWidth": 0.14,
+        "primaryColor": "#d99a0b",
+        "secondaryColor": "#1a1a1a00"
+      }
+    },
+    {
+      "id": "mark_agv3_chg",
+      "name": "AGV-03 Charge Bay",
+      "type": "part",
+      "packageId": "oip.floor-marking",
+      "position": [
+        14.6,
+        0,
+        10.15
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2.8,
+        "width": 2.2,
+        "style": "hazard",
+        "stripeSize": 0.25,
+        "borderWidth": 0.1,
+        "primaryColor": "#e5a812",
+        "secondaryColor": "#1c1f24"
+      }
+    },
+    {
+      "id": "mark_walkway",
+      "name": "Operator & Maintenance Walkway",
+      "type": "part",
+      "packageId": "oip.floor-marking",
+      "position": [
+        -1,
+        0,
+        5.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 18,
+        "width": 1.8,
+        "style": "solid",
+        "stripeSize": 0.3,
+        "borderWidth": 0.1,
+        "primaryColor": "#256b45",
+        "secondaryColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "bollards_w",
+      "name": "West AGV Guard Bollards",
+      "type": "part",
+      "packageId": "oip.bollards",
+      "position": [
+        -10.6,
+        0,
+        4.2
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "count": 4,
+        "spacing": 1.1,
+        "height": 0.9,
+        "radius": 0.06,
+        "color": "#f2b90c"
+      }
+    },
+    {
+      "id": "bollards_e",
+      "name": "East AGV Guard Bollards",
+      "type": "part",
+      "packageId": "oip.bollards",
+      "position": [
+        8.6,
+        0,
+        4.2
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "count": 4,
+        "spacing": 1.1,
+        "height": 0.9,
+        "radius": 0.06,
+        "color": "#f2b90c"
+      }
+    },
+    {
+      "id": "guard_walk_1",
+      "name": "Walkway Guard Rail West",
+      "type": "part",
+      "packageId": "oip.guard-rail",
+      "position": [
+        -5.5,
+        0,
+        6.55
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 7,
+        "color": "#f2bd0f",
+        "omitPostStart": false,
+        "omitPostEnd": false
+      }
+    },
+    {
+      "id": "guard_walk_2",
+      "name": "Walkway Guard Rail East",
+      "type": "part",
+      "packageId": "oip.guard-rail",
+      "position": [
+        3.5,
+        0,
+        6.55
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 7,
+        "color": "#f2bd0f",
+        "omitPostStart": false,
+        "omitPostEnd": false
+      }
+    },
+    {
+      "id": "view_plat",
+      "name": "Production Viewing Gallery",
+      "type": "part",
+      "packageId": "oip.platform",
+      "position": [
+        -8.5,
+        0,
+        9.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 5,
+        "width": 2.6,
+        "height": 2,
+        "deckSurface": "tread",
+        "color": "#f2bd0f",
+        "showRailings": true,
+        "showSupports": true
+      }
+    },
+    {
+      "id": "view_stairs",
+      "name": "Viewing Gallery Stairs",
+      "type": "part",
+      "packageId": "oip.stairs",
+      "position": [
+        -4.3,
+        0,
+        9.6
+      ],
+      "rotationY": 3.141592653589793,
+      "params": {
+        "numSteps": 11,
+        "width": 1.2,
+        "showHandrails": true,
+        "color": "#f2bd0f"
+      }
+    },
+    {
+      "id": "ann_rec",
+      "name": "Raw Admitted Annotation",
+      "type": "annotation",
+      "position": [
+        -16.5,
+        2.3,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "text": "Raw Admitted",
+        "icon": "count",
+        "tag": "Spawned",
+        "unit": "",
+        "decimals": 0
+      }
+    },
+    {
+      "id": "ann_m1",
+      "name": "M1 Cell Annotation",
+      "type": "annotation",
+      "position": [
+        -8,
+        3,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "text": "M1 Machined",
+        "icon": "count",
+        "tag": "M1Processed",
+        "unit": "",
+        "decimals": 0
+      }
+    },
+    {
+      "id": "ann_m2",
+      "name": "M2 Assembly Annotation",
+      "type": "annotation",
+      "position": [
+        3.6,
+        3,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "text": "M2 Assembled",
+        "icon": "count",
+        "tag": "M2Processed",
+        "unit": "",
+        "decimals": 0
+      }
+    },
+    {
+      "id": "ann_disp",
+      "name": "Shipping Dock Annotation",
+      "type": "annotation",
+      "position": [
+        15.2,
+        2.3,
+        -5.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "text": "Shipped",
+        "icon": "flag",
+        "tag": "Completed",
+        "unit": "",
+        "decimals": 0
+      }
+    },
+    {
+      "id": "ann_rack",
+      "name": "SE Active Rack Annotation",
+      "type": "annotation",
+      "position": [
+        18.5,
+        4.2,
+        13.8
+      ],
+      "rotationY": 0,
+      "params": {
+        "text": "Rack Put-Away",
+        "icon": "count",
+        "tag": "RackPutawayCount",
+        "unit": "/4",
+        "decimals": 0
+      }
+    }
+  ],
+  "units": "metric"
+}

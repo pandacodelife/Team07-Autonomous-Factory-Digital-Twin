@@ -1,0 +1,222 @@
+{
+  "name": "Gates D F G - Full End-to-End Physical Manufacturing Cycle",
+  "duration": 135,
+  "checks": [
+    {
+      "eventually": true,
+      "from": 0.2,
+      "until": 5,
+      "tag": "Spawned",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 5,
+      "until": 20,
+      "tag": "AGV1Trips",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 15,
+      "until": 45,
+      "probe": {
+        "joint": {
+          "part": "m1_cell",
+          "joint": "headZ"
+        }
+      },
+      "min": 0.35
+    },
+    {
+      "eventually": true,
+      "from": 25,
+      "until": 55,
+      "tag": "M1Processed",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 25,
+      "until": 55,
+      "probe": {
+        "count": {
+          "product": "team07.workpiece-machined",
+          "marked": "m1_machined"
+        }
+      },
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 40,
+      "until": 85,
+      "tag": "Gantry_Holding",
+      "equals": true
+    },
+    {
+      "eventually": true,
+      "from": 45,
+      "until": 95,
+      "probe": {
+        "count": {
+          "product": "team07.workpiece-machined",
+          "marked": "assembled"
+        }
+      },
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 50,
+      "until": 105,
+      "probe": {
+        "joint": {
+          "part": "m2_press",
+          "joint": "pressRam"
+        }
+      },
+      "min": 0.4
+    },
+    {
+      "eventually": true,
+      "from": 60,
+      "until": 115,
+      "tag": "M2Processed",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 65,
+      "until": 120,
+      "tag": "QCPassed",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 75,
+      "until": 132,
+      "tag": "AGV2Trips",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 80,
+      "until": 134,
+      "tag": "Completed",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 15,
+      "until": 45,
+      "tag": "Robot1_Cmd",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 58,
+      "until": 90,
+      "tag": "Robot2_Cmd",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 15,
+      "until": 130,
+      "tag": "RecScanCount",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 10,
+      "until": 60,
+      "tag": "WrappedCount",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 10,
+      "until": 65,
+      "probe": {
+        "count": {
+          "product": "team07.shipping-pallet",
+          "marked": "wrapped"
+        }
+      },
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 18,
+      "until": 120,
+      "tag": "AGV3Trips",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 25,
+      "until": 130,
+      "tag": "RackPutawayCount",
+      "min": 1
+    },
+    {
+      "eventually": true,
+      "from": 25,
+      "until": 132,
+      "probe": {
+        "count": {
+          "product": "team07.shipping-pallet",
+          "zone": {
+            "min": [
+              15.5,
+              1.5,
+              12.8
+            ],
+            "max": [
+              21.5,
+              2.6,
+              14.8
+            ]
+          }
+        }
+      },
+      "min": 1
+    },
+    {
+      "always": true,
+      "tag": "AnyFault",
+      "equals": false
+    },
+    {
+      "always": true,
+      "tag": "FifoOrderViolated",
+      "equals": false
+    },
+    {
+      "always": true,
+      "tag": "WipCount",
+      "min": 0
+    },
+    {
+      "always": true,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              -22,
+              -1,
+              -15
+            ],
+            "max": [
+              22,
+              0.7,
+              15
+            ]
+          }
+        }
+      },
+      "equals": 0
+    }
+  ]
+}

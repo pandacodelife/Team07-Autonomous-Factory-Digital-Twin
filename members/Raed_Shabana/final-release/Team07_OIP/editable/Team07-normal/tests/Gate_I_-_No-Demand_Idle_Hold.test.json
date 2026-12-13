@@ -1,0 +1,51 @@
+{
+  "name": "Gate I - No-Demand Idle Hold",
+  "duration": 15,
+  "inputs": [
+    {
+      "at": 0,
+      "tag": "NoDemandMode",
+      "value": true
+    }
+  ],
+  "checks": [
+    {
+      "always": true,
+      "tag": "Arrived",
+      "equals": 0
+    },
+    {
+      "always": true,
+      "tag": "Spawned",
+      "equals": 0
+    },
+    {
+      "always": true,
+      "tag": "AGV1Trips",
+      "equals": 0
+    },
+    {
+      "always": true,
+      "tag": "AGV2Trips",
+      "equals": 0
+    },
+    {
+      "always": true,
+      "probe": {
+        "count": {}
+      },
+      "equals": 0
+    },
+    {
+      "always": true,
+      "probe": {
+        "pose": {
+          "part": "agv_1",
+          "axis": "x"
+        }
+      },
+      "near": -13.75,
+      "tolerance": 0.1
+    }
+  ]
+}

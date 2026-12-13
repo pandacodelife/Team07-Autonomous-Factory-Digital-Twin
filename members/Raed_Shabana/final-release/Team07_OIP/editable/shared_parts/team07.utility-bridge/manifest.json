@@ -1,0 +1,357 @@
+{
+  "id": "team07.utility-bridge",
+  "name": "Overhead Utility & Busway Bridge",
+  "category": "Structure",
+  "description": "Floor-standing steel utility portal carrying high-bay LED lighting fixtures, yellow 480V power busway, galvanized cable tray, and compressed-air header clear of machinery.",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "col0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            4.3,
+            0.14
+          ]
+        },
+        "offset": [
+          0,
+          2.15,
+          -2.65
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "basePlate0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.3,
+            0.03,
+            0.3
+          ]
+        },
+        "offset": [
+          0,
+          0.015,
+          -2.65
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.65,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "col1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            4.3,
+            0.14
+          ]
+        },
+        "offset": [
+          0,
+          2.15,
+          2.65
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "basePlate1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.3,
+            0.03,
+            0.3
+          ]
+        },
+        "offset": [
+          0,
+          0.015,
+          2.65
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.65,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "crossBeam",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.24,
+            5.44
+          ]
+        },
+        "offset": [
+          0,
+          4.3,
+          0
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.6,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "buswayDuct",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            0.12,
+            5.2
+          ]
+        },
+        "offset": [
+          -0.22,
+          4.24,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.35,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "cableTray",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.28,
+            0.06,
+            5.2
+          ]
+        },
+        "offset": [
+          0.22,
+          4.22,
+          0
+        ],
+        "color": [
+          0.56,
+          0.59,
+          0.63
+        ],
+        "metalness": 0.7,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "airHeader",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.04,
+          "height": 5.2
+        },
+        "offset": [
+          0,
+          4.46,
+          0
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.5,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "ledBody0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.36,
+            0.07,
+            0.72
+          ]
+        },
+        "offset": [
+          0,
+          4.11,
+          -1.7
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.55,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "ledLens0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.3,
+            0.02,
+            0.66
+          ]
+        },
+        "offset": [
+          0,
+          4.07,
+          -1.7
+        ],
+        "color": [
+          0.95,
+          0.98,
+          1
+        ],
+        "metalness": 0.05,
+        "roughness": 0.2,
+        "collision": "none"
+      },
+      {
+        "name": "ledBody1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.36,
+            0.07,
+            0.72
+          ]
+        },
+        "offset": [
+          0,
+          4.11,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.55,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "ledLens1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.3,
+            0.02,
+            0.66
+          ]
+        },
+        "offset": [
+          0,
+          4.07,
+          0
+        ],
+        "color": [
+          0.95,
+          0.98,
+          1
+        ],
+        "metalness": 0.05,
+        "roughness": 0.2,
+        "collision": "none"
+      },
+      {
+        "name": "ledBody2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.36,
+            0.07,
+            0.72
+          ]
+        },
+        "offset": [
+          0,
+          4.11,
+          1.7
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.55,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "ledLens2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.3,
+            0.02,
+            0.66
+          ]
+        },
+        "offset": [
+          0,
+          4.07,
+          1.7
+        ],
+        "color": [
+          0.95,
+          0.98,
+          1
+        ],
+        "metalness": 0.05,
+        "roughness": 0.2,
+        "collision": "none"
+      }
+    ],
+    "joints": [],
+    "bounds": {
+      "length": 0.75,
+      "width": 5.6,
+      "bottom": 0,
+      "top": 4.52
+    }
+  },
+  "materials": []
+}

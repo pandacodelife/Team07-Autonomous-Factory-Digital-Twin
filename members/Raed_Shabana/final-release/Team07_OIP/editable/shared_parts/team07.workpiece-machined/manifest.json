@@ -1,0 +1,859 @@
+{
+  "id": "team07.workpiece-machined",
+  "name": "TA-700 Machined Housing on Fixture",
+  "category": "Products",
+  "description": "M1 CNC-machined billet aluminum TA-700 servo actuator housing on reusable palletized fixture, with native assembly slot for TA-700 cover.",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "runner0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.095,
+            0.0245,
+            1.02
+          ]
+        },
+        "offset": [
+          -0.5625,
+          -0.19775,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "runner1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.095,
+            0.0245,
+            1.02
+          ]
+        },
+        "offset": [
+          0,
+          -0.19775,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "runner2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.095,
+            0.0245,
+            1.02
+          ]
+        },
+        "offset": [
+          0.5625,
+          -0.19775,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "block0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          -0.556,
+          -0.16275,
+          -0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          -0.556,
+          -0.16275,
+          0
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block2",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          -0.556,
+          -0.16275,
+          0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block3",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0,
+          -0.16275,
+          -0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block4",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0,
+          -0.16275,
+          0
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block5",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0,
+          -0.16275,
+          0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block6",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0.556,
+          -0.16275,
+          -0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block7",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0.556,
+          -0.16275,
+          0
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "block8",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.08,
+            0.0945,
+            0.091
+          ]
+        },
+        "offset": [
+          0.556,
+          -0.16275,
+          0.46
+        ],
+        "color": [
+          0.3,
+          0.33,
+          0.37
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45
+      },
+      {
+        "name": "palletDeck",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.22,
+            0.0405,
+            1.02
+          ]
+        },
+        "offset": [
+          0,
+          -0.09525,
+          0
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.5,
+        "roughness": 0.5
+      },
+      {
+        "name": "fixturePlate",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.96,
+            0.04,
+            0.8
+          ]
+        },
+        "offset": [
+          0,
+          -0.055,
+          0
+        ],
+        "color": [
+          0.56,
+          0.59,
+          0.63
+        ],
+        "metalness": 0.7,
+        "roughness": 0.3
+      },
+      {
+        "name": "datumPin0",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.022,
+          "height": 0.04
+        },
+        "offset": [
+          -0.36,
+          -0.02,
+          -0.3
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.35,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "datumPin1",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.022,
+          "height": 0.04
+        },
+        "offset": [
+          0.36,
+          -0.02,
+          -0.3
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.35,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "datumPin2",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.022,
+          "height": 0.04
+        },
+        "offset": [
+          -0.36,
+          -0.02,
+          0.3
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.35,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "datumPin3",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.022,
+          "height": 0.04
+        },
+        "offset": [
+          0.36,
+          -0.02,
+          0.3
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.35,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "clampLugL",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.34,
+            0.045,
+            0.05
+          ]
+        },
+        "offset": [
+          0,
+          -0.055,
+          -0.425
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "statusBandL",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.14,
+            0.02,
+            0.012
+          ]
+        },
+        "offset": [
+          0,
+          -0.095,
+          -0.511
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.2,
+        "roughness": 0.5,
+        "collision": "none"
+      },
+      {
+        "name": "clampLugR",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.34,
+            0.045,
+            0.05
+          ]
+        },
+        "offset": [
+          0,
+          -0.055,
+          0.425
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "statusBandR",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.14,
+            0.02,
+            0.012
+          ]
+        },
+        "offset": [
+          0,
+          -0.095,
+          0.511
+        ],
+        "color": [
+          0.1,
+          0.44,
+          0.56
+        ],
+        "metalness": 0.2,
+        "roughness": 0.5,
+        "collision": "none"
+      },
+      {
+        "name": "housingBody",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.54,
+            0.245,
+            0.44
+          ]
+        },
+        "offset": [
+          0,
+          0.0875,
+          0
+        ],
+        "color": [
+          0.74,
+          0.78,
+          0.82
+        ],
+        "metalness": 0.75,
+        "roughness": 0.25
+      },
+      {
+        "name": "baseFlange",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.62,
+            0.04,
+            0.52
+          ]
+        },
+        "offset": [
+          0,
+          -0.015,
+          0
+        ],
+        "color": [
+          0.56,
+          0.59,
+          0.63
+        ],
+        "metalness": 0.7,
+        "roughness": 0.3,
+        "collision": "none"
+      },
+      {
+        "name": "machinedBore",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.135,
+          "height": 0.012
+        },
+        "offset": [
+          0,
+          0.207,
+          0
+        ],
+        "color": [
+          0.06,
+          0.07,
+          0.08
+        ],
+        "metalness": 0.85,
+        "roughness": 0.2,
+        "collision": "none"
+      },
+      {
+        "name": "datumRing",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.175,
+          "height": 0.008
+        },
+        "offset": [
+          0,
+          0.208,
+          0
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.9,
+        "roughness": 0.15,
+        "collision": "none"
+      },
+      {
+        "name": "boltBoss0_0",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.018,
+          "height": 0.012
+        },
+        "offset": [
+          -0.2,
+          0.206,
+          -0.15
+        ],
+        "color": [
+          0.06,
+          0.07,
+          0.08
+        ],
+        "metalness": 0.7,
+        "roughness": 0.3,
+        "collision": "none"
+      },
+      {
+        "name": "boltBoss0_1",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.018,
+          "height": 0.012
+        },
+        "offset": [
+          -0.2,
+          0.206,
+          0.15
+        ],
+        "color": [
+          0.06,
+          0.07,
+          0.08
+        ],
+        "metalness": 0.7,
+        "roughness": 0.3,
+        "collision": "none"
+      },
+      {
+        "name": "boltBoss1_0",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.018,
+          "height": 0.012
+        },
+        "offset": [
+          0.2,
+          0.206,
+          -0.15
+        ],
+        "color": [
+          0.06,
+          0.07,
+          0.08
+        ],
+        "metalness": 0.7,
+        "roughness": 0.3,
+        "collision": "none"
+      },
+      {
+        "name": "boltBoss1_1",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.018,
+          "height": 0.012
+        },
+        "offset": [
+          0.2,
+          0.206,
+          0.15
+        ],
+        "color": [
+          0.06,
+          0.07,
+          0.08
+        ],
+        "metalness": 0.7,
+        "roughness": 0.3,
+        "collision": "none"
+      },
+      {
+        "name": "fin0_L",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.18,
+            0.03
+          ]
+        },
+        "offset": [
+          -0.16,
+          0.085,
+          -0.23
+        ],
+        "color": [
+          0.74,
+          0.78,
+          0.82
+        ],
+        "metalness": 0.75,
+        "roughness": 0.25,
+        "collision": "none"
+      },
+      {
+        "name": "fin0_R",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.18,
+            0.03
+          ]
+        },
+        "offset": [
+          -0.16,
+          0.085,
+          0.23
+        ],
+        "color": [
+          0.74,
+          0.78,
+          0.82
+        ],
+        "metalness": 0.75,
+        "roughness": 0.25,
+        "collision": "none"
+      },
+      {
+        "name": "fin1_L",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.18,
+            0.03
+          ]
+        },
+        "offset": [
+          0,
+          0.085,
+          -0.23
+        ],
+        "color": [
+          0.74,
+          0.78,
+          0.82
+        ],
+        "metalness": 0.75,
+        "roughness": 0.25,
+        "collision": "none"
+      },
+      {
+        "name": "fin1_R",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.18,
+            0.03
+          ]
+        },
+        "offset": [
+          0,
+          0.085,
+          0.23
+        ],
+        "color": [
+          0.74,
+          0.78,
+          0.82
+        ],
+        "metalness": 0.75,
+        "roughness": 0.25,
+        "collision": "none"
+      },
+      {
+        "name": "fin2_L",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.18,
+            0.03
+          ]
+        },
+        "offset": [
+          0.16,
+          0.085,
+          -0.23
+        ],
+        "color": [
+          0.74,
+          0.78,
+          0.82
+        ],
+        "metalness": 0.75,
+        "roughness": 0.25,
+        "collision": "none"
+      },
+      {
+        "name": "fin2_R",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.025,
+            0.18,
+            0.03
+          ]
+        },
+        "offset": [
+          0.16,
+          0.085,
+          0.23
+        ],
+        "color": [
+          0.74,
+          0.78,
+          0.82
+        ],
+        "metalness": 0.75,
+        "roughness": 0.25,
+        "collision": "none"
+      }
+    ],
+    "joints": []
+  },
+  "cargo": {
+    "friction": 0.5,
+    "massParam": "mass",
+    "forkPockets": true,
+    "heavy": true,
+    "loadBase": true
+  },
+  "assembly": {
+    "slots": [
+      {
+        "name": "cover",
+        "part": "team07.actuator-cover",
+        "at": [
+          0,
+          0.26,
+          0
+        ],
+        "tolerance": 0.06,
+        "reach": 0.18,
+        "maxTurn": 180
+      }
+    ],
+    "product": "ta700_actuator"
+  },
+  "materials": []
+}

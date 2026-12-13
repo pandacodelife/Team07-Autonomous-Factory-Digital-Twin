@@ -1,0 +1,93 @@
+{
+  "name": "Gate I - Pause, Safety Gate Interlock, Stop & Resume Controls",
+  "duration": 60,
+  "inputs": [
+    {
+      "at": 22,
+      "tag": "CmdPause",
+      "value": true
+    },
+    {
+      "at": 28,
+      "tag": "CmdPause",
+      "value": false
+    },
+    {
+      "at": 40,
+      "tag": "CmdStop",
+      "value": true
+    },
+    {
+      "at": 40.3,
+      "tag": "CmdStop",
+      "value": false
+    },
+    {
+      "at": 46,
+      "tag": "CmdStart",
+      "value": true
+    },
+    {
+      "at": 46.3,
+      "tag": "CmdStart",
+      "value": false
+    }
+  ],
+  "uses": [
+    {
+      "at": 32,
+      "part": "maint_gate"
+    },
+    {
+      "at": 36,
+      "part": "maint_gate"
+    }
+  ],
+  "checks": [
+    {
+      "at": 25,
+      "tag": "FactoryState",
+      "equals": 2
+    },
+    {
+      "at": 25,
+      "tag": "LinePause",
+      "equals": true
+    },
+    {
+      "at": 34,
+      "tag": "SafetyGateOpen",
+      "equals": true
+    },
+    {
+      "at": 34,
+      "tag": "LineEnable",
+      "equals": false
+    },
+    {
+      "at": 38,
+      "tag": "SafetyGateOpen",
+      "equals": false
+    },
+    {
+      "at": 43,
+      "tag": "FactoryState",
+      "equals": 4
+    },
+    {
+      "at": 50,
+      "tag": "FactoryState",
+      "equals": 1
+    },
+    {
+      "always": true,
+      "tag": "AGV1Fault",
+      "equals": false
+    },
+    {
+      "always": true,
+      "tag": "BufferFault",
+      "equals": false
+    }
+  ]
+}

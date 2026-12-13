@@ -1,0 +1,891 @@
+{
+  "id": "team07.m1-machining-cell",
+  "name": "M1 CNC Machining Cell",
+  "category": "Machines",
+  "description": "Enclosed CNC boring and facing cell with actuated stopper blade, opposing fixture clamps, 2-axis linear spindle head, high-speed rotating arbor, and live workpiece state transformation.",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "col0_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            2.65,
+            0.14
+          ]
+        },
+        "offset": [
+          -0.86,
+          0.525,
+          -0.88
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "col0_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            2.65,
+            0.14
+          ]
+        },
+        "offset": [
+          -0.86,
+          0.525,
+          0.88
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "col1_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            2.65,
+            0.14
+          ]
+        },
+        "offset": [
+          0.86,
+          0.525,
+          -0.88
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "col1_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            2.65,
+            0.14
+          ]
+        },
+        "offset": [
+          0.86,
+          0.525,
+          0.88
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "foot0_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.24,
+            0.03,
+            0.24
+          ]
+        },
+        "offset": [
+          -0.86,
+          -0.785,
+          -0.88
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "foot0_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.24,
+            0.03,
+            0.24
+          ]
+        },
+        "offset": [
+          -0.86,
+          -0.785,
+          0.88
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "foot1_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.24,
+            0.03,
+            0.24
+          ]
+        },
+        "offset": [
+          0.86,
+          -0.785,
+          -0.88
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "foot1_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.24,
+            0.03,
+            0.24
+          ]
+        },
+        "offset": [
+          0.86,
+          -0.785,
+          0.88
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "roofCrown",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.96,
+            0.26,
+            1.98
+          ]
+        },
+        "offset": [
+          0,
+          1.75,
+          0
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.25,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "roofAccent",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.98,
+            0.08,
+            2
+          ]
+        },
+        "offset": [
+          0,
+          1.59,
+          0
+        ],
+        "color": [
+          0.07,
+          0.32,
+          0.42
+        ],
+        "metalness": 0.4,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "apron_N",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.84,
+            0.74,
+            0.06
+          ]
+        },
+        "offset": [
+          0,
+          -0.43,
+          -0.88
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.25,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "window_N",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.56,
+            0.96,
+            0.02
+          ]
+        },
+        "offset": [
+          0,
+          0.72,
+          -0.88
+        ],
+        "color": [
+          0.65,
+          0.8,
+          0.88
+        ],
+        "opacity": 0.22,
+        "metalness": 0.1,
+        "roughness": 0.1,
+        "collision": "none"
+      },
+      {
+        "name": "apron_S",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.84,
+            0.74,
+            0.06
+          ]
+        },
+        "offset": [
+          0,
+          -0.43,
+          0.88
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.25,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "window_S",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.56,
+            0.96,
+            0.02
+          ]
+        },
+        "offset": [
+          0,
+          0.72,
+          0.88
+        ],
+        "color": [
+          0.65,
+          0.8,
+          0.88
+        ],
+        "opacity": 0.22,
+        "metalness": 0.1,
+        "roughness": 0.1,
+        "collision": "none"
+      },
+      {
+        "name": "linearRail0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.56,
+            0.05,
+            0.05
+          ]
+        },
+        "offset": [
+          0,
+          1.38,
+          -0.22
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.85,
+        "roughness": 0.2,
+        "collision": "none"
+      },
+      {
+        "name": "linearRail1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.56,
+            0.05,
+            0.05
+          ]
+        },
+        "offset": [
+          0,
+          1.38,
+          0.22
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.85,
+        "roughness": 0.2,
+        "collision": "none"
+      },
+      {
+        "name": "chipDuct",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.14,
+          "height": 0.45
+        },
+        "offset": [
+          -0.45,
+          2.1,
+          -0.4
+        ],
+        "color": [
+          0.56,
+          0.59,
+          0.63
+        ],
+        "metalness": 0.65,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "driveBox",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.7,
+            1.15,
+            0.34
+          ]
+        },
+        "offset": [
+          0,
+          0.15,
+          -1.1
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.25,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "lampRun",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.07,
+            0.04
+          ]
+        },
+        "offset": [
+          -0.3,
+          1.75,
+          1.01
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "run",
+            "emissive": [
+              0.08,
+              0.92,
+              0.25
+            ],
+            "offColor": [
+              0.05,
+              0.16,
+              0.07
+            ]
+          }
+        ]
+      },
+      {
+        "name": "lampWait",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.07,
+            0.04
+          ]
+        },
+        "offset": [
+          0,
+          1.75,
+          1.01
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "wait",
+            "emissive": [
+              0.98,
+              0.65,
+              0.06
+            ],
+            "offColor": [
+              0.2,
+              0.14,
+              0.03
+            ]
+          }
+        ]
+      },
+      {
+        "name": "lampFault",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.07,
+            0.04
+          ]
+        },
+        "offset": [
+          0.3,
+          1.75,
+          1.01
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "fault",
+            "emissive": [
+              0.98,
+              0.1,
+              0.08
+            ],
+            "offColor": [
+              0.22,
+              0.05,
+              0.05
+            ]
+          }
+        ]
+      },
+      {
+        "name": "statusLabel",
+        "shape": {
+          "kind": "label",
+          "textFrom": "status",
+          "size": [
+            1.55,
+            0.28
+          ]
+        },
+        "offset": [
+          0,
+          2.04,
+          0.96
+        ],
+        "collision": "none"
+      },
+      {
+        "name": "workZone",
+        "hidden": true,
+        "collision": "none",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.76,
+            0.6,
+            0.9
+          ]
+        },
+        "offset": [
+          0,
+          0.26,
+          0
+        ],
+        "zone": {
+          "size": [
+            0.76,
+            0.6,
+            0.9
+          ]
+        }
+      },
+      {
+        "name": "stopFrame",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0.65,
+          -0.09,
+          0
+        ]
+      },
+      {
+        "name": "stopBladeMesh",
+        "parent": "stopFrame",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.04,
+            0.14,
+            1.08
+          ]
+        },
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.4,
+        "roughness": 0.45
+      },
+      {
+        "name": "clampLFrame",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0,
+          0.14,
+          -0.68
+        ]
+      },
+      {
+        "name": "clampLBar",
+        "parent": "clampLFrame",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.38,
+            0.08,
+            0.09
+          ]
+        },
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.4,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "clampRFrame",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0,
+          0.14,
+          0.68
+        ]
+      },
+      {
+        "name": "clampRBar",
+        "parent": "clampRFrame",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.38,
+            0.08,
+            0.09
+          ]
+        },
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.4,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "carriageX",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.46,
+            0.22,
+            0.56
+          ]
+        },
+        "offset": [
+          0,
+          1.32,
+          0
+        ],
+        "color": [
+          0.07,
+          0.32,
+          0.42
+        ],
+        "metalness": 0.45,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "quillZ",
+        "parent": "carriageX",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.24,
+            0.48,
+            0.24
+          ]
+        },
+        "offset": [
+          0,
+          -0.18,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.65,
+        "roughness": 0.35,
+        "collision": "none"
+      },
+      {
+        "name": "spindleMotor",
+        "parent": "quillZ",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.09,
+          "height": 0.22
+        },
+        "offset": [
+          0,
+          0.3,
+          0
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "spindleChuck",
+        "parent": "quillZ",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.055,
+          "height": 0.12
+        },
+        "offset": [
+          0,
+          -0.28,
+          0
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.9,
+        "roughness": 0.15,
+        "collision": "none"
+      },
+      {
+        "name": "millCutter",
+        "parent": "spindleChuck",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.065,
+            0.14,
+            0.025
+          ]
+        },
+        "offset": [
+          0,
+          -0.12,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.8,
+        "roughness": 0.2,
+        "collision": "none"
+      }
+    ],
+    "joints": [
+      {
+        "name": "stopBlade",
+        "link": "stopFrame",
+        "type": "prismatic",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "min": 0,
+        "max": 0.16
+      },
+      {
+        "name": "clampL",
+        "link": "clampLFrame",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 0.13
+      },
+      {
+        "name": "clampR",
+        "link": "clampRFrame",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "min": 0,
+        "max": 0.13
+      },
+      {
+        "name": "headX",
+        "link": "carriageX",
+        "type": "prismatic",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "min": -0.22,
+        "max": 0.22
+      },
+      {
+        "name": "headZ",
+        "link": "quillZ",
+        "type": "prismatic",
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "min": 0,
+        "max": 0.46
+      },
+      {
+        "name": "spindle",
+        "link": "spindleChuck",
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "min": -3.14159265,
+        "max": 3.14159265
+      }
+    ],
+    "bounds": {
+      "length": 2,
+      "width": 2.55,
+      "centerZ": -0.1,
+      "bottom": -0.8,
+      "top": 2.35
+    }
+  },
+  "materials": [],
+  "sdk": {
+    "level": 34,
+    "of": "v2:14387:136e7ldta36"
+  }
+}

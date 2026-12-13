@@ -1,0 +1,530 @@
+{
+  "id": "team07.qc-tunnel",
+  "name": "QC Optical Verification Tunnel",
+  "category": "Machines",
+  "description": "Enclosed industrial inspection portal verifying M1 machining, physical cover assembly, and M2 press completion marks on passing workpieces, with integrated stopper and pneumatic quarantine reject pusher.",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "leg0_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.1,
+            2.2,
+            0.1
+          ]
+        },
+        "offset": [
+          -0.78,
+          0.3,
+          -0.84
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "leg0_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.1,
+            2.2,
+            0.1
+          ]
+        },
+        "offset": [
+          -0.78,
+          0.3,
+          0.84
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "leg1_0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.1,
+            2.2,
+            0.1
+          ]
+        },
+        "offset": [
+          0.78,
+          0.3,
+          -0.84
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "leg1_1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.1,
+            2.2,
+            0.1
+          ]
+        },
+        "offset": [
+          0.78,
+          0.3,
+          0.84
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.55,
+        "roughness": 0.45,
+        "collision": "none"
+      },
+      {
+        "name": "hoodRoof",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.74,
+            0.24,
+            1.84
+          ]
+        },
+        "offset": [
+          0,
+          1.3,
+          0
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.25,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "ledBar",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.3,
+            0.04,
+            0.4
+          ]
+        },
+        "offset": [
+          0,
+          1.16,
+          0
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "light",
+            "emissive": [
+              0.92,
+              0.96,
+              1
+            ],
+            "offColor": [
+              0.35,
+              0.38,
+              0.42
+            ]
+          }
+        ]
+      },
+      {
+        "name": "camPod0",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            0.12,
+            0.14
+          ]
+        },
+        "offset": [
+          -0.25,
+          1.08,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.65,
+        "roughness": 0.3,
+        "collision": "none"
+      },
+      {
+        "name": "camPod1",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.14,
+            0.12,
+            0.14
+          ]
+        },
+        "offset": [
+          0.25,
+          1.08,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.65,
+        "roughness": 0.3,
+        "collision": "none"
+      },
+      {
+        "name": "window_N",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.44,
+            0.5,
+            0.02
+          ]
+        },
+        "offset": [
+          0,
+          0.9,
+          -0.84
+        ],
+        "color": [
+          0.65,
+          0.8,
+          0.88
+        ],
+        "opacity": 0.22,
+        "collision": "none"
+      },
+      {
+        "name": "window_S",
+        "shape": {
+          "kind": "box",
+          "size": [
+            1.44,
+            0.5,
+            0.02
+          ]
+        },
+        "offset": [
+          0,
+          0.9,
+          0.84
+        ],
+        "color": [
+          0.65,
+          0.8,
+          0.88
+        ],
+        "opacity": 0.22,
+        "collision": "none"
+      },
+      {
+        "name": "lampPass",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.07,
+            0.04
+          ]
+        },
+        "offset": [
+          -0.3,
+          1.3,
+          0.94
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "pass",
+            "emissive": [
+              0.08,
+              0.95,
+              0.25
+            ],
+            "offColor": [
+              0.05,
+              0.16,
+              0.07
+            ]
+          }
+        ]
+      },
+      {
+        "name": "lampInspect",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.07,
+            0.04
+          ]
+        },
+        "offset": [
+          0,
+          1.3,
+          0.94
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "inspect",
+            "emissive": [
+              0.98,
+              0.68,
+              0.06
+            ],
+            "offColor": [
+              0.2,
+              0.14,
+              0.03
+            ]
+          }
+        ]
+      },
+      {
+        "name": "lampReject",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.22,
+            0.07,
+            0.04
+          ]
+        },
+        "offset": [
+          0.3,
+          1.3,
+          0.94
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "reject",
+            "emissive": [
+              0.98,
+              0.08,
+              0.08
+            ],
+            "offColor": [
+              0.22,
+              0.05,
+              0.05
+            ]
+          }
+        ]
+      },
+      {
+        "name": "statusLabel",
+        "shape": {
+          "kind": "label",
+          "textFrom": "status",
+          "size": [
+            1.45,
+            0.26
+          ]
+        },
+        "offset": [
+          0,
+          1.62,
+          0.9
+        ],
+        "collision": "none"
+      },
+      {
+        "name": "inspectZone",
+        "hidden": true,
+        "collision": "none",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.76,
+            0.72,
+            0.9
+          ]
+        },
+        "offset": [
+          0,
+          0.3,
+          0
+        ],
+        "zone": {
+          "size": [
+            0.76,
+            0.72,
+            0.9
+          ]
+        }
+      },
+      {
+        "name": "stopFrame",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0.65,
+          -0.09,
+          0
+        ]
+      },
+      {
+        "name": "stopBladeMesh",
+        "parent": "stopFrame",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.04,
+            0.14,
+            1.08
+          ]
+        },
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "color": [
+          0.88,
+          0.56,
+          0.04
+        ],
+        "metalness": 0.4,
+        "roughness": 0.45
+      },
+      {
+        "name": "pusherFrame",
+        "shape": {
+          "kind": "frame"
+        },
+        "offset": [
+          0,
+          0.16,
+          -0.74
+        ]
+      },
+      {
+        "name": "pusherPaddle",
+        "parent": "pusherFrame",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.92,
+            0.18,
+            0.06
+          ]
+        },
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "color": [
+          0.72,
+          0.07,
+          0.07
+        ],
+        "metalness": 0.4,
+        "roughness": 0.45
+      },
+      {
+        "name": "pusherRod",
+        "parent": "pusherFrame",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.03,
+          "height": 0.4
+        },
+        "offset": [
+          0,
+          0,
+          -0.22
+        ],
+        "rotation": [
+          1.5707963267948966,
+          0,
+          0
+        ],
+        "color": [
+          0.78,
+          0.81,
+          0.85
+        ],
+        "metalness": 0.85,
+        "roughness": 0.2,
+        "collision": "none"
+      }
+    ],
+    "joints": [
+      {
+        "name": "stopBlade",
+        "link": "stopFrame",
+        "type": "prismatic",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "min": 0,
+        "max": 0.16
+      },
+      {
+        "name": "rejectPusher",
+        "link": "pusherFrame",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 1.55
+      }
+    ],
+    "bounds": {
+      "length": 1.8,
+      "width": 2.15,
+      "centerZ": -0.1,
+      "bottom": -0.8,
+      "top": 1.8
+    }
+  },
+  "materials": [],
+  "sdk": {
+    "level": 34,
+    "of": "v2:7373:20avm15lxix"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "id": "team07.operator-console",
+  "name": "Operator HMI Console",
+  "category": "Structure",
+  "description": "Industrial floor-standing HMI pedestal displaying live Team07 factory operating state, active scenario, and completed job count.",
+  "geometry": {
+    "kind": "rig",
+    "links": [
+      {
+        "name": "basePlate",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.64,
+            0.03,
+            0.56
+          ]
+        },
+        "offset": [
+          0,
+          0.015,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.6,
+        "roughness": 0.45
+      },
+      {
+        "name": "pedestal",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.34,
+            1.04,
+            0.3
+          ]
+        },
+        "offset": [
+          0,
+          0.54,
+          0
+        ],
+        "color": [
+          0.8,
+          0.82,
+          0.83
+        ],
+        "metalness": 0.3,
+        "roughness": 0.45
+      },
+      {
+        "name": "deskTop",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.88,
+            0.14,
+            0.56
+          ]
+        },
+        "offset": [
+          0,
+          1.08,
+          0.05
+        ],
+        "color": [
+          0.2,
+          0.24,
+          0.29
+        ],
+        "metalness": 0.5,
+        "roughness": 0.4
+      },
+      {
+        "name": "hmiBezel",
+        "shape": {
+          "kind": "box",
+          "size": [
+            0.74,
+            0.46,
+            0.07
+          ]
+        },
+        "offset": [
+          0,
+          1.38,
+          -0.06
+        ],
+        "rotation": [
+          -0.26,
+          0,
+          0
+        ],
+        "color": [
+          0.14,
+          0.16,
+          0.19
+        ],
+        "metalness": 0.55,
+        "roughness": 0.4,
+        "collision": "none"
+      },
+      {
+        "name": "lampRun",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.025,
+          "height": 0.03
+        },
+        "offset": [
+          -0.26,
+          1.16,
+          0.22
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "run",
+            "emissive": [
+              0.1,
+              0.92,
+              0.25
+            ],
+            "offColor": [
+              0.05,
+              0.16,
+              0.07
+            ]
+          }
+        ]
+      },
+      {
+        "name": "lampHold",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.025,
+          "height": 0.03
+        },
+        "offset": [
+          0,
+          1.16,
+          0.22
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "hold",
+            "emissive": [
+              0.98,
+              0.68,
+              0.06
+            ],
+            "offColor": [
+              0.2,
+              0.14,
+              0.03
+            ]
+          }
+        ]
+      },
+      {
+        "name": "lampFault",
+        "shape": {
+          "kind": "cylinder",
+          "radius": 0.025,
+          "height": 0.03
+        },
+        "offset": [
+          0.26,
+          1.16,
+          0.22
+        ],
+        "collision": "none",
+        "lamps": [
+          {
+            "name": "fault",
+            "emissive": [
+              0.98,
+              0.1,
+              0.08
+            ],
+            "offColor": [
+              0.22,
+              0.05,
+              0.05
+            ]
+          }
+        ]
+      },
+      {
+        "name": "hmiScreen",
+        "shape": {
+          "kind": "label",
+          "textFrom": "hmi",
+          "size": [
+            1.35,
+            0.34
+          ]
+        },
+        "offset": [
+          0,
+          1.72,
+          -0.06
+        ],
+        "collision": "none"
+      }
+    ],
+    "joints": [],
+    "bounds": {
+      "length": 0.92,
+      "width": 0.64,
+      "top": 1.9
+    }
+  },
+  "materials": []
+}

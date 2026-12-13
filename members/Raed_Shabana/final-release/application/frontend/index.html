@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEAM07 Autonomous Factory Digital Twin</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <span class="brand-title">TEAM07 Factory Digital Twin</span>
+      <span id="modeBadge" class="mode-pill reference">MODE: REFERENCE</span>
+      <span id="simStateBadge" class="badge ok">RUNNING</span>
+    </div>
+    <div class="sim-controls" role="toolbar" aria-label="Simulation controls">
+      <label for="modeSelect" class="muted">Mode</label>
+      <select id="modeSelect" aria-label="Operating mode">
+        <option value="REFERENCE">Reference Model</option>
+        <option value="OIP_LIVE">OIP Live Link</option>
+        <option value="DATASET_EXPERIMENT">Dataset Experiment</option>
+      </select>
+      <label for="scenarioSelect" class="muted">Scenario</label>
+      <select id="scenarioSelect" aria-label="Production scenario">
+        <option value="normal">Normal (6 min arrival)</option>
+        <option value="high_demand">High Demand (4 min arrival)</option>
+        <option value="machine_fault">Machine Fault (M2 124–184 min)</option>
+      </select>
+      <button id="btnStart" class="primary" type="button">Start</button>
+      <button id="btnPause" type="button">Pause</button>
+      <button id="btnStep" type="button">+1 min</button>
+      <button id="btnReset" type="button">Reset</button>
+      <select id="speedSelect" aria-label="Simulation speed">
+        <option value="0.5">0.5x</option>
+        <option value="1">1x</option>
+        <option value="2" selected>2x</option>
+        <option value="5">5x</option>
+        <option value="15">15x</option>
+      </select>
+      <button id="btnFault" class="danger" type="button">Inject M2 Fault</button>
+      <span id="clockReadout" class="clock-readout">Sim 0.0 / 480.0 min</span>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist" aria-label="Engineering workspaces">
+    <button class="nav-tab active" role="tab" aria-selected="true" data-ws="ws-factory">Factory 3D</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-ws="ws-operations">Operations &amp; Resources</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-ws="ws-analytics">Academic R1–R8 &amp; Policies</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-ws="ws-datasets">Datasets</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-ws="ws-diagnostics">OIP Live Link &amp; Diagnostics</button>
+  </nav>
+
+  <main class="workspace-host">
+    <!-- 1. FACTORY 3D WORKSPACE -->
+    <section id="ws-factory" class="workspace active" aria-label="Factory 3D Viewport">
+      <div class="kpi-strip" aria-label="Live production metrics">
+        <div class="kpi-card"><div class="label">Completed Orders</div><div id="kpiCompleted" class="val">0</div><div id="kpiOrdersSub" class="sub">of 80 shift orders</div></div>
+        <div class="kpi-card"><div class="label">Throughput</div><div id="kpiThroughput" class="val">0.00</div><div class="sub">jobs / hour</div></div>
+        <div class="kpi-card"><div class="label">Current WIP</div><div id="kpiWip" class="val">0</div><div id="kpiWipSub" class="sub">Mean WIP: 0.00</div></div>
+        <div class="kpi-card"><div class="label">FIFO Buffer Backlog</div><div id="kpiBacklog" class="val">0</div><div class="sub">zones occupied (cap 6)</div></div>
+        <div class="kpi-card"><div class="label">Mean Waiting</div><div id="kpiWait" class="val">0.00</div><div class="sub">minutes (completed)</div></div>
+        <div class="kpi-card"><div class="label">M2 Downtime</div><div id="kpiDowntime" class="val">0.0</div><div class="sub">minutes</div></div>
+      </div>
+
+      <div id="factoryGrid" class="factory-grid">
+        <div class="viewport-panel">
+          <div class="vp-toolbar">
+            <div class="vp-toolbar-group">
+              <button type="button" data-cam="isometric">Isometric</button>
+              <button type="button" data-cam="top">Top</button>
+              <button type="button" data-cam="front">Front</button>
+              <button type="button" data-cam="side">Side</button>
+              <button type="button" id="btnFocus">Focus Selected</button>
+              <button type="button" data-cam="fit">Fit Plant</button>
+            </div>
+            <div class="vp-toolbar-group">
+              <button type="button" id="btnToggleGrid">Grid: ON</button>
+              <button type="button" id="btnToggleLabels">Labels: ON</button>
+              <button type="button" id="btnToggleSensors">Sensors: OFF</button>
+              <button type="button" id="btnToggleLighting">Shift: Day</button>
+              <select id="qualitySelect" aria-label="Graphics quality profile">
+                <option value="low">Quality: Low</option>
+                <option value="balanced" selected>Quality: Balanced</option>
+                <option value="high">Quality: High</option>
+              </select>
+              <button type="button" id="btnForceSoftware">Renderer: Auto</button>
+              <button type="button" id="btnMaximize">Maximize</button>
+              <button type="button" id="btnFullscreen">Fullscreen</button>
+            </div>
+          </div>
+          <div id="vpStage" class="vp-stage"></div>
+          <div class="vp-statusbar">
+            <span id="vpDiagLeft">Initializing 3D renderer...</span>
+            <span id="vpDiagRight">Drag: Orbit · Shift+Drag/Right-Drag: Pan · Wheel: Zoom · WASD/QE: Free Cam · R: Reset</span>
+          </div>
+        </div>
+
+        <aside class="inspector-col" aria-label="Equipment inspector and alarms">
+          <div class="panel">
+            <div class="panel-header"><h2>Equipment Inspector</h2><span id="inspId" class="badge">M2</span></div>
+            <table class="kv-table" id="inspectorTable"><tbody></tbody></table>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h2>Production Line Stations</h2><span id="conservationBadge" class="badge ok">CONSERVATION OK</span></div>
+            <div id="equipList" class="equip-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h2>Active Alarms</h2><span id="alarmCount" class="badge">0</span></div>
+            <div id="alarmList" class="alarm-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. OPERATIONS & RESOURCES WORKSPACE -->
+    <section id="ws-operations" class="workspace" aria-label="Operations and Resources">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Live Production Telemetry Trend (SQLite Runtime History)</h2>
+          <span class="muted mono">Blue: Throughput (j/h) · Amber: Current WIP · Green: FIFO Backlog</span>
+        </div>
+        <canvas id="opsTrendCanvas" width="1280" height="170" style="width:100%;height:170px;display:block;background:#10161d;border:1px solid var(--border)"></canvas>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><h2>Worker Utilization (R6 — Review Flag &gt; 85%)</h2></div>
+          <table class="kv-table" id="workerTable">
+            <thead><tr><th>Worker</th><th>Station</th><th class="num">Busy (min)</th><th class="num">Avail (min)</th><th class="num">Util (%)</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Operational Decision Rules (Traceable)</h2></div>
+          <div id="recList" class="alarm-list" style="max-height:220px"></div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><h2>Active Workpieces on Floor</h2></div>
+          <table class="kv-table" id="workpieceTable">
+            <thead><tr><th>Job ID</th><th>Stage</th><th class="num">Progress / Slot</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Recent Runtime Events</h2></div>
+          <table class="kv-table" id="eventTable">
+            <thead><tr><th>Sim (min)</th><th>Type</th><th>Asset</th><th>Message</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ACADEMIC R1-R8 & POLICY COMPARISON WORKSPACE -->
+    <section id="ws-analytics" class="workspace" aria-label="Academic Verification and Policies">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>R1 &amp; R2 — Assignment 2 Reference Model Verification (480-min Shift)</h2>
+          <div>
+            <button id="btnRunR1" type="button">Recompute R1/R2</button>
+            <span id="r2Badge" class="badge">PENDING</span>
+          </div>
+        </div>
+        <table class="kv-table" id="r1Table">
+          <thead>
+            <tr>
+              <th>Scenario</th><th class="num">Orders</th><th class="num">Completed</th><th class="num">Unfinished</th>
+              <th class="num">Throughput (j/h)</th><th class="num">Mean Wait (min)</th><th class="num">Mean WIP</th>
+              <th class="num">M2 Down (min)</th><th>Ref Match</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>R3 — Paired 10-Seed Policy Comparison (FIFO vs SPT + PM)</h2>
+            <button id="btnRunR3" type="button">Run 10-Seed Comparison</button>
+          </div>
+          <div id="r3Summary" class="muted" style="margin-bottom:8px"></div>
+          <canvas id="r3ChartCanvas" width="640" height="175" style="width:100%;height:175px;display:block;background:#10161d;border:1px solid var(--border);margin-bottom:8px"></canvas>
+          <table class="kv-table" id="r3Table">
+            <thead>
+              <tr><th>Policy</th><th class="num">Completed (Mean ± SD)</th><th class="num">Throughput (j/h)</th><th class="num">Mean Wait (min)</th><th class="num">M2 Down (min)</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>R4 &amp; R8 — Command Validation Gate &amp; Audit Chain</h2>
+            <div>
+              <button id="btnTestStale" type="button">Test Stale Cmd</button>
+              <button id="btnTestPhysical" type="button">Test Physical Block</button>
+              <span id="auditChainBadge" class="badge ok">CHAIN OK</span>
+            </div>
+          </div>
+          <table class="kv-table" id="cmdAuditTable">
+            <thead><tr><th>Command ID</th><th>Target</th><th>Action</th><th>Decision</th><th>Reason Code</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DATASETS WORKSPACE -->
+    <section id="ws-datasets" class="workspace" aria-label="External Public Datasets">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>External Public Research Datasets (Strictly Separated from OIP Live &amp; Reference)</h2>
+          <button id="btnRefreshDatasets" type="button">Reload Dataset Experiments</button>
+        </div>
+        <div id="datasetsContainer" class="two-col"></div>
+      </div>
+    </section>
+
+    <!-- 5. OIP LIVE LINK & DIAGNOSTICS WORKSPACE -->
+    <section id="ws-diagnostics" class="workspace" aria-label="OIP Live Link and Diagnostics">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Open Industry Project (OIP) Live Link v1</h2>
+            <span id="oipConnBadge" class="badge err">DISCONNECTED</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <input id="oipUrl" type="text" value="http://127.0.0.1:5190" aria-label="OIP Live Link URL" style="flex:1;min-width:190px">
+            <input id="oipToken" type="password" placeholder="Runtime Bearer token (not stored)" aria-label="OIP Live Link token" style="flex:1;min-width:180px">
+            <button id="btnOipConnect" class="primary" type="button">Connect</button>
+            <button id="btnOipDisconnect" type="button">Disconnect</button>
+          </div>
+          <table class="kv-table" id="oipTable"><tbody></tbody></table>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>System &amp; Renderer Diagnostics</h2>
+            <div>
+              <a href="/api/export/report.csv" download><button type="button">Export CSV</button></a>
+              <a href="/api/export/report.json" download><button type="button">Export JSON</button></a>
+            </div>
+          </div>
+          <table class="kv-table" id="diagTable"><tbody></tbody></table>
+          <p class="muted" style="margin:10px 0 0;font-size:11px">
+            Boundary: Virtual-only software simulation (R8 — zero physical industrial control paths).
+            Academic disclosure: AI-assisted engineering tools were used during development and refactoring; all mathematical calculations, tests, and dataset outputs are locally verified.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="factory_renderer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

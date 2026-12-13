@@ -1,0 +1,130 @@
+PartID,Name,PackageID,X_m,Y_m,Z_m,RotY_deg,Key_Dimensions_or_Params,Wired_PLC_Tags,Role
+bld_hall,Team07 Production Hall,building,0.000,0.000,2.000,0.0,,,Facility / Safety / Reserve Architecture
+conv_rec,Receiving Staging Stand,oip.roller-conveyor,-16.500,0.800,-5.500,0.0,"L=2m, W=1.12m, v=0.4m/s",runTag=ConvRec_Run,Active Process / Control Equipment
+pe_rec,PE_Rec,oip.diffuse-sensor,-16.400,0.815,-6.117,0.0,,tag=PE_Rec,Active Process / Control Equipment
+spawner_raw,Raw Material Order Admitter,oip.box-spawner,-16.400,1.215,-5.500,0.0,"L=0.6m, W=0.4m, H=0.4m, product=team07.workpiece-raw",runTag=RawSpawnCmd; countTag=RawSpawnedCount,Active Process / Control Equipment
+rack_raw,Raw Storage Rack 01 (North-West),oip.rack,-19.500,0.000,-11.500,0.0,L=8.1m,,Facility / Safety / Reserve Architecture
+rack_raw_2,Raw Storage Rack 02 (North-West),oip.rack,-19.500,0.000,-8.800,0.0,L=8.1m,,Facility / Safety / Reserve Architecture
+stock_raw1_l1_0,RAW-01 L1 Stock B1,team07.warehouse-stock-module,-22.200,1.620,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw1_l2_0,RAW-01 L2 Stock B1,team07.warehouse-stock-module,-22.200,3.220,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw2_l1_0,RAW-02 L1 Stock B1,team07.warehouse-stock-module,-22.200,1.620,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw2_l2_0,RAW-02 L2 Stock B1,team07.warehouse-stock-module,-22.200,3.220,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw1_l1_1,RAW-01 L1 Stock B2,team07.warehouse-stock-module,-19.500,1.620,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw1_l2_1,RAW-01 L2 Stock B2,team07.warehouse-stock-module,-19.500,3.220,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw2_l1_1,RAW-02 L1 Stock B2,team07.warehouse-stock-module,-19.500,1.620,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw2_l2_1,RAW-02 L2 Stock B2,team07.warehouse-stock-module,-19.500,3.220,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw1_l1_2,RAW-01 L1 Stock B3,team07.warehouse-stock-module,-16.800,1.620,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw1_l2_2,RAW-01 L2 Stock B3,team07.warehouse-stock-module,-16.800,3.220,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw2_l1_2,RAW-02 L1 Stock B3,team07.warehouse-stock-module,-16.800,1.620,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_raw2_l2_2,RAW-02 L2 Stock B3,team07.warehouse-stock-module,-16.800,3.220,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+dock_raw_stage,West Receiving Dock Staging Stock,team07.warehouse-stock-module,-21.800,0.000,-5.500,0.0,,,Facility / Safety / Reserve Architecture
+bollards_raw1,RAW-01 Rack End Protectors,oip.bollards,-15.050,0.000,-11.500,90.0,H=1m,,Facility / Safety / Reserve Architecture
+bollards_raw2,RAW-02 Rack End Protectors,oip.bollards,-15.050,0.000,-8.800,90.0,H=1m,,Facility / Safety / Reserve Architecture
+mark_raw_zone,RAW Warehouse Floor Zone,oip.floor-marking,-19.500,0.000,-10.150,0.0,"L=9m, W=4.8m",,Facility / Safety / Reserve Architecture
+conv_in,Z01 Inbound AGV Dock,oip.roller-conveyor,-10.000,0.800,0.000,0.0,"L=2m, W=1.12m, v=0.85m/s",runTag=ConvIn_Run,Active Process / Control Equipment
+pe_in,PE_In,oip.diffuse-sensor,-9.650,0.815,-0.617,0.0,,tag=PE_In,Active Process / Control Equipment
+conv_m1,Z02 M1 Machining Bed,oip.roller-conveyor,-8.000,0.800,0.000,0.0,"L=2m, W=1.12m, v=0.85m/s",runTag=ConvM1_Run,Active Process / Control Equipment
+m1_cell,M1 CNC Machining Cell,team07.m1-machining-cell,-8.000,0.800,0.000,0.0,cycle=24s,enableTag=LineEnable; pauseTag=LinePause; stopCmdTag=M1_StopCmd; clampCmdTag=M1_ClampCmd; cycleCmdTag=M1_CycleCmd; partPresentTag=M1_PartPresent; isRawTag=M1_IsRaw; isMachinedTag=M1_IsMachined; clampedTag=M1_Clamped; headDownTag=M1_HeadDown; busyTag=M1_Busy; cycleDoneTag=M1_CycleDone; progressTag=M1_Progress; faultTag=M1_Fault,Active Process / Control Equipment
+conv_b1,Z03 FIFO Buffer 1,oip.roller-conveyor,-6.200,0.800,0.000,0.0,"L=1.6m, W=1.12m, v=0.85m/s",runTag=ConvB1_Run,Active Process / Control Equipment
+pe_b1,PE_B1,oip.diffuse-sensor,-5.700,0.815,-0.617,0.0,,tag=PE_B1,Active Process / Control Equipment
+conv_b2,Z04 FIFO Buffer 2,oip.roller-conveyor,-4.600,0.800,0.000,0.0,"L=1.6m, W=1.12m, v=0.85m/s",runTag=ConvB2_Run,Active Process / Control Equipment
+pe_b2,PE_B2,oip.diffuse-sensor,-4.100,0.815,-0.617,0.0,,tag=PE_B2,Active Process / Control Equipment
+conv_b3,Z05 FIFO Buffer 3,oip.roller-conveyor,-3.000,0.800,0.000,0.0,"L=1.6m, W=1.12m, v=0.85m/s",runTag=ConvB3_Run,Active Process / Control Equipment
+pe_b3,PE_B3,oip.diffuse-sensor,-2.500,0.815,-0.617,0.0,,tag=PE_B3,Active Process / Control Equipment
+conv_b4,Z06 FIFO Buffer 4,oip.roller-conveyor,-1.400,0.800,0.000,0.0,"L=1.6m, W=1.12m, v=0.85m/s",runTag=ConvB4_Run,Active Process / Control Equipment
+pe_b4,PE_B4,oip.diffuse-sensor,-0.900,0.815,-0.617,0.0,,tag=PE_B4,Active Process / Control Equipment
+conv_b5,Z07 FIFO Buffer 5,oip.roller-conveyor,0.200,0.800,0.000,0.0,"L=1.6m, W=1.12m, v=0.85m/s",runTag=ConvB5_Run,Active Process / Control Equipment
+pe_b5,PE_B5,oip.diffuse-sensor,0.700,0.815,-0.617,0.0,,tag=PE_B5,Active Process / Control Equipment
+conv_b6,Z08 FIFO Buffer 6,oip.roller-conveyor,1.800,0.800,0.000,0.0,"L=1.6m, W=1.12m, v=0.85m/s",runTag=ConvB6_Run,Active Process / Control Equipment
+pe_b6,PE_B6,oip.diffuse-sensor,2.300,0.815,-0.617,0.0,,tag=PE_B6,Active Process / Control Equipment
+conv_m2,Z09 M2 Assembly Bed,oip.roller-conveyor,3.600,0.800,0.000,0.0,"L=2m, W=1.12m, v=0.85m/s",runTag=ConvM2_Run,Active Process / Control Equipment
+cover_mag,M2 Cover Feeder Magazine,team07.cover-magazine,3.600,0.800,-1.650,0.0,,enableTag=M2_Enable; dispenseTag=Mag_Dispense; coverReadyTag=Mag_CoverReady; busyTag=Mag_Busy; dispensedCountTag=Mag_DispensedCount,Active Process / Control Equipment
+m2_gantry,M2 Precision Assembly Gantry,team07.m2-gantry,3.600,0.000,-0.825,0.0,v=1.4m/s,enableTag=M2_Enable; pauseTag=M2_HoldOrFault; commandTag=Gantry_Cmd; executeTag=Gantry_Exec; gripTag=Gantry_Grip; doneTag=Gantry_Done; holdingTag=Gantry_Holding; actualYTag=Gantry_ActualY; actualZTag=Gantry_ActualZ,Active Process / Control Equipment
+m2_press,M2 Hydraulic Assembly Press,team07.m2-assembly-press,3.600,0.800,0.000,0.0,hold=23.5s,enableTag=M2_Enable; pauseTag=LinePause; faultInTag=M2Fault; stopCmdTag=M2_StopCmd; clampCmdTag=M2_ClampCmd; pressCmdTag=M2_PressCmd; partPresentTag=M2_PartPresent; hasM1Tag=M2_HasM1; hasCoverTag=M2_HasCover; hasM2Tag=M2_HasM2; clampedTag=M2_Clamped; ramDownTag=M2_RamDown; ramUpTag=M2_RamUp; busyTag=M2_Busy; pressDoneTag=M2_PressDone; progressTag=M2_Progress,Active Process / Control Equipment
+conv_qc,Z10 QC Inspection Bed,oip.roller-conveyor,5.600,0.800,0.000,0.0,"L=2m, W=1.12m, v=0.85m/s",runTag=ConvQC_Run,Active Process / Control Equipment
+qc_tunnel,QC Optical Verification Tunnel,team07.qc-tunnel,5.600,0.800,0.000,0.0,,stopCmdTag=QC_StopCmd; approvePassTag=QC_ApprovePass; rejectPushTag=QC_RejectPush; presentTag=QC_Present; hasM1Tag=QC_HasM1; hasCoverTag=QC_HasCover; hasM2Tag=QC_HasM2; validProductTag=QC_ValidProduct; pusherHomeTag=QC_PusherHome; pusherOutTag=QC_PusherOut,Active Process / Control Equipment
+conv_rej,QC Quarantine Reject Spur,oip.roller-conveyor,5.600,0.800,1.650,-90.0,"L=2m, W=1.4m, v=0.45m/s",runTag=ConvRej_Run,Active Process / Control Equipment
+pe_quarantine,PE_Quarantine,oip.diffuse-sensor,6.357,0.815,1.850,-90.0,,tag=PE_Quarantine,Active Process / Control Equipment
+conv_out,Z11 Outbound AGV Dock,oip.roller-conveyor,7.600,0.800,0.000,0.0,"L=2m, W=1.12m, v=0.85m/s",runTag=ConvOut_Run,Active Process / Control Equipment
+pe_out,PE_Out,oip.diffuse-sensor,8.120,0.815,-0.617,0.0,,tag=PE_Out,Active Process / Control Equipment
+conv_disp,Finished Goods Dispatch Dock,oip.roller-conveyor,15.200,0.800,-5.500,0.0,"L=3.6m, W=1.12m, v=0.85m/s",runTag=ConvDisp_Run,Active Process / Control Equipment
+pe_disp,PE_Disp_Landed,oip.diffuse-sensor,14.300,0.815,-6.117,0.0,,tag=PE_Disp_Landed,Active Process / Control Equipment
+disp_gate,Shipping Dispatch Boundary,oip.despawner,17.400,0.800,-5.500,0.0,"L=1.4m, W=1.4m, H=1.2m, countOnly=team07.workpiece-machined",countTag=DispatchCount; blockTag=DispBlock,Active Process / Control Equipment
+rack_fg,FG Storage Rack 01 (North-East),oip.rack,19.500,0.000,-11.500,0.0,L=8.1m,,Facility / Safety / Reserve Architecture
+rack_fg_2,FG Storage Rack 02 (North-East),oip.rack,19.500,0.000,-8.800,0.0,L=8.1m,,Facility / Safety / Reserve Architecture
+stock_fg1_l1_0,FG-01 L1 Stock B1,team07.warehouse-stock-module,16.800,1.620,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg1_l2_0,FG-01 L2 Stock B1,team07.warehouse-stock-module,16.800,3.220,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg2_l1_0,FG-02 L1 Stock B1,team07.warehouse-stock-module,16.800,1.620,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg2_l2_0,FG-02 L2 Stock B1,team07.warehouse-stock-module,16.800,3.220,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg1_l1_1,FG-01 L1 Stock B2,team07.warehouse-stock-module,19.500,1.620,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg1_l2_1,FG-01 L2 Stock B2,team07.warehouse-stock-module,19.500,3.220,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg2_l1_1,FG-02 L1 Stock B2,team07.warehouse-stock-module,19.500,1.620,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg2_l2_1,FG-02 L2 Stock B2,team07.warehouse-stock-module,19.500,3.220,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg1_l1_2,FG-01 L1 Stock B3,team07.warehouse-stock-module,22.200,1.620,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg1_l2_2,FG-01 L2 Stock B3,team07.warehouse-stock-module,22.200,3.220,-11.500,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg2_l1_2,FG-02 L1 Stock B3,team07.warehouse-stock-module,22.200,1.620,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_fg2_l2_2,FG-02 L2 Stock B3,team07.warehouse-stock-module,22.200,3.220,-8.800,0.0,,,Facility / Safety / Reserve Architecture
+dock_fg_stage,East Shipping Dock Staging Stock,team07.warehouse-stock-module,21.800,0.000,-5.500,0.0,,,Facility / Safety / Reserve Architecture
+bollards_fg1,FG-01 Rack End Protectors,oip.bollards,15.050,0.000,-11.500,90.0,H=1m,,Facility / Safety / Reserve Architecture
+bollards_fg2,FG-02 Rack End Protectors,oip.bollards,15.050,0.000,-8.800,90.0,H=1m,,Facility / Safety / Reserve Architecture
+mark_fg_zone,FG Warehouse Floor Zone,oip.floor-marking,19.500,0.000,-10.150,0.0,"L=9m, W=4.8m",,Facility / Safety / Reserve Architecture
+scanner_in,Inbound Line Barcode Scanner,oip.barcode-scanner,-9.300,0.000,0.000,90.0,W=1.24m,readTag=RecScanRead; countTag=RecScanCount,Active Process / Control Equipment
+scanner_qc,Post-QC Barcode Scanner,oip.barcode-scanner,6.550,0.000,0.000,90.0,W=1.24m,readTag=QCScanRead; countTag=QCScanCount,Active Process / Control Equipment
+scanner_disp,Shipping Dispatch Barcode Scanner,oip.barcode-scanner,16.450,0.000,-5.500,90.0,W=1.24m,readTag=DispScanRead; countTag=DispScanCount,Active Process / Control Equipment
+lc_in,Cell Infeed Safety Light Curtain,oip.light-curtain,-9.500,0.000,0.000,90.0,W=1.44m,tag=LC_In_Clear; mutingLampTag=LineEnable,Active Process / Control Equipment
+lc_out,Cell Outfeed Safety Light Curtain,oip.light-curtain,6.800,0.000,0.000,90.0,W=1.44m,tag=LC_Out_Clear; mutingLampTag=LineEnable,Active Process / Control Equipment
+cam_qc,QC Optical Inspection Vision Camera,oip.vision-camera,5.600,0.000,-1.350,0.0,,,Active Process / Control Equipment
+robot_m1_ped,M1 Robot Pedestal,oip.shape,-8.000,0.000,-1.750,0.0,"L=0.9m, W=0.9m, H=0.55m",,Facility / Safety / Reserve Architecture
+robot_m1,M1 CNC Tending 6-Axis Robot,oip.six-axis-robot,-8.000,0.550,-1.750,90.0,v=120deg/s,commandTag=Robot1_Cmd; executeTag=Robot1_Exec; doneTag=Robot1_Done; readyTag=Robot1_Ready; busyTag=Robot1_Busy; faultTag=Robot1_Fault; enableTag=Robot1_Enable; gripperTag=Robot1_Grip,Active Process / Control Equipment
+robot_m2_ped,M2 Robot Pedestal,oip.shape,3.600,0.000,1.700,0.0,"L=0.9m, W=0.9m, H=0.55m",,Facility / Safety / Reserve Architecture
+robot_m2,M2 Assembly Assist 6-Axis Robot,oip.six-axis-robot,3.600,0.550,1.700,-90.0,v=120deg/s,commandTag=Robot2_Cmd; executeTag=Robot2_Exec; doneTag=Robot2_Done; readyTag=Robot2_Ready; busyTag=Robot2_Busy; faultTag=Robot2_Fault; enableTag=Robot2_Enable; gripperTag=Robot2_Grip,Active Process / Control Equipment
+util_bridge_w,West Overhead Utility & Busway Bridge,team07.utility-bridge,-3.000,0.000,0.000,0.0,,,Facility / Safety / Reserve Architecture
+util_bridge_e,East Overhead Utility & Busway Bridge,team07.utility-bridge,0.200,0.000,0.000,0.0,,,Facility / Safety / Reserve Architecture
+agv_1,AGV-01 Inbound,oip.agv,-13.750,0.000,4.500,90.0,spread=0.46m,commandTag=AGV1_Cmd; executeTag=AGV1_Exec; doneTag=AGV1_Done; forkTag=AGV1_Fork,Active Process / Control Equipment
+agv_2,AGV-02 Outbound,oip.agv,11.350,0.000,4.500,90.0,spread=0.46m,commandTag=AGV2_Cmd; executeTag=AGV2_Exec; doneTag=AGV2_Done; forkTag=AGV2_Fork,Active Process / Control Equipment
+agv_3,AGV-03 Pallet Rack Forklift,oip.agv,14.600,0.000,10.150,180.0,spread=0.46m,commandTag=AGV3_Cmd; executeTag=AGV3_Exec; doneTag=AGV3_Done; forkTag=AGV3_Fork,Active Process / Control Equipment
+conv_wrap,SE Pallet Stretch-Wrapper Infeed Conveyor,oip.roller-conveyor,7.800,0.800,13.800,0.0,"L=3.4m, W=1.32m, v=0.55m/s",runTag=ConvWrap_Run,Active Process / Control Equipment
+pe_pack_in,PE_Pack_In,oip.diffuse-sensor,7.450,0.815,13.083,0.0,,tag=PE_Pack_In,Active Process / Control Equipment
+pe_rack_pick,PE_Rack_Pick,oip.diffuse-sensor,9.350,0.815,13.083,0.0,,tag=PE_Rack_Pick,Active Process / Control Equipment
+spawner_pack,SE Shipping Pallet Admitter,oip.box-spawner,6.800,1.380,13.800,0.0,"L=0.6m, W=0.4m, H=0.4m, product=team07.shipping-pallet",runTag=PackSpawnCmd; countTag=PackSpawnedCount,Active Process / Control Equipment
+wrapper_fg,Rotary Arm Pallet Stretch-Wrapper,oip.stretch-wrapper,7.800,0.800,13.800,-90.0,,startTag=Wrap_Start; enableTag=LineEnable; busyTag=Wrap_Busy; doneTag=Wrap_Done; inPositionTag=Wrap_InPos,Active Process / Control Equipment
+rack_fg_active,SE Active Put-Away Pallet Rack (AGV-03),oip.rack,18.500,0.000,13.800,0.0,L=5.6m,,Facility / Safety / Reserve Architecture
+stock_active_l3_0,SE Active Rack L3 Reserve B1,team07.warehouse-stock-module,17.100,4.820,13.800,0.0,,,Facility / Safety / Reserve Architecture
+stock_active_l3_1,SE Active Rack L3 Reserve B2,team07.warehouse-stock-module,19.900,4.820,13.800,0.0,,,Facility / Safety / Reserve Architecture
+op_console,Operator HMI Console,team07.operator-console,-1.500,0.000,4.200,0.0,,stateTag=FactoryState; completedTag=Completed; wipTag=WipCount; faultTag=AnyFault,Active Process / Control Equipment
+pb_start,START Push Button,oip.push-button,-1.800,1.080,4.560,0.0,,tag=PB_Start; lampTag=LampRunning,Active Process / Control Equipment
+pb_pause,PAUSE Push Button,oip.push-button,-1.600,1.080,4.560,0.0,,tag=PB_Pause; lampTag=LampPaused,Active Process / Control Equipment
+pb_stop,STOP / E-STOP Button,oip.push-button,-1.400,1.080,4.560,0.0,,tag=PB_EStopOK,Active Process / Control Equipment
+pb_fault,M2 FAULT / RESET Button,oip.push-button,-1.200,1.080,4.560,0.0,,tag=PB_FaultInject; lampTag=M2Fault,Active Process / Control Equipment
+ctrl_cabinet,Main PLC Control Cabinet,team07.control-cabinet,-6.000,0.000,4.400,0.0,,powerTag=LineEnable; alarmTag=AnyFault,Active Process / Control Equipment
+ctrl_cab_m1,M1 Cell Drive & Robot Cabinet,team07.control-cabinet,-8.200,0.000,3.550,0.0,,powerTag=LineEnable; alarmTag=AnyFault,Active Process / Control Equipment
+ctrl_cab_m2,M2 Cell Drive & Robot Cabinet,team07.control-cabinet,3.200,0.000,3.550,0.0,,powerTag=LineEnable; alarmTag=AnyFault,Active Process / Control Equipment
+master_stack,Master Cell Stack Light,oip.stack-light,-6.000,2.100,4.400,0.0,,tag=MasterStackBits,Active Process / Control Equipment
+fence_n1,North Fence West,oip.fence,-6.500,0.000,-3.400,0.0,"L=6m, H=2m",,Facility / Safety / Reserve Architecture
+fence_n2,North Fence Mid,oip.fence,-0.500,0.000,-3.400,0.0,"L=6m, H=2m",,Facility / Safety / Reserve Architecture
+fence_n3,North Fence East,oip.fence,4.500,0.000,-3.400,0.0,"L=4m, H=2m",,Facility / Safety / Reserve Architecture
+fence_wn,West Return North,oip.fence,-9.500,0.000,-2.100,90.0,"L=2.6m, H=2m",,Facility / Safety / Reserve Architecture
+fence_ws,West Return South,oip.fence,-9.500,0.000,1.850,90.0,"L=2.1m, H=2m",,Facility / Safety / Reserve Architecture
+fence_en,East Return North,oip.fence,6.500,0.000,-2.100,90.0,"L=2.6m, H=2m",,Facility / Safety / Reserve Architecture
+fence_s1,South Fence West,oip.fence,-6.500,0.000,2.900,0.0,"L=6m, H=2m",,Facility / Safety / Reserve Architecture
+fence_s2,South Fence Mid,oip.fence,-1.500,0.000,2.900,0.0,"L=4m, H=2m",,Facility / Safety / Reserve Architecture
+maint_gate,M2 Maintenance Safety Gate,oip.safety-gate,1.200,0.000,2.900,0.0,L=1.4m,tag=SafetyGateOpen,Active Process / Control Equipment
+fence_s3,South Fence East,oip.fence,3.200,0.000,2.900,0.0,"L=2.6m, H=2m",,Facility / Safety / Reserve Architecture
+mark_agv1_aisle,AGV-01 Inbound Aisle,oip.floor-marking,-13.750,0.000,-1.500,0.0,"L=3.4m, W=10.5m",,Facility / Safety / Reserve Architecture
+mark_agv1_chg,AGV-01 Charge Bay,oip.floor-marking,-13.750,0.000,4.500,0.0,"L=2.4m, W=2.8m",,Facility / Safety / Reserve Architecture
+mark_agv2_aisle,AGV-02 Outbound Aisle,oip.floor-marking,11.350,0.000,-1.500,0.0,"L=3.4m, W=10.5m",,Facility / Safety / Reserve Architecture
+mark_agv2_chg,AGV-02 Charge Bay,oip.floor-marking,11.350,0.000,4.500,0.0,"L=2.4m, W=2.8m",,Facility / Safety / Reserve Architecture
+mark_se_aisle,AGV-03 SE Put-Away Aisle,oip.floor-marking,15.500,0.000,11.200,0.0,"L=12m, W=5.8m",,Facility / Safety / Reserve Architecture
+mark_agv3_chg,AGV-03 Charge Bay,oip.floor-marking,14.600,0.000,10.150,0.0,"L=2.8m, W=2.2m",,Facility / Safety / Reserve Architecture
+mark_walkway,Operator & Maintenance Walkway,oip.floor-marking,-1.000,0.000,5.600,0.0,"L=18m, W=1.8m",,Facility / Safety / Reserve Architecture
+bollards_w,West AGV Guard Bollards,oip.bollards,-10.600,0.000,4.200,90.0,H=0.9m,,Facility / Safety / Reserve Architecture
+bollards_e,East AGV Guard Bollards,oip.bollards,8.600,0.000,4.200,90.0,H=0.9m,,Facility / Safety / Reserve Architecture
+guard_walk_1,Walkway Guard Rail West,oip.guard-rail,-5.500,0.000,6.550,0.0,L=7m,,Facility / Safety / Reserve Architecture
+guard_walk_2,Walkway Guard Rail East,oip.guard-rail,3.500,0.000,6.550,0.0,L=7m,,Facility / Safety / Reserve Architecture
+view_plat,Production Viewing Gallery,oip.platform,-8.500,0.000,9.600,0.0,"L=5m, W=2.6m, H=2m",,Facility / Safety / Reserve Architecture
+view_stairs,Viewing Gallery Stairs,oip.stairs,-4.300,0.000,9.600,180.0,W=1.2m,,Facility / Safety / Reserve Architecture
+ann_rec,Raw Admitted Annotation,annotation,-16.500,2.300,-5.500,0.0,,tag=Spawned,Facility / Safety / Reserve Architecture
+ann_m1,M1 Cell Annotation,annotation,-8.000,3.000,0.000,0.0,,tag=M1Processed,Facility / Safety / Reserve Architecture
+ann_m2,M2 Assembly Annotation,annotation,3.600,3.000,0.000,0.0,,tag=M2Processed,Facility / Safety / Reserve Architecture
+ann_disp,Shipping Dock Annotation,annotation,15.200,2.300,-5.500,0.0,,tag=Completed,Facility / Safety / Reserve Architecture
+ann_rack,SE Active Rack Annotation,annotation,18.500,4.200,13.800,0.0,,tag=RackPutawayCount,Facility / Safety / Reserve Architecture

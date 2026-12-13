@@ -1,0 +1,184 @@
+TagName,Direction,IEC_Type,InitialValue,Writer,SceneDeviceBinding
+CmdStart,INPUT,BOOL,FALSE,External / Test Command,External / Telemetry
+CmdPause,INPUT,BOOL,FALSE,External / Test Command,External / Telemetry
+CmdStop,INPUT,BOOL,FALSE,External / Test Command,External / Telemetry
+CmdReset,INPUT,BOOL,FALSE,External / Test Command,External / Telemetry
+CmdFaultInject,INPUT,BOOL,FALSE,External / Test Command,External / Telemetry
+NoDemandMode,INPUT,BOOL,FALSE,External / Test Command,External / Telemetry
+PB_Start,INPUT,BOOL,FALSE,Field Device (pb_start.tag),pb_start.tag
+PB_Pause,INPUT,BOOL,FALSE,Field Device (pb_pause.tag),pb_pause.tag
+PB_EStopOK,INPUT,BOOL,TRUE,Field Device (pb_stop.tag),pb_stop.tag
+PB_FaultInject,INPUT,BOOL,FALSE,Field Device (pb_fault.tag),pb_fault.tag
+SafetyGateOpen,INPUT,BOOL,FALSE,Field Device (maint_gate.tag),maint_gate.tag
+PE_Rec,INPUT,BOOL,FALSE,Field Device (pe_rec.tag),pe_rec.tag
+PE_In,INPUT,BOOL,FALSE,Field Device (pe_in.tag),pe_in.tag
+PE_B1,INPUT,BOOL,FALSE,Field Device (pe_b1.tag),pe_b1.tag
+PE_B2,INPUT,BOOL,FALSE,Field Device (pe_b2.tag),pe_b2.tag
+PE_B3,INPUT,BOOL,FALSE,Field Device (pe_b3.tag),pe_b3.tag
+PE_B4,INPUT,BOOL,FALSE,Field Device (pe_b4.tag),pe_b4.tag
+PE_B5,INPUT,BOOL,FALSE,Field Device (pe_b5.tag),pe_b5.tag
+PE_B6,INPUT,BOOL,FALSE,Field Device (pe_b6.tag),pe_b6.tag
+PE_Out,INPUT,BOOL,FALSE,Field Device (pe_out.tag),pe_out.tag
+PE_Disp_Landed,INPUT,BOOL,FALSE,Field Device (pe_disp.tag),pe_disp.tag
+PE_Quarantine,INPUT,BOOL,FALSE,Field Device (pe_quarantine.tag),pe_quarantine.tag
+RawSpawnedCount,INPUT,DINT,0,Field Device (spawner_raw.countTag),spawner_raw.countTag
+DispatchCount,INPUT,INT,0,Field Device (disp_gate.countTag),disp_gate.countTag
+AGV1_Done,INPUT,BOOL,TRUE,Field Device (agv_1.doneTag),agv_1.doneTag
+AGV2_Done,INPUT,BOOL,TRUE,Field Device (agv_2.doneTag),agv_2.doneTag
+M1_PartPresent,INPUT,BOOL,FALSE,Field Device (m1_cell.partPresentTag),m1_cell.partPresentTag
+M1_IsRaw,INPUT,BOOL,FALSE,Field Device (m1_cell.isRawTag),m1_cell.isRawTag
+M1_IsMachined,INPUT,BOOL,FALSE,Field Device (m1_cell.isMachinedTag),m1_cell.isMachinedTag
+M1_Clamped,INPUT,BOOL,FALSE,Field Device (m1_cell.clampedTag),m1_cell.clampedTag
+M1_HeadDown,INPUT,BOOL,FALSE,Field Device (m1_cell.headDownTag),m1_cell.headDownTag
+M1_Busy,INPUT,BOOL,FALSE,Field Device (m1_cell.busyTag),m1_cell.busyTag
+M1_CycleDone,INPUT,BOOL,FALSE,Field Device (m1_cell.cycleDoneTag),m1_cell.cycleDoneTag
+M1_Progress,INPUT,REAL,0.0,Field Device (m1_cell.progressTag),m1_cell.progressTag
+M1_Fault,INPUT,BOOL,FALSE,Field Device (m1_cell.faultTag),m1_cell.faultTag
+Mag_CoverReady,INPUT,BOOL,FALSE,Field Device (cover_mag.coverReadyTag),cover_mag.coverReadyTag
+Mag_Busy,INPUT,BOOL,FALSE,Field Device (cover_mag.busyTag),cover_mag.busyTag
+Mag_DispensedCount,INPUT,DINT,0,Field Device (cover_mag.dispensedCountTag),cover_mag.dispensedCountTag
+Gantry_Done,INPUT,BOOL,TRUE,Field Device (m2_gantry.doneTag),m2_gantry.doneTag
+Gantry_Holding,INPUT,BOOL,FALSE,Field Device (m2_gantry.holdingTag),m2_gantry.holdingTag
+Gantry_ActualY,INPUT,REAL,0.0,Field Device (m2_gantry.actualYTag),m2_gantry.actualYTag
+Gantry_ActualZ,INPUT,REAL,0.0,Field Device (m2_gantry.actualZTag),m2_gantry.actualZTag
+M2_PartPresent,INPUT,BOOL,FALSE,Field Device (m2_press.partPresentTag),m2_press.partPresentTag
+M2_HasM1,INPUT,BOOL,FALSE,Field Device (m2_press.hasM1Tag),m2_press.hasM1Tag
+M2_HasCover,INPUT,BOOL,FALSE,Field Device (m2_press.hasCoverTag),m2_press.hasCoverTag
+M2_HasM2,INPUT,BOOL,FALSE,Field Device (m2_press.hasM2Tag),m2_press.hasM2Tag
+M2_Clamped,INPUT,BOOL,FALSE,Field Device (m2_press.clampedTag),m2_press.clampedTag
+M2_RamDown,INPUT,BOOL,FALSE,Field Device (m2_press.ramDownTag),m2_press.ramDownTag
+M2_RamUp,INPUT,BOOL,TRUE,Field Device (m2_press.ramUpTag),m2_press.ramUpTag
+M2_Busy,INPUT,BOOL,FALSE,Field Device (m2_press.busyTag),m2_press.busyTag
+M2_PressDone,INPUT,BOOL,FALSE,Field Device (m2_press.pressDoneTag),m2_press.pressDoneTag
+M2_Progress,INPUT,REAL,0.0,Field Device (m2_press.progressTag),m2_press.progressTag
+QC_Present,INPUT,BOOL,FALSE,Field Device (qc_tunnel.presentTag),qc_tunnel.presentTag
+QC_HasM1,INPUT,BOOL,FALSE,Field Device (qc_tunnel.hasM1Tag),qc_tunnel.hasM1Tag
+QC_HasCover,INPUT,BOOL,FALSE,Field Device (qc_tunnel.hasCoverTag),qc_tunnel.hasCoverTag
+QC_HasM2,INPUT,BOOL,FALSE,Field Device (qc_tunnel.hasM2Tag),qc_tunnel.hasM2Tag
+QC_ValidProduct,INPUT,BOOL,FALSE,Field Device (qc_tunnel.validProductTag),qc_tunnel.validProductTag
+QC_PusherHome,INPUT,BOOL,TRUE,Field Device (qc_tunnel.pusherHomeTag),qc_tunnel.pusherHomeTag
+QC_PusherOut,INPUT,BOOL,FALSE,Field Device (qc_tunnel.pusherOutTag),qc_tunnel.pusherOutTag
+LC_In_Clear,INPUT,BOOL,TRUE,Field Device (lc_in.tag),lc_in.tag
+LC_Out_Clear,INPUT,BOOL,TRUE,Field Device (lc_out.tag),lc_out.tag
+RecScanRead,INPUT,BOOL,FALSE,Field Device (scanner_in.readTag),scanner_in.readTag
+RecScanCount,INPUT,DINT,0,Field Device (scanner_in.countTag),scanner_in.countTag
+QCScanRead,INPUT,BOOL,FALSE,Field Device (scanner_qc.readTag),scanner_qc.readTag
+QCScanCount,INPUT,DINT,0,Field Device (scanner_qc.countTag),scanner_qc.countTag
+DispScanRead,INPUT,BOOL,FALSE,Field Device (scanner_disp.readTag),scanner_disp.readTag
+DispScanCount,INPUT,DINT,0,Field Device (scanner_disp.countTag),scanner_disp.countTag
+Robot1_Done,INPUT,BOOL,TRUE,Field Device (robot_m1.doneTag),robot_m1.doneTag
+Robot1_Ready,INPUT,BOOL,TRUE,Field Device (robot_m1.readyTag),robot_m1.readyTag
+Robot1_Busy,INPUT,BOOL,FALSE,Field Device (robot_m1.busyTag),robot_m1.busyTag
+Robot1_Fault,INPUT,BOOL,FALSE,Field Device (robot_m1.faultTag),robot_m1.faultTag
+Robot2_Done,INPUT,BOOL,TRUE,Field Device (robot_m2.doneTag),robot_m2.doneTag
+Robot2_Ready,INPUT,BOOL,TRUE,Field Device (robot_m2.readyTag),robot_m2.readyTag
+Robot2_Busy,INPUT,BOOL,FALSE,Field Device (robot_m2.busyTag),robot_m2.busyTag
+Robot2_Fault,INPUT,BOOL,FALSE,Field Device (robot_m2.faultTag),robot_m2.faultTag
+PE_Pack_In,INPUT,BOOL,FALSE,Field Device (pe_pack_in.tag),pe_pack_in.tag
+PE_Rack_Pick,INPUT,BOOL,FALSE,Field Device (pe_rack_pick.tag),pe_rack_pick.tag
+PackSpawnedCount,INPUT,DINT,0,Field Device (spawner_pack.countTag),spawner_pack.countTag
+Wrap_InPos,INPUT,BOOL,FALSE,Field Device (wrapper_fg.inPositionTag),wrapper_fg.inPositionTag
+Wrap_Busy,INPUT,BOOL,FALSE,Field Device (wrapper_fg.busyTag),wrapper_fg.busyTag
+Wrap_Done,INPUT,BOOL,FALSE,Field Device (wrapper_fg.doneTag),wrapper_fg.doneTag
+AGV3_Done,INPUT,BOOL,TRUE,Field Device (agv_3.doneTag),agv_3.doneTag
+LineEnable,OUTPUT,BOOL,TRUE,PLC (Main),m1_cell.enableTag; lc_in.mutingLampTag; lc_out.mutingLampTag; wrapper_fg.enableTag; ctrl_cabinet.powerTag; ctrl_cab_m1.powerTag; ctrl_cab_m2.powerTag
+LinePause,OUTPUT,BOOL,FALSE,PLC (Main),m1_cell.pauseTag; m2_press.pauseTag
+M2_Enable,OUTPUT,BOOL,TRUE,PLC (Main),cover_mag.enableTag; m2_gantry.enableTag; m2_press.enableTag
+M2_HoldOrFault,OUTPUT,BOOL,FALSE,PLC (Main),m2_gantry.pauseTag
+RawSpawnCmd,OUTPUT,BOOL,FALSE,PLC (Main),spawner_raw.runTag
+DispBlock,OUTPUT,BOOL,TRUE,PLC (Main),disp_gate.blockTag
+ConvRec_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_rec.runTag
+ConvIn_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_in.runTag
+ConvM1_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_m1.runTag
+ConvB1_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_b1.runTag
+ConvB2_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_b2.runTag
+ConvB3_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_b3.runTag
+ConvB4_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_b4.runTag
+ConvB5_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_b5.runTag
+ConvB6_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_b6.runTag
+ConvM2_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_m2.runTag
+ConvQC_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_qc.runTag
+ConvRej_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_rej.runTag
+ConvOut_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_out.runTag
+ConvDisp_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_disp.runTag
+ConvWrap_Run,OUTPUT,BOOL,FALSE,PLC (Main),conv_wrap.runTag
+PackSpawnCmd,OUTPUT,BOOL,FALSE,PLC (Main),spawner_pack.runTag
+Wrap_Start,OUTPUT,BOOL,FALSE,PLC (Main),wrapper_fg.startTag
+AGV1_Cmd,OUTPUT,INT,0,PLC (Main),agv_1.commandTag
+AGV1_Exec,OUTPUT,BOOL,FALSE,PLC (Main),agv_1.executeTag
+AGV1_Fork,OUTPUT,BOOL,FALSE,PLC (Main),agv_1.forkTag
+AGV2_Cmd,OUTPUT,INT,0,PLC (Main),agv_2.commandTag
+AGV2_Exec,OUTPUT,BOOL,FALSE,PLC (Main),agv_2.executeTag
+AGV2_Fork,OUTPUT,BOOL,FALSE,PLC (Main),agv_2.forkTag
+AGV3_Cmd,OUTPUT,INT,0,PLC (Main),agv_3.commandTag
+AGV3_Exec,OUTPUT,BOOL,FALSE,PLC (Main),agv_3.executeTag
+AGV3_Fork,OUTPUT,BOOL,FALSE,PLC (Main),agv_3.forkTag
+Robot1_Enable,OUTPUT,BOOL,TRUE,PLC (Main),robot_m1.enableTag
+Robot1_Cmd,OUTPUT,INT,0,PLC (Main),robot_m1.commandTag
+Robot1_Exec,OUTPUT,BOOL,FALSE,PLC (Main),robot_m1.executeTag
+Robot1_Grip,OUTPUT,BOOL,FALSE,PLC (Main),robot_m1.gripperTag
+Robot2_Enable,OUTPUT,BOOL,TRUE,PLC (Main),robot_m2.enableTag
+Robot2_Cmd,OUTPUT,INT,0,PLC (Main),robot_m2.commandTag
+Robot2_Exec,OUTPUT,BOOL,FALSE,PLC (Main),robot_m2.executeTag
+Robot2_Grip,OUTPUT,BOOL,FALSE,PLC (Main),robot_m2.gripperTag
+M1_StopCmd,OUTPUT,BOOL,TRUE,PLC (Main),m1_cell.stopCmdTag
+M1_ClampCmd,OUTPUT,BOOL,FALSE,PLC (Main),m1_cell.clampCmdTag
+M1_CycleCmd,OUTPUT,BOOL,FALSE,PLC (Main),m1_cell.cycleCmdTag
+Mag_Dispense,OUTPUT,BOOL,FALSE,PLC (Main),cover_mag.dispenseTag
+Gantry_Cmd,OUTPUT,INT,0,PLC (Main),m2_gantry.commandTag
+Gantry_Exec,OUTPUT,BOOL,FALSE,PLC (Main),m2_gantry.executeTag
+Gantry_Grip,OUTPUT,BOOL,FALSE,PLC (Main),m2_gantry.gripTag
+M2_StopCmd,OUTPUT,BOOL,TRUE,PLC (Main),m2_press.stopCmdTag
+M2_ClampCmd,OUTPUT,BOOL,FALSE,PLC (Main),m2_press.clampCmdTag
+M2_PressCmd,OUTPUT,BOOL,FALSE,PLC (Main),m2_press.pressCmdTag
+QC_StopCmd,OUTPUT,BOOL,TRUE,PLC (Main),qc_tunnel.stopCmdTag
+QC_ApprovePass,OUTPUT,BOOL,FALSE,PLC (Main),qc_tunnel.approvePassTag
+QC_RejectPush,OUTPUT,BOOL,FALSE,PLC (Main),qc_tunnel.rejectPushTag
+LampRunning,OUTPUT,BOOL,FALSE,PLC (Main),pb_start.lampTag
+LampPaused,OUTPUT,BOOL,FALSE,PLC (Main),pb_pause.lampTag
+MasterStackBits,OUTPUT,INT,1,PLC (Main),master_stack.tag
+AnyFault,OUTPUT,BOOL,FALSE,PLC (Main),op_console.faultTag; ctrl_cabinet.alarmTag; ctrl_cab_m1.alarmTag; ctrl_cab_m2.alarmTag
+FactoryState,OUTPUT,INT,0,PLC (Main),op_console.stateTag
+ScenarioMode,OUTPUT,INT,1,PLC (Main),External / Telemetry
+SimTimeSec,OUTPUT,REAL,0.0,PLC (Main),External / Telemetry
+SimTimeMin,OUTPUT,REAL,0.0,PLC (Main),External / Telemetry
+Arrived,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+Spawned,OUTPUT,DINT,0,PLC (Main),ann_rec.tag
+DemandBacklog,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+M1Processed,OUTPUT,DINT,0,PLC (Main),ann_m1.tag
+M2Processed,OUTPUT,DINT,0,PLC (Main),ann_m2.tag
+QCPassed,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+QCRejected,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+Completed,OUTPUT,DINT,0,PLC (Main),op_console.completedTag; ann_disp.tag
+WipCount,OUTPUT,DINT,0,PLC (Main),op_console.wipTag
+BufferCount,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+UnfinishedOrders,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+AGV1Trips,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+AGV2Trips,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+AGV3Trips,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+WrappedCount,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+RackPutawayCount,OUTPUT,DINT,0,PLC (Main),ann_rack.tag
+M2Fault,OUTPUT,BOOL,FALSE,PLC (Main),m2_press.faultInTag; pb_fault.lampTag
+M2DowntimeSec,OUTPUT,REAL,0.0,PLC (Main),External / Telemetry
+M2DowntimeMin,OUTPUT,REAL,0.0,PLC (Main),External / Telemetry
+ThroughputPerHr,OUTPUT,REAL,0.0,PLC (Main),External / Telemetry
+LastM1JobId,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+LastM2JobId,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+LastQCJobId,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+M1State,OUTPUT,INT,0,PLC (Main),External / Telemetry
+M2State,OUTPUT,INT,0,PLC (Main),External / Telemetry
+QCState,OUTPUT,INT,0,PLC (Main),External / Telemetry
+AGV1State,OUTPUT,INT,0,PLC (Main),External / Telemetry
+AGV2State,OUTPUT,INT,0,PLC (Main),External / Telemetry
+Agv3State,OUTPUT,INT,0,PLC (Main),External / Telemetry
+AGV1Fault,OUTPUT,BOOL,FALSE,PLC (Main),External / Telemetry
+AGV2Fault,OUTPUT,BOOL,FALSE,PLC (Main),External / Telemetry
+AGV3Fault,OUTPUT,BOOL,FALSE,PLC (Main),External / Telemetry
+BufferFault,OUTPUT,BOOL,FALSE,PLC (Main),External / Telemetry
+FifoOrderViolated,OUTPUT,BOOL,FALSE,PLC (Main),External / Telemetry
+RefOrders,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+RefFinished,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+RefUnfinished,OUTPUT,DINT,0,PLC (Main),External / Telemetry
+RefM2DownMin,OUTPUT,REAL,0.0,PLC (Main),External / Telemetry
+RefMeanWaitMin,OUTPUT,REAL,0.0,PLC (Main),External / Telemetry
+RefAvgWip,OUTPUT,REAL,0.0,PLC (Main),External / Telemetry

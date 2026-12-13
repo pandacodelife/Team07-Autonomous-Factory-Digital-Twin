@@ -23,3 +23,5 @@
 - Purpose: C# HMI development, simulation improvements and debugging.
 - Output: AI-assisted implementation of the HMI, API integration, replay, worker monitoring, export and tests.
 - Verification: 15 automated Python tests passed; browser JavaScript syntax check passed.
+
+AI assistance: ChatGPT organized the existing Team 07 final release into ten component imports, checked the package and prepared the import runner. The snapshot is team work; these commits record integration, not original development authorship.

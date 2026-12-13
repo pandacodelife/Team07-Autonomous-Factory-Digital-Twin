@@ -17,3 +17,12 @@
 - Output / suggestions: Claude helped reviewing the analytics and command validator, also he helped explaining some problems it found in command_validator.py, and suggested what needed to be checked.
 - Human changes: I worked on the KPI calculator and tests, ran the tests myself, and calculated the 20-minute reference values by hand. I also checked the results against my own calculations.
 - Verification / evidence: All 13 tests passed. The code matched my hand calculations. The test output showed 7 KPI tests and 6 validator tests passing.
+
+## 2026-12-13 — A3 rules, utilization update and validator problem tests
+
+- Tool / model: Claude
+- Prompt / purpose: I asked Claude to assist me with the A3 ordering rules, and a second utilization definition that Eymen asked for.
+- Output / suggestions: Claude helped fix the problems with the code for policies.py, test_policies.py, test_validator_known_issues.py.
+- Human changes: I created the files and ran all the tests myself. I worked out the FIFO and SPT schedules by hand: FIFO (J1 = 8, J2 = 10, J3 = 14) and SPT (J2 = 4, J3 = 8, J1 = 14). I wrote the TEAM_LOG entry about Eymen's decision myself,i wrote the code for policies.py, test_policies.py, test_validator_known_issues.py, and the update to kpis.py.
+- Verification / evidence: 24 tests pass (3 are expected failures that document validator problems). My hand-calculated finish times were 8, 10, 14 for FIFO and 4, 8, 14 for SPT, and they matched the test values.
+

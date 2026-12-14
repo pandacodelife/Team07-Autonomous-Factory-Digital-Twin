@@ -19,3 +19,12 @@
 - Problems: Understanding the difference between cycle time, waiting time and WIP took some time. I also had to check how unfinished jobs and machine downtime should be counted. The validator review also pointed out 3 problems in command_validator.py that need further checking.
 - Next step: Review the 3 validator problems with the team, confirm the KPI rules, and test the calculator with more simulation cases.
 - Files / commit: members/Alaa_Nassief/tests/test_validator_basic.py, members/Alaa_Nassief/src/kpis.py, members/Alaa_Nassief/tests/test_kpis.py
+
+## 2026-12-14 — A1 definitions and second KPI test case
+
+- Date / task ID: 2026-12-14, A1 and A2
+- Work and research: A teammate reviewed my KPI numbers and confirmed them. I added two definitions to notes_A1.md: busy minutes include partial work at the end of the shift, and the official worker review flag uses the full shift (480 min). I then designed a second 20-minute case with a queue at both machines, a fault on M2 from minute 8 to 12, and a job finishing exactly at minute 20. I calculated all the KPIs for it by hand before testing.
+- Results / evidence: The 7 new tests match my hand values (mean cycle time 16, mean waiting time 4, WIP 1.6, M1 40%, M2 60%, M2 downtime 4, M2 utilization of available time 75%). The full suite runs 31 tests: OK, with 3 expected failures (the known validator problems).
+- Problems: In my first table I put J2's start on M2 at minute 12. M2 was still busy with J1 until 14, so I corrected it.
+- Next step: Check the policy comparison and runtime code (A4 and A5), then add tests for empty data and invalid denominators.
+- Files / commit: members/Alaa_Nassief/src/notes_A1.md (5407cbd), members/Alaa_Nassief/tests/test_kpis.py (7bf9c17)

@@ -26,3 +26,11 @@
 - Human changes: I created the files and ran all the tests myself. I worked out the FIFO and SPT schedules by hand: FIFO (J1 = 8, J2 = 10, J3 = 14) and SPT (J2 = 4, J3 = 8, J1 = 14). I wrote the TEAM_LOG entry about Eymen's decision myself,i wrote the code for policies.py, test_policies.py, test_validator_known_issues.py, and the update to kpis.py.
 - Verification / evidence: 24 tests pass (3 are expected failures that document validator problems). My hand-calculated finish times were 8, 10, 14 for FIFO and 4, 8, 14 for SPT, and they matched the test values.
 
+## 2026-12-14 — Claude (AI assistant)
+
+- Task: A1 and A2 (KPI notes and second test case), plus a read-through of Raed's reference_engine.py and runtime.py for A4 and A5.
+- What I asked: Help me understand the review comments, check my KPI calculations, and review some parts of the team's code.
+- What the AI did: Claude explained a few points, helped me check my calculations, and gave suggestions for the test case and code review.
+- What I did myself: I designed the 20-minute test case, wrote the event list, calculated all KPIs by hand, and added the results to my notes. I also reviewed the team's code, ran all 31 tests, and committed my work.
+- What I checked: The new tests match my hand calculations. The full test suite passed with 31 tests and 3 expected failures.
+- Still to verify: The possible runtime.py problems were found by reading the code only. I have not tested them yet.

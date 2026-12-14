@@ -45,7 +45,7 @@
 - Formula: busy minutes ÷ 480 × 100.
 - Unit: percent (%).
 - Unfinished jobs: a job still being worked on at minute 480 counts as busy until minute 480.
-- To confirm with Eymen:  Second version, as agreed with Eymen (report both): busy minutes ÷ (480 broken minutes) × 100. It measures how much of the machine's available working time was actually used, excluding downtime caused by faults.
+- Second version (agreed with Eymen, report both): busy minutes ÷ (480 − downtime minutes) × 100. It shows how heavily the machine was used while it was not broken.
 
 Example (machine_fault run): M2 = 86.7% of total time, 99.0% of available time. Reason both are reported: 86.7% shows machine use across the full shift, while 99.0% shows how heavily the machine was used when it was not broken. Reporting both gives a clearer picture.
 
@@ -155,3 +155,22 @@ Unfinished jobs: 2 (J0003, J0004)
 - Problems: Some validator rules were hard to understand at first, especially old versions, duplicate commands, and the audit log.
 - Next step: Test the KPI calculator with more cases, check its results, and make sure it works with the team's event data.
 - Files / commit: members/Alaa_Nassief/tests/test_validator_basic.py, members/Alaa_Nassief/src/kpis.py, members/Alaa_Nassief/tests/test_kpis.py
+
+## Definitions that decide the numbers
+
+1. Busy minutes include partial work. If a job is still on a machine when
+   the shift ends at minute 480, the minutes already worked count as busy.
+   This is why M2 busy is 476 (normal) and 416 (machine fault), and why
+   M2 is 16 in the 20-minute case.
+
+2. Official worker review flag = busy minutes / full shift (480) x 100,
+   flagged when strictly above 85%. This is the "V1" version and it matches
+   Raed's engine (checked by running it). "Utilization of available time".
+   (V2 = busy / (480 - downtime)) is shown only as an extra number.
+   Machine fault example: V1 = 416/480 = 86.67% (flag ON),
+   V2 = 416/420 = 99.05% (also ON).
+
+3. Cycle time and waiting time count completed jobs only. In high demand,
+   41 jobs are unfinished and are not in these two averages, so always
+   show them next to "unfinished" and WIP.
+

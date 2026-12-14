@@ -92,7 +92,71 @@ class CrossCheckWithRaedSimulationTests(unittest.TestCase):
         self.assertAlmostEqual(mine["utilization_of_available_percent"]["M2"], 416 / 420 * 100)
         self.assertAlmostEqual(mine["utilization_of_available_percent"]["M1"], 320 / 480 * 100)
 
+FAULT_CASE = """\
+0 job_arrived J1
+0 queue_entered J1 M1
+0 operation_started J1 M1
+2 job_arrived J2
+2 queue_entered J2 M1
+4 operation_finished J1 M1
+4 queue_entered J1 M2
+4 operation_started J1 M2
+4 operation_started J2 M1
+8 fault_started - M2
+8 operation_paused J1 M2
+8 operation_finished J2 M1
+8 queue_entered J2 M2
+12 fault_ended - M2
+12 operation_resumed J1 M2
+14 operation_finished J1 M2
+14 job_completed J1
+14 operation_started J2 M2
+20 operation_finished J2 M2
+20 job_completed J2"""
 
+
+def parse_events(text):
+    events = []
+    for number, line in enumerate(text.splitlines()):
+        parts = line.split()
+        job = None if parts[2] == "-" else parts[2]
+        machine = parts[3] if len(parts) > 3 else None
+        events.append({"time_min": int(parts[0]), "sequence": number,
+                       "event_type": parts[1], "job_id": job, "resource_id": machine})
+    return events
+
+
+class QueueAndFaultCaseTests(unittest.TestCase):
+    """Second hand-calculated case: J2 waits at both machines and M2 breaks from 8 to 12.
+    J2 finishes exactly at minute 20 (the end of the shift), so it counts as completed."""
+
+    def setUp(self):
+        self.k = compute_kpis(parse_events(FAULT_CASE), 20)
+
+    def test_job_counts_and_throughput(self):
+        self.assertEqual((self.k["orders"], self.k["completed"], self.k["unfinished"]), (2, 2, 0))
+        self.assertAlmostEqual(self.k["throughput_per_hour"], 6.0)
+
+    def test_cycle_time(self):
+        self.assertAlmostEqual(self.k["mean_cycle_min"], 16.0)  # (14 + 18) / 2
+
+    def test_waiting_time_counts_both_machines(self):
+        self.assertAlmostEqual(self.k["mean_wait_min"], 4.0)  # J2 waits 2 + 6 = 8, (0 + 8) / 2
+
+    def test_wip(self):
+        self.assertAlmostEqual(self.k["mean_wip"], 1.6)  # (14 + 18) / 20
+
+    def test_busy_minutes_skip_the_paused_time(self):
+        self.assertEqual(self.k["busy_min"], {"M1": 8, "M2": 12})  # M2: 4 + 2 + 6
+
+    def test_utilization(self):
+        self.assertAlmostEqual(self.k["utilization_percent"]["M1"], 40.0)
+        self.assertAlmostEqual(self.k["utilization_percent"]["M2"], 60.0)
+
+    def test_downtime_and_utilization_of_available_time(self):
+        self.assertEqual(self.k["downtime_min"], {"M2": 4})
+        self.assertAlmostEqual(self.k["utilization_of_available_percent"]["M2"], 75.0)  # 12 / (20 - 4)
+
+        
 if __name__ == "__main__":
     unittest.main()
-    

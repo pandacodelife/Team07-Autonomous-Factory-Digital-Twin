@@ -157,6 +157,42 @@ class QueueAndFaultCaseTests(unittest.TestCase):
         self.assertEqual(self.k["downtime_min"], {"M2": 4})
         self.assertAlmostEqual(self.k["utilization_of_available_percent"]["M2"], 75.0)  # 12 / (20 - 4)
 
+class EdgeCaseTests(unittest.TestCase):
+    """Situations with little or odd data. The calculator must give clear answers, not crash."""
+
+    def test_no_events(self):
+        k = compute_kpis([], 480)
+        self.assertEqual((k["orders"], k["completed"], k["unfinished"]), (0, 0, 0))
+        self.assertEqual(k["throughput_per_hour"], 0.0)
+        self.assertIsNone(k["mean_cycle_min"])  # nothing finished, so no average exists
+        self.assertIsNone(k["mean_wait_min"])
+        self.assertEqual(k["mean_wip"], 0.0)
+        self.assertEqual(k["busy_min"], {})
+        self.assertEqual(k["downtime_min"], {})
+
+    def test_job_still_running_at_the_end_counts_until_the_end(self):
+        events = parse_events("""\
+0 job_arrived J1
+0 queue_entered J1 M1
+0 operation_started J1 M1""")
+        k = compute_kpis(events, 10)
+        self.assertEqual((k["completed"], k["unfinished"]), (0, 1))
+        self.assertAlmostEqual(k["mean_wip"], 1.0)  # 10 job-minutes / 10
+        self.assertEqual(k["busy_min"], {"M1": 10})
+        self.assertAlmostEqual(k["utilization_percent"]["M1"], 100.0)
+
+    def test_machine_broken_all_shift_has_no_available_time(self):
+        events = parse_events("""\
+0 job_arrived J1
+0 queue_entered J1 M2
+0 operation_started J1 M2
+0 fault_started - M2
+0 operation_paused J1 M2""")
+        k = compute_kpis(events, 10)
+        self.assertEqual(k["downtime_min"], {"M2": 10})
+        self.assertAlmostEqual(k["utilization_percent"]["M2"], 0.0)
+        self.assertIsNone(k["utilization_of_available_percent"]["M2"])  # 10 - 10 = 0, can't divide
         
+                
 if __name__ == "__main__":
     unittest.main()

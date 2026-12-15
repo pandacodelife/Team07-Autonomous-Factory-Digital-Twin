@@ -18,7 +18,7 @@
 
 ### A1 — KPI definitions and analytics inputs
 
-- [x] **Status:** Done. KPI cards, input schema and hand-calculated reference values are in src/notes_A1.md. Eymen decided to report both utilization versions. Eymen has not yet reviewed the reference values.
+- [x] **Status:** Done. KPI cards, input schema and hand-calculated reference values are in src/notes_A1.md. Eymen decided to report both utilization versions and reviewed the reference numbers by hand on 2026-12-15 (see TEAM_LOG.md). A second hand-calculated case with a queue and a fault is added in tests/test_kpis.py.
 - **Required skills:** Python data structures; descriptive statistics; rates, ratios, units and denominators; factory event semantics.
 - **Work:** Agree throughput, waiting time, time-weighted WIP, utilization, downtime and worker use with Eymen; align event input with Raed.
 - **Deliverable:** Metric definitions, input schema and hand-calculated reference values.

@@ -1,0 +1,275 @@
+{
+  "settings": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "horizon_min": 480.0,
+    "arrival_interval_min": 5.5,
+    "policies": [
+      "FIFO",
+      "SPT_PM"
+    ],
+    "source": "backend.reference_engine.run_stochastic_policy_trial"
+  },
+  "rows": [
+    {
+      "seed": 101,
+      "FIFO": {
+        "orders": 84,
+        "completed": 75,
+        "throughput_per_hour": 9.375,
+        "mean_waiting_min": 34.02,
+        "m2_downtime_min": 0
+      },
+      "SPT_PM": {
+        "orders": 84,
+        "completed": 74,
+        "throughput_per_hour": 9.25,
+        "mean_waiting_min": 21.33,
+        "m2_downtime_min": 18.0
+      }
+    },
+    {
+      "seed": 102,
+      "FIFO": {
+        "orders": 95,
+        "completed": 70,
+        "throughput_per_hour": 8.75,
+        "mean_waiting_min": 86.9,
+        "m2_downtime_min": 60.0
+      },
+      "SPT_PM": {
+        "orders": 95,
+        "completed": 80,
+        "throughput_per_hour": 10.0,
+        "mean_waiting_min": 33.26,
+        "m2_downtime_min": 18.0
+      }
+    },
+    {
+      "seed": 103,
+      "FIFO": {
+        "orders": 82,
+        "completed": 69,
+        "throughput_per_hour": 8.625,
+        "mean_waiting_min": 64.21,
+        "m2_downtime_min": 60.0
+      },
+      "SPT_PM": {
+        "orders": 82,
+        "completed": 78,
+        "throughput_per_hour": 9.75,
+        "mean_waiting_min": 23.99,
+        "m2_downtime_min": 18.0
+      }
+    },
+    {
+      "seed": 104,
+      "FIFO": {
+        "orders": 83,
+        "completed": 67,
+        "throughput_per_hour": 8.375,
+        "mean_waiting_min": 59.63,
+        "m2_downtime_min": 60.0
+      },
+      "SPT_PM": {
+        "orders": 83,
+        "completed": 70,
+        "throughput_per_hour": 8.75,
+        "mean_waiting_min": 28.39,
+        "m2_downtime_min": 58.0
+      }
+    },
+    {
+      "seed": 105,
+      "FIFO": {
+        "orders": 90,
+        "completed": 61,
+        "throughput_per_hour": 7.625,
+        "mean_waiting_min": 61.76,
+        "m2_downtime_min": 60.0
+      },
+      "SPT_PM": {
+        "orders": 90,
+        "completed": 72,
+        "throughput_per_hour": 9.0,
+        "mean_waiting_min": 11.64,
+        "m2_downtime_min": 18.0
+      }
+    },
+    {
+      "seed": 106,
+      "FIFO": {
+        "orders": 90,
+        "completed": 69,
+        "throughput_per_hour": 8.625,
+        "mean_waiting_min": 73.8,
+        "m2_downtime_min": 60.0
+      },
+      "SPT_PM": {
+        "orders": 90,
+        "completed": 78,
+        "throughput_per_hour": 9.75,
+        "mean_waiting_min": 27.84,
+        "m2_downtime_min": 18.0
+      }
+    },
+    {
+      "seed": 107,
+      "FIFO": {
+        "orders": 84,
+        "completed": 72,
+        "throughput_per_hour": 9.0,
+        "mean_waiting_min": 13.78,
+        "m2_downtime_min": 0
+      },
+      "SPT_PM": {
+        "orders": 84,
+        "completed": 73,
+        "throughput_per_hour": 9.125,
+        "mean_waiting_min": 10.63,
+        "m2_downtime_min": 18.0
+      }
+    },
+    {
+      "seed": 108,
+      "FIFO": {
+        "orders": 89,
+        "completed": 65,
+        "throughput_per_hour": 8.125,
+        "mean_waiting_min": 48.88,
+        "m2_downtime_min": 60.0
+      },
+      "SPT_PM": {
+        "orders": 89,
+        "completed": 75,
+        "throughput_per_hour": 9.375,
+        "mean_waiting_min": 16.75,
+        "m2_downtime_min": 18.0
+      }
+    },
+    {
+      "seed": 109,
+      "FIFO": {
+        "orders": 62,
+        "completed": 62,
+        "throughput_per_hour": 7.75,
+        "mean_waiting_min": 4.18,
+        "m2_downtime_min": 0
+      },
+      "SPT_PM": {
+        "orders": 62,
+        "completed": 62,
+        "throughput_per_hour": 7.75,
+        "mean_waiting_min": 4.51,
+        "m2_downtime_min": 18.0
+      }
+    },
+    {
+      "seed": 110,
+      "FIFO": {
+        "orders": 92,
+        "completed": 77,
+        "throughput_per_hour": 9.625,
+        "mean_waiting_min": 47.2,
+        "m2_downtime_min": 0
+      },
+      "SPT_PM": {
+        "orders": 92,
+        "completed": 77,
+        "throughput_per_hour": 9.625,
+        "mean_waiting_min": 29.07,
+        "m2_downtime_min": 18.0
+      }
+    }
+  ],
+  "summary": {
+    "FIFO": {
+      "completed": {
+        "mean": 68.7,
+        "sd": 5.19,
+        "min": 61,
+        "max": 77
+      },
+      "throughput_per_hour": {
+        "mean": 8.59,
+        "sd": 0.65,
+        "min": 7.62,
+        "max": 9.62
+      },
+      "mean_waiting_min": {
+        "mean": 49.44,
+        "sd": 25.89,
+        "min": 4.18,
+        "max": 86.9
+      },
+      "m2_downtime_min": {
+        "mean": 36.0,
+        "sd": 30.98,
+        "min": 0,
+        "max": 60.0
+      }
+    },
+    "SPT_PM": {
+      "completed": {
+        "mean": 73.9,
+        "sd": 5.2,
+        "min": 62,
+        "max": 80
+      },
+      "throughput_per_hour": {
+        "mean": 9.24,
+        "sd": 0.65,
+        "min": 7.75,
+        "max": 10.0
+      },
+      "mean_waiting_min": {
+        "mean": 20.74,
+        "sd": 9.49,
+        "min": 4.51,
+        "max": 33.26
+      },
+      "m2_downtime_min": {
+        "mean": 22.0,
+        "sd": 12.65,
+        "min": 18.0,
+        "max": 58.0
+      }
+    },
+    "difference_SPT_PM_minus_FIFO": {
+      "completed": {
+        "mean": 5.2,
+        "sd": 4.98,
+        "min": -1,
+        "max": 11
+      },
+      "throughput_per_hour": {
+        "mean": 0.65,
+        "sd": 0.62,
+        "min": -0.12,
+        "max": 1.38
+      },
+      "mean_waiting_min": {
+        "mean": -28.7,
+        "sd": 19.42,
+        "min": -53.64,
+        "max": 0.33
+      },
+      "m2_downtime_min": {
+        "mean": -14.0,
+        "sd": 30.11,
+        "min": -42.0,
+        "max": 18.0
+      }
+    }
+  }
+}

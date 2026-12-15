@@ -10,6 +10,8 @@ def _mean(values):
 
 def compute_kpis(events, horizon_min):
     """events: list of dicts with time_min, event_type, job_id, resource_id."""
+    if horizon_min <= 0:
+        raise ValueError("horizon_min must be greater than 0")
     arrived, completed = {}, {}
     queued_at = {}          # (job, machine) -> minute the job joined the queue
     wait_by_job = {}        # job -> total minutes waited in queues

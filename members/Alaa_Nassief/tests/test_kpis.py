@@ -192,7 +192,12 @@ class EdgeCaseTests(unittest.TestCase):
         self.assertEqual(k["downtime_min"], {"M2": 10})
         self.assertAlmostEqual(k["utilization_percent"]["M2"], 0.0)
         self.assertIsNone(k["utilization_of_available_percent"]["M2"])  # 10 - 10 = 0, can't divide
-        
-                
+    
+    def test_shift_length_of_zero_or_less_is_rejected(self):
+        for bad_length in (0, -5):
+            with self.assertRaises(ValueError):
+                compute_kpis([], bad_length)    
+
+
 if __name__ == "__main__":
     unittest.main()

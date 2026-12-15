@@ -77,3 +77,9 @@
 - Evidence: Raed's reply in the team chat, 2026-12-13
 - Open questions: Does "available time" subtract broken time? Alaa's reading: no (it uses 480 or elapsed time).
 
+## 2026-12-15 — Eymen reviewed Alaa's KPI reference numbers (A1)
+
+- Eymen checked the numbers in Alaa's A1 notes by hand: the 20-minute case and the three 480-minute scenarios (normal, high demand, machine fault). All numbers are correct.
+- He did not review the code (kpis.py), only the numbers.
+- His requests, both done: (1) state that busy minutes include partial work at the end of the shift, (2) use the full-shift version as the official worker flag and show the "available time" version as an extra. Both are in notes_A1.md (commit 5407cbd).
+- He also suggested a second case with a queue and a fault. It is added and tested (commit 7bf9c17). Eymen has not seen this second case yet.

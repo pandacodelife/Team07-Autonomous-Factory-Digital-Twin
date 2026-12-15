@@ -34,3 +34,10 @@
 - What I did myself: I designed the 20-minute test case, wrote the event list, calculated all KPIs by hand, and added the results to my notes. I also reviewed the team's code, ran all 31 tests, and committed my work.
 - What I checked: The new tests match my hand calculations. The full test suite passed with 31 tests and 3 expected failures.
 - Still to verify: The possible runtime.py problems were found by reading the code only. I have not tested them yet.
+
+## 2026-12-15 — Claude (AI assistant)
+
+- Task: A2, edge cases of the KPI calculator.
+- What the AI did: Claude helped me review kpis.py and pointed out some edge cases to check. It also gave suggestions for the tests and a small fix.
+- What I did myself: I added the tests, ran them, found the ZeroDivisionError in the shift length of 0 case, fixed it, and ran the tests again. All 35 tests passed. I also committed and pushed my work.
+- Still open: The KeyError and events after minute 480 cases are noted in LOG.md but have not been fixed or tested yet.

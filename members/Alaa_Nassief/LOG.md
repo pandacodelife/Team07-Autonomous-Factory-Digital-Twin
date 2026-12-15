@@ -28,3 +28,12 @@
 - Problems: In my first table I put J2's start on M2 at minute 12. M2 was still busy with J1 until 14, so I corrected it.
 - Next step: Check the policy comparison and runtime code (A4 and A5), then add tests for empty data and invalid denominators.
 - Files / commit: members/Alaa_Nassief/src/notes_A1.md (5407cbd), members/Alaa_Nassief/tests/test_kpis.py (7bf9c17)
+
+## 2026-12-15 — A2 edge-case tests and shift-length check
+
+- Date / task ID: 2026-12-15, A2
+- Work and research: I read kpis.py and listed what it does with odd input. I added tests for no events, a job still running at the end of the shift, and a machine broken for the whole shift. I also added a test that a shift length of 0 or less must be rejected.
+- Results / evidence: The first three tests passed straight away. The shift-length test failed first with ZeroDivisionError in kpis.py. I then added a check that raises a clear ValueError, and the test passed. The suite now runs 35 tests: OK, with 3 expected failures (the known validator problems).
+- Problems: Two weak spots found by reading and not fixed yet: an operation that starts without a queue entry (or finishes without a start) crashes with a KeyError, and events after minute 480 are counted in full, so utilization could go above 100%.
+- Next step: Decide how to handle those two cases, then connect the KPI calculator to the app (A6) and look at A3.
+- Files / commit: members/Alaa_Nassief/tests/test_kpis.py (0efc4f0), members/Alaa_Nassief/src/kpis.py and test_kpis.py (f6e5ff0)

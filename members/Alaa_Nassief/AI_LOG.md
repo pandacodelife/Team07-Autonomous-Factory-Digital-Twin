@@ -41,3 +41,11 @@
 - What the AI did: Claude helped me review kpis.py and pointed out some edge cases to check. It also gave suggestions for the tests and a small fix.
 - What I did myself: I added the tests, ran them, found the ZeroDivisionError in the shift length of 0 case, fixed it, and ran the tests again. All 35 tests passed. I also committed and pushed my work.
 - Still open: The KeyError and events after minute 480 cases are noted in LOG.md but have not been fixed or tested yet.
+
+## 2026-12-15 — Claude (AI assistant), A4
+
+- Task: A4, comparison of FIFO and SPT_PM.
+- What the AI did: It read Raed's reference_engine.py and found that the policy gain depends on hard-coded breakdown chances. It wrote the code of compare_policies.py, calculated the rough 95% interval formula.
+- What I did myself: I ran the script twice and checked the recalculation, read the per-seed results, and wrote a report skeleton, and text and a paragraph for "Where the gain comes from" in my own words, added the limitations, and committed and pushed everything.
+- What I checked: Every number in the report against the script output and the stored JSON file.
+- Still open: I compared the team's engine policies, not my own policies.py from A3.

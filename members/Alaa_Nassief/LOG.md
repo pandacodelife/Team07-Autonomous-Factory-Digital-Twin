@@ -37,3 +37,13 @@
 - Problems: Two weak spots found by reading and not fixed yet: an operation that starts without a queue entry (or finishes without a start) crashes with a KeyError, and events after minute 480 are counted in full, so utilization could go above 100%.
 - Next step: Decide how to handle those two cases, then connect the KPI calculator to the app (A6) and look at A3.
 - Files / commit: members/Alaa_Nassief/tests/test_kpis.py (0efc4f0), members/Alaa_Nassief/src/kpis.py and test_kpis.py (f6e5ff0)
+
+## 2026-12-15 — A4 FIFO vs SPT_PM comparison
+
+- Date / task ID: 2026-12-15, A4
+- Work and research: I wrote my own script (src/compare_policies.py) that runs FIFO and SPT_PM from the team's engine on 10 paired seeds (101 to 110) and saves the settings and results in src/experiment_A4.json. It prints the mean, standard deviation, minimum and maximum, and checks itself against the stored file. I then wrote the report (src/report_A4.md).
+- Results / evidence: SPT_PM completed 73.9 jobs on average against 68.7 for FIFO (+5.2, sd 4.98, range -1 to +11, rough 95% interval +1.6 to +8.8). It was better in 7 seeds, the same in 2 and worse in 1. Almost all of the gain is in the 6 seeds where FIFO had a breakdown; in the 4 seeds without one the difference is -1, +1, 0, 0. A second run printed "Same results as the stored file: True".
+- Problems: The gain depends on assumed breakdown chances (70% vs 15%) and different breakdown lengths (60 vs 40 minutes) fixed in the code, and SPT_PM changes order and maintenance together. These are written as limitations in the report.
+- Next step: A5 runtime check and the validator tests after Raed's fixes, then A6 integration.
+- Files / commit: members/Alaa_Nassief/src/compare_policies.py, experiment_A4.json (3a881c8), report_A4.md (0e53331)
+

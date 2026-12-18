@@ -75,7 +75,40 @@ class RejectedCommandTests(unittest.TestCase):
         self.assertEqual(self.manager.sim_state, "RUNNING")
         self.freeze_clock()
 
+    # Known problem: the clock loop ignores the manual M2 fault, so sim time keeps moving.
+    @unittest.expectedFailure
+    def test_clock_stops_while_manual_fault_is_active(self):
+        self.addCleanup(self.freeze_clock)
+        self.send("resume")
+        result = self.send("inject_fault")
+        self.assertTrue(result["decision"]["accepted"])
+        before = self.manager.sim_min
+        time.sleep(0.5)
+        self.assertEqual(self.manager.sim_min, before)
+
+    # Known problem: a non-numeric "minutes" crashes runtime.py (ValueError) instead of a rejection.
+    @unittest.expectedFailure
+    def test_non_numeric_step_minutes_is_rejected_not_crashed(self):
+        before = self.snapshot()
+        try:
+            result = self.send("step", params={"minutes": "abc"})
+        except Exception as error:
+            self.fail(f"runtime crashed with {type(error).__name__}: {error}")
+        self.assertFalse(result["executed"])
+        self.assertEqual(self.snapshot(), before)
+
+    # This one passes: the validator already rejects bad speed values ("fast", 0, -3).
+    def test_bad_speed_is_rejected_not_crashed(self):
+        for speed in ("fast", 0, -3):
+            with self.subTest(speed=speed):
+                before = self.snapshot()
+                try:
+                    result = self.send("set_speed", params={"speed": speed})
+                except Exception as error:
+                    self.fail(f"runtime crashed with {type(error).__name__}: {error}")
+                self.assertFalse(result["executed"])
+                self.assertEqual(self.snapshot(), before)
+
 
 if __name__ == "__main__":
     unittest.main()
-    

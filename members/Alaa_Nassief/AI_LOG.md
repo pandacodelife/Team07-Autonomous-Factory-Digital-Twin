@@ -49,3 +49,12 @@
 - What I did myself: I ran the script twice and checked the recalculation, read the per-seed results, and wrote a report skeleton, and text and a paragraph for "Where the gain comes from" in my own words, added the limitations, and committed and pushed everything.
 - What I checked: Every number in the report against the script output and the stored JSON file.
 - Still open: I compared the team's engine policies, not my own policies.py from A3.
+
+## 2026-12-19 — Claude (AI assistant), A5
+
+- Task: A5, testing that rejected commands do not change the runtime state.
+- How I used AI: I used Claude to help review runtime.py and database.py and understand which cases needed testing. It also helped me think of possible problems and review the test results.
+- What I did myself: I wrote the runtime tests, set up the temporary database and frozen clock, installed the missing numpy package, and ran the tests. I checked the results and confirmed which problems were real. I also found that the bad set_speed values were already rejected, so that suspicion was incorrect.
+- Verification / evidence: The tests confirmed two runtime problems and checked that rejected commands do not change the runtime state. The full suite ran 42 tests successfully, with 5 expected failures.
+- Still open: Raed has not fixed the validator or the two runtime problems yet. The non-numeric set_scenario seed case has not been tested.
+

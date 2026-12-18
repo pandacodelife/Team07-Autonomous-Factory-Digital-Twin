@@ -47,3 +47,12 @@
 - Next step: A5 runtime check and the validator tests after Raed's fixes, then A6 integration.
 - Files / commit: members/Alaa_Nassief/src/compare_policies.py, experiment_A4.json (3a881c8), report_A4.md (0e53331)
 
+## 2026-12-19 — A5 runtime check: rejected commands
+
+- Date / task ID: 2026-12-19, A5
+- Work and research: I wrote tests that start the team's RuntimeManager with a temporary database and freeze its clock. I checked that stale commands (4 different actions) and a physical action are rejected, that the runtime state is identical before and after, and that a rejected command is recorded in the audit table. A control test checks that a valid command does change the state. I then tested three suspected problems.
+- Results / evidence: Rejected commands leave version, state, time, scenario, seed, run and fault flag unchanged. Two problems are confirmed by failing tests: (1) after a manual M2 fault the simulation clock keeps moving (0.0 to 0.41 min in 0.5 s), (2) a non-numeric "minutes" in a step command crashes runtime.py with ValueError after the command is already recorded as accepted. A third suspicion was wrong: bad set_speed values ("fast", 0, -3) are already rejected. The suite runs 42 tests: OK, with 5 expected failures (3 validator problems and these 2).
+- Problems: To run the runtime tests I had to install the project requirements (numpy was missing in my environment). I reported both runtime problems to Raed with suggested fixes.
+- Next step: Remove the expected-failure markers when Raed fixes the validator and runtime, then work on A6 (connecting my KPI calculator to the app) and the remaining A2 leftovers.
+- Files / commit: members/Alaa_Nassief/tests/test_runtime_rejections.py (fe58d46, 2490094)
+

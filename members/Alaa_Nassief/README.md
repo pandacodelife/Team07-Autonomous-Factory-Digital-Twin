@@ -58,7 +58,7 @@
 
 ### A5 — Virtual decision validation
 
-- [ ] **Status:** In progress. Tests written for the team's validator; 3 problems documented in tests/test_validator_known_issues.py. Not yet verified that rejected commands leave the state unchanged.
+- [ ] **Status:** Nearly done. Tests for the team's validator and runtime are in tests/test_validator_basic.py and tests/test_runtime_rejections.py. Stale and physical commands are rejected and leave the runtime state unchanged, and rejections are recorded. 5 problems are documented as known (3 in the validator, 2 in the runtime) and reported to Raed; waiting for his fixes.
 - **Required skills:** Finite-state models; version checks; boolean rules; error handling; unit testing.
 - **Work:** Validate allowed actions, state versions, fault state and resource limits; return reasons and record accepted/rejected decisions.
 - **Deliverable:** Simulator-only command validator and decision event records.

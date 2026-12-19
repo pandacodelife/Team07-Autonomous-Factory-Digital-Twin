@@ -285,14 +285,16 @@ class DashboardNumbersMatchTests(unittest.TestCase):
     as the reference engine that the dashboard shows, for all three scenarios."""
 
     def test_all_three_scenarios(self):
-        from factory.scenarios import SCENARIOS
-        from factory.simulation import run_simulation
-        from backend.reference_engine import run_reference_scenario
+        from importlib import import_module
+
+        scenarios = import_module("factory.scenarios")
+        simulation = import_module("factory.simulation")
+        reference_engine = import_module("backend.reference_engine")
 
         for name in ("normal", "high_demand", "machine_fault"):
             with self.subTest(scenario=name):
-                mine = compute_kpis(run_simulation(SCENARIOS[name])["events"], 480)
-                shown = run_reference_scenario(name)["kpis"]
+                mine = compute_kpis(simulation.run_simulation(scenarios.SCENARIOS[name])["events"], 480)
+                shown = reference_engine.run_reference_scenario(name)["kpis"]
                 self.assertEqual(mine["orders"], shown["orders"])
                 self.assertEqual(mine["completed"], shown["completed"])
                 self.assertEqual(mine["unfinished"], shown["unfinished"])
@@ -302,6 +304,18 @@ class DashboardNumbersMatchTests(unittest.TestCase):
                 self.assertAlmostEqual(mine["utilization_percent"]["M1"], shown["m1_utilization_pct"], delta=0.01)
                 self.assertAlmostEqual(mine["utilization_percent"]["M2"], shown["m2_utilization_pct"], delta=0.01)
                 self.assertAlmostEqual(mine["downtime_min"].get("M2", 0), shown["m2_downtime_min"], delta=0.01)
-                
+
+
+class FaultOnlyMachineTests(unittest.TestCase):
+    def test_machine_with_only_a_fault_is_still_reported(self):
+        k = compute_kpis(parse_events("""\
+0 fault_started - M2
+3 fault_ended - M2"""), 10)
+        self.assertEqual(k["busy_min"], {"M2": 0})
+        self.assertEqual(k["downtime_min"], {"M2": 3})
+        self.assertAlmostEqual(k["utilization_percent"]["M2"], 0.0)
+        self.assertAlmostEqual(k["utilization_of_available_percent"]["M2"], 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()

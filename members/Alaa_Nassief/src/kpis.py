@@ -57,7 +57,9 @@ def compute_kpis(events, horizon_min):
         busy[machine] = busy.get(machine, 0) + horizon_min - start
     for machine, start in fault_since.items():
         downtime[machine] = downtime.get(machine, 0) + horizon_min - start
-
+    for machine in downtime:
+        busy.setdefault(machine, 0)  # a machine that only had a fault still gets a row
+        
     done = [job for job in completed if job in arrived]
     wip_minutes = sum(completed.get(job, horizon_min) - start for job, start in arrived.items())
     utilization = {m: v * 100 / horizon_min for m, v in busy.items()}

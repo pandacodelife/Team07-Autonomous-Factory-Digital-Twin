@@ -68,3 +68,14 @@ def test_fault_target_does_not_silently_change_m2(target):
     v = CommandValidator()
     assert validate(v, target=target, action='inject_fault').reason_code == 'UNSUPPORTED_FAULT_TARGET'
     assert validate(v, command_id='clear', target=target, action='clear_fault').reason_code == 'UNSUPPORTED_FAULT_TARGET'
+
+
+def test_nonfinite_parameters_reject_without_breaking_json_response():
+    import json
+    v = CommandValidator()
+    decision = validate(v, action='step', params={'minutes': float('nan')})
+    assert decision.reason_code == 'INVALID_STEP_MINUTES'
+    json.dumps(decision.to_dict(), allow_nan=False)
+    other = validate(v, command_id='other', params={'nested': [float('inf')]})
+    assert other.reason_code == 'INVALID_PARAMS'
+    assert v.verify_chain()['valid']

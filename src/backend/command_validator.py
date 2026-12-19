@@ -22,7 +22,6 @@ from typing import Any
 
 from .config import SCENARIOS
 
-
 ALLOWED_TARGETS = {"SIMULATION", "M1", "M2", "AGV1", "BUF1", "QC1", "DSP1", "RCV1"}
 ALLOWED_ACTIONS = {
     "start",
@@ -95,6 +94,11 @@ class CommandValidator:
         mode: str,
         params: dict[str, Any],
     ) -> CommandDecision:
+        # Rejected malformed JSON must still have a serializable audit record.
+        try:
+            json.dumps(params, allow_nan=False)
+        except (TypeError, ValueError, OverflowError, RecursionError):
+            params = {"invalid_params": True}
         ts = datetime.now(timezone.utc).isoformat()
         payload = {
             "command_id": command_id,
@@ -337,6 +341,13 @@ class CommandValidator:
                     current_state_version, expected_state_version, mode, params,
                 )
 
+        try:
+            json.dumps(params, allow_nan=False)
+        except (TypeError, ValueError, OverflowError, RecursionError):
+            self._seen_ids.add(cid)
+            return self._record(cid, tgt, act, False, "INVALID_PARAMS",
+                "Command parameters must be finite JSON values.",
+                current_state_version, expected_state_version, mode, params)
         self._seen_ids.add(cid)
         return self._record(
             cid, tgt, act, True, "ACCEPTED",

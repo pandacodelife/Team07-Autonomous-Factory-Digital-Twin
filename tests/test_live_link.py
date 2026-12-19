@@ -62,7 +62,7 @@ def _start_mock_oip(expected_token: str = "test-secret-token"):
                 msg = json.dumps({"type": "values", "values": {"SimTimeMin": 12.5, "Jobs_Completed": 2}})
                 self.wfile.write(f"data: {msg}\n\n".encode())
                 self.wfile.flush()
-                time.sleep(0.2)
+                time.sleep(0.8)
                 return
             if self.path in ("/v1/write", "/v1/control"):
                 self.send_response(200)
@@ -145,3 +145,25 @@ def test_live_link_does_not_follow_redirects():
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_no_telemetry_or_changed_program_never_reports_fresh():
+    client = OipLiveLinkClient()
+    with client._lock:
+        client._connected = True
+        client._program_id = 'original'
+        client._source_hash = 'hash'
+        client._variables = [{'name': 'SimTimeMin'}]
+    assert not client.status()['connected']
+    client._apply_stream_message({'type': 'hello', 'program_id': 'original'})
+    assert not client.status()['connected']
+    client._apply_stream_message({'type': 'values', 'values': {'unknown': 7}})
+    assert not client.status()['connected']
+    client._apply_stream_message({'type': 'values', 'values': {'SimTimeMin': 3}})
+    assert client.status()['connected']
+    client._apply_stream_message({'type': 'hello', 'program_id': 'changed'})
+    assert not client.status()['connected']
+    assert client.status()['snapshot'] == {}
+    client.disconnect()
+    client._apply_stream_message({'type': 'values', 'values': {'SimTimeMin': 99}})
+    assert not client.status()['connected']

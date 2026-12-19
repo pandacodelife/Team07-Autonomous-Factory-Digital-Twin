@@ -71,11 +71,17 @@ class OipLiveLinkClient:
         self._stream_thread: threading.Thread | None = None
         self._stop_event = threading.Event()
         self._seq: int = 0
+        self._first_telemetry = threading.Event()
+        self._session_lock = threading.RLock()
 
     def configure(self, base_url: str | None = None, token: str | None = None) -> None:
-        with self._lock:
-            if base_url:
-                self.base_url = _assert_loopback(base_url)
+        validated_url = _assert_loopback(base_url) if base_url else None
+        with self._session_lock, self._lock:
+            if ((validated_url and validated_url != self.base_url) or
+                    (token is not None and token.strip() != self._token)):
+                self.disconnect()
+            if validated_url:
+                self.base_url = validated_url
             if token is not None:
                 self._token = token.strip()
 
@@ -94,11 +100,19 @@ class OipLiveLinkClient:
 
     def connect(self, subscribe_tags: list[str] | None = None) -> dict[str, Any]:
         """Authenticate via /v1/hello, discover /v1/variables, and start SSE stream."""
+        with self._session_lock:
+            return self._connect(subscribe_tags)
+
+    def _connect(self, subscribe_tags: list[str] | None) -> dict[str, Any]:
         self.disconnect()
         try:
             hello = self._request("GET", "/v1/hello", timeout=2.5)
             vars_resp = self._request("GET", "/v1/variables", timeout=2.5)
-            var_list = vars_resp.get("variables", vars_resp if isinstance(vars_resp, list) else [])
+            var_list = vars_resp if isinstance(vars_resp, list) else vars_resp.get("variables", [])
+            if not isinstance(hello, dict) or not (hello.get("program_id") or hello.get("programId")):
+                raise ValueError("Missing OIP program identity")
+            if not isinstance(var_list, list) or not var_list:
+                raise ValueError("Missing OIP variable discovery")
             with self._lock:
                 self._program_id = hello.get("program_id") or hello.get("programId")
                 self._source_hash = hello.get("source_hash") or hello.get("sourceHash")
@@ -106,12 +120,13 @@ class OipLiveLinkClient:
                 self._permissions = list(hello.get("permissions", []))
                 self._variables = var_list if isinstance(var_list, list) else []
                 self._connected = True
-                self._last_telemetry_epoch = time.time()
-                self._last_error = ""
+                self._last_telemetry_epoch = 0.0
+                self._last_error = "Waiting for first telemetry"
             # Start background SSE listener if tags provided or discovered
             tags = subscribe_tags or [v.get("name") for v in self._variables if isinstance(v, dict) and v.get("name")]
             if tags:
                 self._start_stream(tags)
+                self._first_telemetry.wait(timeout=0.5)
             return self.status()
         except urllib.error.HTTPError as exc:
             with self._lock:
@@ -125,17 +140,17 @@ class OipLiveLinkClient:
             return self.status()
 
     def _start_stream(self, tags: list[str]) -> None:
-        self._stop_event.clear()
+        stop_event = self._stop_event = threading.Event()
+        payload = json.dumps({"variables": tags}).encode("utf-8")
+        headers = self._headers()
+        headers["Accept"] = "text/event-stream"
+        req = urllib.request.Request(self.base_url + "/v1/stream", data=payload, method="POST", headers=headers)
 
         def _worker() -> None:
-            payload = json.dumps({"variables": tags}).encode("utf-8")
-            headers = self._headers()
-            headers["Accept"] = "text/event-stream"
-            req = urllib.request.Request(self.base_url + "/v1/stream", data=payload, method="POST", headers=headers)
             try:
                 with self._opener.open(req, timeout=10.0) as resp:
                     for raw_line in resp:
-                        if self._stop_event.is_set():
+                        if stop_event.is_set():
                             break
                         line = raw_line.decode("utf-8", errors="replace").strip()
                         if not line.startswith("data:"):
@@ -147,37 +162,70 @@ class OipLiveLinkClient:
                             msg = json.loads(body)
                         except json.JSONDecodeError:
                             continue
-                        self._apply_stream_message(msg)
+                        self._apply_stream_message(msg, stop_event=stop_event)
             except Exception as exc:
-                if not self._stop_event.is_set():
-                    with self._lock:
+                with self._lock:
+                    if stop_event is self._stop_event and not stop_event.is_set():
                         self._connected = False
                         self._last_error = f"SSE stream closed: {exc}"
+                        self._first_telemetry.set()
+            else:
+                with self._lock:
+                    if stop_event is self._stop_event and not stop_event.is_set():
+                        self._connected = False
+                        self._last_error = "SSE stream ended; reconnect required"
+                        self._first_telemetry.set()
 
         self._stream_thread = threading.Thread(target=_worker, name="oip-livelink-sse", daemon=True)
         self._stream_thread.start()
 
-    def _apply_stream_message(self, msg: dict[str, Any]) -> None:
+    def _apply_stream_message(self, msg: dict[str, Any], *, stop_event=None) -> None:
         with self._lock:
+            if not self._connected or not isinstance(msg, dict) or (stop_event is not None and
+                    (stop_event is not self._stop_event or stop_event.is_set())):
+                return
             msg_type = msg.get("type", "values")
             if msg_type in ("values", "snapshot", "delta") or "values" in msg:
                 vals = msg.get("values", {})
-                if isinstance(vals, dict):
+                if isinstance(vals, dict) and vals:
+                    known = {v.get("name") for v in self._variables if isinstance(v, dict)}
+                    vals = {name: value for name, value in vals.items() if name in known}
+                    if not vals:
+                        return
+                    try:
+                        json.dumps(vals, allow_nan=False)
+                    except (ValueError, TypeError):
+                        return
                     self._snapshot.update(vals)
                     self._seq += 1
-                    self._last_telemetry_epoch = time.time()
+                    self._last_telemetry_epoch = time.monotonic()
+                    self._last_error = ""
+                    self._first_telemetry.set()
             elif msg_type == "hello":
-                self._program_id = msg.get("program_id", self._program_id)
-                self._source_hash = msg.get("source_hash", self._source_hash)
-                self._last_telemetry_epoch = time.time()
+                program = msg.get("program_id", msg.get("programId", self._program_id))
+                source = msg.get("source_hash", msg.get("sourceHash", self._source_hash))
+                if program != self._program_id or source != self._source_hash:
+                    self._connected = False
+                    self._snapshot.clear()
+                    self._last_error = "OIP program identity changed; reconnect required"
+                    self._first_telemetry.set()
             elif msg_type == "error":
+                self._connected = False
+                self._snapshot.clear()
                 self._last_error = str(msg.get("message", "OIP stream error"))
+                self._first_telemetry.set()
 
     def disconnect(self) -> None:
-        self._stop_event.set()
-        with self._lock:
+        with self._session_lock, self._lock:
+            self._stop_event.set()
             self._connected = False
             self._snapshot.clear()
+            self._program_id = self._source_hash = self._simulator_version = None
+            self._permissions = []
+            self._variables = []
+            self._last_telemetry_epoch = 0.0
+            self._seq = 0
+            self._first_telemetry.clear()
             self._last_error = "Disconnected"
 
     def write_tags(self, writes: dict[str, Any]) -> dict[str, Any]:
@@ -211,7 +259,7 @@ class OipLiveLinkClient:
 
     def status(self) -> dict[str, Any]:
         with self._lock:
-            age = (time.time() - self._last_telemetry_epoch) if self._last_telemetry_epoch > 0 else None
+            age = (time.monotonic() - self._last_telemetry_epoch) if self._last_telemetry_epoch > 0 else None
             fresh = bool(self._connected and age is not None and age <= self.stale_after_sec)
             return {
                 "base_url": self.base_url,

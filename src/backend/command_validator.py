@@ -68,11 +68,13 @@ class CommandValidator:
         self.max_age_sec = max_age_sec
         self._seen_ids: set[str] = set()
         self._audit_head: str = "GENESIS"
+        self._audit_anchor: str = "GENESIS"
         self._history: list[CommandDecision] = []
 
     def reset_audit(self) -> None:
         self._seen_ids.clear()
         self._audit_head = "GENESIS"
+        self._audit_anchor = "GENESIS"
         self._history.clear()
 
     def _record(
@@ -122,6 +124,7 @@ class CommandValidator:
         self._audit_head = entry_hash
         self._history.append(decision)
         if len(self._history) > 500:
+            self._audit_anchor = self._history[-501].entry_hash
             self._history = self._history[-500:]
         return decision
 
@@ -240,7 +243,7 @@ class CommandValidator:
         )
 
     def verify_chain(self) -> dict[str, Any]:
-        prev = "GENESIS"
+        prev = self._audit_anchor
         for idx, dec in enumerate(self._history):
             payload = {
                 "command_id": dec.command_id,
@@ -260,7 +263,7 @@ class CommandValidator:
             if dec.prev_hash != prev or dec.entry_hash != expected:
                 return {"valid": False, "checked": idx + 1, "head": self._audit_head}
             prev = dec.entry_hash
-        return {"valid": True, "checked": len(self._history), "head": self._audit_head}
+        return {"valid": prev == self._audit_head, "checked": len(self._history), "head": self._audit_head}
 
     def history(self, limit: int = 50) -> list[dict[str, Any]]:
         return [d.to_dict() for d in reversed(self._history[-limit:])]

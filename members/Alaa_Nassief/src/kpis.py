@@ -3,6 +3,8 @@
 Every formula follows the KPI cards in notes_A1.md. Times are in minutes.
 """
 
+WORKER_REVIEW_THRESHOLD_PERCENT = 85.0  # review flag when utilization is strictly above this
+
 
 def _mean(values):
     return sum(values) / len(values) if values else None
@@ -49,6 +51,30 @@ def compute_kpis(events, horizon_min):
 
     done = [job for job in completed if job in arrived]
     wip_minutes = sum(completed.get(job, horizon_min) - start for job, start in arrived.items())
+    utilization = {m: v * 100 / horizon_min for m, v in busy.items()}
+
+    # One row per job. Unfinished jobs have no finish time and no cycle time.
+    job_summary = {}
+    for job, arrival in arrived.items():
+        finish = completed.get(job)
+        job_summary[job] = {
+            "arrival_min": arrival,
+            "finish_min": finish,
+            "cycle_min": None if finish is None else finish - arrival,
+            "wait_min": wait_by_job.get(job, 0),
+            "status": "completed" if finish is not None else "unfinished",
+        }
+
+    # One operator per machine (assumption in notes_A1.md). Review flag is strictly above 85%.
+    worker_summary = {
+        m: {
+            "busy_min": busy[m],
+            "utilization_percent": utilization[m],
+            "review_required": utilization[m] > WORKER_REVIEW_THRESHOLD_PERCENT,
+        }
+        for m in busy
+    }
+
     return {
         "orders": len(arrived),
         "completed": len(done),
@@ -58,11 +84,13 @@ def compute_kpis(events, horizon_min):
         "mean_wait_min": _mean([wait_by_job.get(j, 0) for j in done]),
         "mean_wip": wip_minutes / horizon_min,
         "busy_min": busy,
-        "utilization_percent": {m: v / horizon_min * 100 for m, v in busy.items()},
+        "utilization_percent": utilization,
         "utilization_of_available_percent": {
             m: (v / (horizon_min - downtime.get(m, 0)) * 100
                 if horizon_min > downtime.get(m, 0) else None)
             for m, v in busy.items()
         },
         "downtime_min": downtime,
+        "job_summary": job_summary,
+        "worker_summary": worker_summary,
     }

@@ -198,6 +198,42 @@ class EdgeCaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compute_kpis([], bad_length)    
 
+class SummaryTests(unittest.TestCase):
+    """Job and worker summaries, checked against the hand-calculated queue-and-fault case."""
 
+    def test_job_summary_of_the_queue_and_fault_case(self):
+        jobs = compute_kpis(parse_events(FAULT_CASE), 20)["job_summary"]
+        self.assertEqual(jobs["J1"], {"arrival_min": 0, "finish_min": 14, "cycle_min": 14,
+                                      "wait_min": 0, "status": "completed"})
+        self.assertEqual(jobs["J2"], {"arrival_min": 2, "finish_min": 20, "cycle_min": 18,
+                                      "wait_min": 8, "status": "completed"})
+
+    def test_unfinished_job_has_no_finish_or_cycle_time(self):
+        events = parse_events("""\
+0 job_arrived J1
+0 queue_entered J1 M1
+0 operation_started J1 M1""")
+        job = compute_kpis(events, 10)["job_summary"]["J1"]
+        self.assertEqual(job, {"arrival_min": 0, "finish_min": None, "cycle_min": None,
+                               "wait_min": 0, "status": "unfinished"})
+
+    def test_worker_summary_of_the_queue_and_fault_case(self):
+        workers = compute_kpis(parse_events(FAULT_CASE), 20)["worker_summary"]
+        self.assertEqual(workers["M1"]["busy_min"], 8)
+        self.assertAlmostEqual(workers["M2"]["utilization_percent"], 60.0)
+        self.assertFalse(workers["M2"]["review_required"])
+
+    def test_worker_review_flag_is_strictly_above_85_percent(self):
+        def worker(finish_min):
+            events = parse_events(f"""\
+0 job_arrived J1
+0 queue_entered J1 M1
+0 operation_started J1 M1
+{finish_min} operation_finished J1 M1""")
+            return compute_kpis(events, 20)["worker_summary"]["M1"]
+
+        self.assertFalse(worker(17)["review_required"])  # exactly 85.0%: not flagged
+        self.assertTrue(worker(18)["review_required"])   # 90%: flagged
+        
 if __name__ == "__main__":
     unittest.main()

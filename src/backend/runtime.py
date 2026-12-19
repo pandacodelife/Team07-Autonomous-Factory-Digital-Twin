@@ -134,7 +134,7 @@ class RuntimeManager:
                     "run_id": self.run_id,
                     "scenario_id": self.scenario_id,
                     "seed": self.seed,
-                    "sim_state": "RUNNING",
+                    "sim_state": "MONITORING",
                     "state_version": self.state_version,
                     "wall_utc": wall_utc,
                     "sim_min": oip_status["snapshot"].get("SimTimeMin"),
@@ -142,7 +142,7 @@ class RuntimeManager:
                     "speed": self.speed,
                     "connected": True,
                     "oip_live_link": oip_status,
-                    "plant": oip_status["snapshot"],
+                    "plant": None,  # raw tags are not a verified normalized plant snapshot
                     "recommendations": [],
                     "physical_control_enabled": False,
                 }

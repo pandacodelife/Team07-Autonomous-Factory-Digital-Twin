@@ -77,7 +77,7 @@ def render_dashboard(state: dict[str, Any], history: list[dict[str, Any]], diag:
     mode = state.get("mode", "REFERENCE")
     sim_state = state.get("sim_state", "UNKNOWN")
     sim_min = state.get("sim_min")
-    clock_str = f"{sim_min:.1f} / {state.get('horizon_min', 480):.0f} min" if sim_min is not None else "OIP OFFLINE"
+    clock_str = f"{sim_min:.1f} / {state.get('horizon_min', 480):.0f} min" if sim_min is not None else "N/A"
     hdr = Text.assemble(
         (" TEAM07 FACTORY DIGITAL TWIN ", "bold white on blue"),
         "  ",
@@ -95,10 +95,15 @@ def render_dashboard(state: dict[str, Any], history: list[dict[str, Any]], diag:
 
     plant = state.get("plant")
     if not plant:
-        layout["kpis"].update(Panel("OIP Live Link disconnected — no fabricated telemetry.", title="Production KPIs", border_style="red"))
-        layout["equipment"].update(Panel("Awaiting OIP Live Link telemetry on 127.0.0.1:5190.", title="Equipment", border_style="red"))
+        reason = ("Offline dataset research; use the Datasets workspace in the browser."
+                  if mode == "DATASET_EXPERIMENT" else
+                  "Raw native tags only; normalized KPIs not verified." if state.get("connected") else
+                  "OIP Live Link disconnected — no live telemetry.")
+        layout["kpis"].update(Panel(reason, title="Production KPIs", border_style="yellow"))
+        raw = state.get("oip_live_link", {}).get("snapshot", {}) if mode == "OIP_LIVE" and state.get("connected") else {}
+        layout["equipment"].update(Panel(Text("\n".join(f"{k}: {v}" for k, v in sorted(raw.items())[:20]) or reason), title="Raw native tags", border_style="yellow"))
         layout["workers"].update(Panel("N/A", title="Workers (R6)", border_style="bright_black"))
-        layout["alarms"].update(Panel("OIP Live Link offline.", title="Alarms & Diagnostics", border_style="yellow"))
+        layout["alarms"].update(Panel(reason, title="Alarms & Diagnostics", border_style="yellow"))
     else:
         tputs = [float(h.get("throughput_per_hour", 0)) for h in history[-30:]]
         wips = [float(h.get("wip_current", 0)) for h in history[-30:]]

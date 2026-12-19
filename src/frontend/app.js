@@ -148,7 +148,7 @@
     const eq = state?.plant?.equipment?.[selectedEq];
     $('inspId').textContent = selectedEq;
     if (!eq) {
-      $('inspectorTable').querySelector('tbody').innerHTML = '<tr><td colspan="2" class="muted">No telemetry for selected station (OIP offline or standby).</td></tr>';
+      $('inspectorTable').querySelector('tbody').innerHTML = '<tr><td colspan="2" class="muted">No normalized telemetry for selected station.</td></tr>';
       return;
     }
     const rows = [
@@ -183,9 +183,13 @@
     $('speedSelect').value = String(state.speed);
     $('clockReadout').textContent = state.sim_min !== null
       ? `Sim ${fmt(state.sim_min, 1)} / ${fmt(state.horizon_min, 0)} min (v${state.state_version})`
-      : `OIP OFFLINE (v${state.state_version})`;
+      : `${state.mode === "DATASET_EXPERIMENT" ? "OFFLINE EXPERIMENT" : "CLOCK UNAVAILABLE"} (v${state.state_version})`;
 
     const plant = state.plant;
+    const readOnly = state.mode !== 'REFERENCE';
+    for (const id of ['scenarioSelect','speedSelect','btnStart','btnPause','btnStep','btnReset','btnFault']) {
+      $(id).disabled = readOnly;
+    }
     if (viewport) viewport.setPlantState(plant);
 
     if (!plant) {
@@ -197,7 +201,19 @@
       $('kpiBacklog').textContent = 'N/A';
       $('kpiWait').textContent = 'N/A';
       $('kpiDowntime').textContent = 'N/A';
-      $('equipList').innerHTML = '<div class="muted">OIP Live Link disconnected. No fabricated telemetry displayed.</div>';
+      const reason = state.mode === 'DATASET_EXPERIMENT'
+        ? 'Offline research — see the Datasets workspace.'
+        : state.connected ? 'Raw native telemetry in Diagnostics; normalized production metrics unavailable.'
+          : 'OIP Live Link disconnected. No live telemetry available.';
+      $('equipList').textContent = reason;
+      $('conservationBadge').textContent = 'CONSERVATION N/A';
+      $('conservationBadge').className = 'badge';
+      $('alarmCount').textContent = 'N/A';
+      $('alarmCount').className = 'badge';
+      $('alarmList').textContent = reason;
+      $('workerTable').querySelector('tbody').innerHTML = '';
+      $('workpieceTable').querySelector('tbody').innerHTML = '';
+      $('recList').textContent = reason;
       renderInspector();
       return;
     }
@@ -446,6 +462,7 @@
         ['Discovered Variables', String(o.variable_count ?? 0)],
         ['Telemetry Age (s)', o.telemetry_age_sec ?? 'N/A'],
         ['Last Status / Error', o.last_error || 'OK'],
+        ...Object.entries(o.snapshot || {}).map(([name, value]) => [`Raw tag: ${name}`, JSON.stringify(value)]),
       ].map(([k, v]) => `<tr><th>${esc(k)}</th><td class="num mono">${esc(v)}</td></tr>`).join('');
 
       const vd = viewport ? viewport.getDiagnostics() : {};

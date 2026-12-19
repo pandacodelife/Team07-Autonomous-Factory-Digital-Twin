@@ -197,7 +197,7 @@ def create_app(runtime: RuntimeManager | None = None) -> FastAPI:
         buf = io.StringIO()
         writer = csv.writer(buf)
         writer.writerow([
-            "scenario_id", "orders", "completed", "unfinished",
+            "mode", "seed", "scenario_id", "orders", "completed", "unfinished",
             "throughput_per_hour", "mean_waiting_min", "mean_wip",
             "m2_downtime_min", "m1_utilization_pct", "m2_utilization_pct",
             "matches_assignment2_reference",
@@ -205,7 +205,7 @@ def create_app(runtime: RuntimeManager | None = None) -> FastAPI:
         for sid, data in ref.items():
             k = data["kpis"]
             writer.writerow([
-                sid, k["orders"], k["completed"], k["unfinished"],
+                "REFERENCE", rt.seed, sid, k["orders"], k["completed"], k["unfinished"],
                 k["throughput_per_hour"], k["mean_waiting_min"], k["mean_wip"],
                 k["m2_downtime_min"], k["m1_utilization_pct"], k["m2_utilization_pct"],
                 data["all_reference_checks_pass"],

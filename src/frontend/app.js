@@ -11,6 +11,8 @@
   let selectedEq = 'M2';
   let forceSoftware = false;
   let pollBusy = false;
+  let commandBusy = false;
+  let commandRevision = 0;
 
   async function apiGet(path) {
     const r = await fetch(path, { cache: 'no-store' });
@@ -29,20 +31,32 @@
   }
 
   async function sendCmd(action, target = 'SIMULATION', params = {}, overrideVersion = null) {
-    const expected = overrideVersion !== null ? overrideVersion : (state?.state_version ?? null);
-    const res = await apiPost('/api/commands', {
-      target,
-      action,
-      expected_state_version: expected,
-      issued_at_epoch: Date.now() / 1000,
-      params,
-    });
-    if (res.state) {
-      state = res.state;
+    if (commandBusy || !state) return;
+    commandBusy = true;
+    commandRevision += 1;
+    const status = $('commandStatus');
+    status.textContent = 'Command pending…';
+    status.className = 'muted';
+    renderState();
+    try {
+      const expected = overrideVersion !== null ? overrideVersion : state.state_version;
+      const res = await apiPost('/api/commands', {
+        target, action, expected_state_version: expected,
+        issued_at_epoch: Date.now() / 1000, params,
+      });
+      if (res.state) state = res.state;
+      status.textContent = res.executed ? `Applied: ${action}` : `Rejected: ${res.decision?.reason || 'command not applied'}`;
+      status.className = 'badge ' + (res.executed ? 'ok' : 'err');
+      refreshAudit();
+      return res;
+    } catch (error) {
+      status.textContent = `Command outcome unavailable: ${error.message}. Refresh before retrying.`;
+      status.className = 'badge err';
+    } finally {
+      commandBusy = false;
+      commandRevision += 1;
       renderState();
     }
-    refreshAudit();
-    return res;
   }
 
   function badgeClass(s) {
@@ -186,7 +200,8 @@
       : `${state.mode === "DATASET_EXPERIMENT" ? "OFFLINE EXPERIMENT" : "CLOCK UNAVAILABLE"} (v${state.state_version})`;
 
     const plant = state.plant;
-    const readOnly = state.mode !== 'REFERENCE';
+    const readOnly = state.mode !== 'REFERENCE' || commandBusy;
+    $('modeSelect').disabled = commandBusy;
     for (const id of ['scenarioSelect','speedSelect','btnStart','btnPause','btnStep','btnReset','btnFault']) {
       $(id).disabled = readOnly;
     }
@@ -291,16 +306,20 @@
   }
 
   async function refreshState() {
-    if (pollBusy) return;
+    if (pollBusy || commandBusy) return;
     pollBusy = true;
+    const revision = commandRevision;
     try {
-      state = await apiGet('/api/state');
+      const next = await apiGet('/api/state');
+      if (revision !== commandRevision) return;
+      state = next;
       renderState();
       if (viewport) {
         const d = viewport.getDiagnostics();
         $('vpDiagLeft').textContent = `${d.backend} (${d.gpu_renderer}) · ${d.fps} FPS · ${d.frame_ms} ms · ${d.static_triangles + d.dynamic_triangles} tris`;
       }
     } catch (e) {
+      if (revision !== commandRevision) return;
       $('simStateBadge').textContent = 'API OFFLINE';
       $('simStateBadge').className = 'badge err';
     } finally {
@@ -311,6 +330,7 @@
   async function refreshEventsAndHistory() {
     try {
       const [ev, hist] = await Promise.all([apiGet('/api/events?limit=25'), apiGet('/api/history?limit=120')]);
+      if (ev.run_id !== state?.run_id || hist.run_id !== state?.run_id) return;
       $('eventTable').querySelector('tbody').innerHTML = (ev.events || []).map((e) => `
         <tr>
           <td class="num">${fmt(e.sim_min, 1)}</td>

@@ -4,7 +4,7 @@ Validates every virtual command before execution:
 - Command ID uniqueness (rejects duplicates)
 - Target allowlist (rejects unknown targets or physical industrial control endpoints)
 - Action allowlist (virtual simulation controls only; zero physical actuation paths)
-- State version freshness (rejects stale commands whose expected_state_version < current)
+- State version freshness (rejects stale and future expected versions)
 - Command age (rejects expired commands older than max_age_sec)
 - Fault-state interlock (rejects production start/resume/speed-increase on a faulted asset)
 - Mode / connection check (rejects OIP_LIVE writes when Live Link is disconnected or stale)
@@ -229,6 +229,14 @@ class CommandValidator:
             return self._record(
                 cid, tgt, act, False, "STALE_STATE_VERSION",
                 f"Stale command: expected state_version={expected_state_version} < current={current_state_version}.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
+        if expected_state_version is not None and expected_state_version > current_state_version:
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "FUTURE_STATE_VERSION",
+                f"Future command: expected state_version={expected_state_version} > current={current_state_version}.",
                 current_state_version, expected_state_version, mode, params,
             )
 

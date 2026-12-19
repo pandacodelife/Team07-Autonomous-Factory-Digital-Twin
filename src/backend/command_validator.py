@@ -11,6 +11,7 @@ Validates every virtual command before execution:
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import math
@@ -99,6 +100,8 @@ class CommandValidator:
             "action": action,
             "accepted": accepted,
             "reason_code": reason_code,
+            "reason": reason,
+            "params": params,
             "state_version": state_version,
             "expected_version": expected_version,
             "mode": mode,
@@ -121,14 +124,14 @@ class CommandValidator:
             timestamp_utc=ts,
             prev_hash=self._audit_head,
             entry_hash=entry_hash,
-            params=params,
+            params=copy.deepcopy(params),
         )
         self._audit_head = entry_hash
         self._history.append(decision)
         if len(self._history) > 500:
             self._audit_anchor = self._history[-501].entry_hash
             self._history = self._history[-500:]
-        return decision
+        return copy.deepcopy(decision)
 
     def validate(
         self,
@@ -321,6 +324,8 @@ class CommandValidator:
                 "action": dec.action,
                 "accepted": dec.accepted,
                 "reason_code": dec.reason_code,
+                "reason": dec.reason,
+                "params": dec.params,
                 "state_version": dec.state_version_at_check,
                 "expected_version": dec.expected_state_version,
                 "mode": dec.mode,
@@ -336,4 +341,4 @@ class CommandValidator:
         return {"valid": prev == self._audit_head, "checked": len(self._history), "head": self._audit_head}
 
     def history(self, limit: int = 50) -> list[dict[str, Any]]:
-        return [d.to_dict() for d in reversed(self._history[-limit:])]
+        return [d.to_dict() for d in reversed(self._history[-limit:])] if limit > 0 else []

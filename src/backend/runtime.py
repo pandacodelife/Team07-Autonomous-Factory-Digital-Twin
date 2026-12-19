@@ -26,6 +26,7 @@ from .config import SCENARIOS
 from .database import RuntimeDatabase
 from .datasets import run_all_dataset_experiments
 from .live_link import OipLiveLinkClient
+from .kpi_adapter import reference_events, reference_kpi_report
 from .reference_engine import evaluate_plant_snapshot_at_time, run_reference_scenario
 
 
@@ -52,6 +53,7 @@ class RuntimeManager:
         self._dataset_cache: dict[str, Any] | None = None
 
         self._ref_result: dict[str, Any] = run_reference_scenario(self.scenario_id, seed=self.seed)
+        self._kpi_events = reference_events(self._ref_result)
         self.db.create_run(self.run_id, self.mode, self.scenario_id, self.seed, SCENARIOS[self.scenario_id])
         self._log_event("RUN_INITIALIZED", None, "INFO", f"Initialized {self.mode} run ({self.scenario_id}, seed={self.seed}).")
 
@@ -70,7 +72,7 @@ class RuntimeManager:
                 now = time.monotonic()
                 dt = min(0.5, max(0.0, now - self._last_wall_tick))
                 self._last_wall_tick = now
-                if self.mode == "REFERENCE" and self.sim_state == "RUNNING":
+                if self.mode == "REFERENCE" and self.sim_state == "RUNNING" and not self._manual_m2_fault:
                     horizon = float(self._ref_result["horizon_min"])
                     # Advance sim_min: speed=1.0 -> 0.5 sim min/sec (30x real-time for observable cycles)
                     delta_min = dt * self.speed * 0.5
@@ -101,6 +103,8 @@ class RuntimeManager:
                 if not oip_status["connected"]:
                     return {
                         "mode": "OIP_LIVE",
+                        "kpi_report": None,
+                        "kpi_report_source": None,
                         "run_id": self.run_id,
                         "scenario_id": self.scenario_id,
                         "seed": self.seed,
@@ -124,6 +128,8 @@ class RuntimeManager:
                     }
                 return {
                     "mode": "OIP_LIVE",
+                    "kpi_report": None,
+                    "kpi_report_source": None,
                     "run_id": self.run_id,
                     "scenario_id": self.scenario_id,
                     "seed": self.seed,
@@ -162,6 +168,8 @@ class RuntimeManager:
                 "FAULTED" if plant["m2_faulted"] and self.sim_state == "RUNNING" else self.sim_state
             )
             recs = generate_operational_recommendations(plant, self.scenario_id)
+            report = reference_kpi_report(self._ref_result, self.sim_min, self.run_id,
+                                          events=self._kpi_events)
 
             return {
                 "mode": self.mode,
@@ -179,6 +187,8 @@ class RuntimeManager:
                 "connected": True,
                 "oip_live_link": oip_status,
                 "plant": plant,
+                "kpi_report": report,
+                "kpi_report_source": "A6_REFERENCE_EVENTS",
                 "shift_reference_kpis": self._ref_result["kpis"],
                 "expected_reference": self._ref_result["expected_reference"],
                 "recommendations": recs,
@@ -254,11 +264,11 @@ class RuntimeManager:
                 self.run_id = f"RUN-{uuid.uuid4().hex[:8].upper()}"
                 self.state_version += 1
                 self._ref_result = run_reference_scenario(self.scenario_id, seed=self.seed)
+                self._kpi_events = reference_events(self._ref_result)
                 self.db.create_run(self.run_id, self.mode, self.scenario_id, self.seed, SCENARIOS[self.scenario_id])
                 self._log_event("SIM_RESET", target, "INFO", f"Simulation reset to initial state ({self.scenario_id}).")
             elif act == "step":
                 step_min = float(params.get("minutes", 1.0))
-                step_min = max(0.1, min(60.0, step_min))
                 horizon = float(self._ref_result["horizon_min"])
                 self.sim_min = min(horizon, self.sim_min + step_min)
                 if self.sim_min >= horizon - 1e-6:
@@ -286,6 +296,7 @@ class RuntimeManager:
                 self.run_id = f"RUN-{uuid.uuid4().hex[:8].upper()}"
                 self.state_version += 1
                 self._ref_result = run_reference_scenario(self.scenario_id, seed=self.seed)
+                self._kpi_events = reference_events(self._ref_result)
                 self.db.create_run(self.run_id, self.mode, self.scenario_id, self.seed, SCENARIOS[self.scenario_id])
                 self._log_event("SCENARIO_CHANGED", target, "INFO", f"Switched to scenario '{sid}' (seed={self.seed}).")
             elif act == "set_mode":
@@ -301,6 +312,7 @@ class RuntimeManager:
                 self._log_event("FAULT_INJECTED", "M2", "CRITICAL", "Manual virtual fault injected on M2 Assembly.")
             elif act == "clear_fault":
                 self._manual_m2_fault = False
+                self._last_wall_tick = time.monotonic()
                 self.state_version += 1
                 self._log_event("FAULT_CLEARED", "M2", "INFO", "Manual virtual fault cleared on M2 Assembly.")
             elif act == "ack_alarm":

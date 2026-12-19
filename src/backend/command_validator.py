@@ -4,7 +4,7 @@ Validates every virtual command before execution:
 - Command ID uniqueness (rejects duplicates)
 - Target allowlist (rejects unknown targets or physical industrial control endpoints)
 - Action allowlist (virtual simulation controls only; zero physical actuation paths)
-- State version freshness (rejects stale commands whose expected_state_version < current)
+- State version freshness (rejects stale and future expected versions)
 - Command age (rejects expired commands older than max_age_sec)
 - Fault-state interlock (rejects production start/resume/speed-increase on a faulted asset)
 - Mode / connection check (rejects OIP_LIVE writes when Live Link is disconnected or stale)
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import time
 from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
@@ -68,11 +69,13 @@ class CommandValidator:
         self.max_age_sec = max_age_sec
         self._seen_ids: set[str] = set()
         self._audit_head: str = "GENESIS"
+        self._audit_anchor: str = "GENESIS"
         self._history: list[CommandDecision] = []
 
     def reset_audit(self) -> None:
         self._seen_ids.clear()
         self._audit_head = "GENESIS"
+        self._audit_anchor = "GENESIS"
         self._history.clear()
 
     def _record(
@@ -122,6 +125,7 @@ class CommandValidator:
         self._audit_head = entry_hash
         self._history.append(decision)
         if len(self._history) > 500:
+            self._audit_anchor = self._history[-501].entry_hash
             self._history = self._history[-500:]
         return decision
 
@@ -144,6 +148,12 @@ class CommandValidator:
         cid = str(command_id or "").strip()
         tgt = str(target or "").strip().upper()
         act = str(action or "").strip().lower()
+
+        invalid_version = expected_state_version is not None and (
+            type(expected_state_version) is not int or expected_state_version < 0
+        )
+        if invalid_version:
+            expected_state_version = None
 
         if not cid or len(cid) > 64:
             return self._record(
@@ -183,8 +193,29 @@ class CommandValidator:
                 current_state_version, expected_state_version, mode, params,
             )
 
+        if invalid_version:
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "INVALID_STATE_VERSION",
+                "Expected state version must be a non-negative integer.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
         if issued_at_epoch is not None:
-            age = time.time() - float(issued_at_epoch)
+            try:
+                if isinstance(issued_at_epoch, bool):
+                    raise ValueError
+                issued_at_epoch = float(issued_at_epoch)
+                if not math.isfinite(issued_at_epoch):
+                    raise ValueError
+            except (TypeError, ValueError, OverflowError):
+                self._seen_ids.add(cid)
+                return self._record(
+                    cid, tgt, act, False, "INVALID_ISSUE_TIME",
+                    "Issue time must be a finite numeric epoch timestamp.",
+                    current_state_version, expected_state_version, mode, params,
+                )
+            age = time.time() - issued_at_epoch
             if age > self.max_age_sec:
                 self._seen_ids.add(cid)
                 return self._record(
@@ -193,7 +224,7 @@ class CommandValidator:
                     current_state_version, expected_state_version, mode, params,
                 )
 
-        if expected_state_version is not None and int(expected_state_version) < int(current_state_version):
+        if expected_state_version is not None and expected_state_version < current_state_version:
             self._seen_ids.add(cid)
             return self._record(
                 cid, tgt, act, False, "STALE_STATE_VERSION",
@@ -201,10 +232,18 @@ class CommandValidator:
                 current_state_version, expected_state_version, mode, params,
             )
 
+        if expected_state_version is not None and expected_state_version > current_state_version:
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "FUTURE_STATE_VERSION",
+                f"Future command: expected state_version={expected_state_version} > current={current_state_version}.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
         # Fault-state interlock: block start/resume/set_speed on a faulted target or when system is FAULTED
         target_state = equipment_states.get(tgt, "")
-        is_faulted = (target_state == "FAULTED") or (tgt == "SIMULATION" and sim_state == "FAULTED")
-        if is_faulted and act in {"start", "resume", "set_speed"}:
+        is_faulted = (target_state == "FAULTED") or (sim_state == "FAULTED")
+        if is_faulted and act in {"start", "resume", "set_speed", "step"}:
             self._seen_ids.add(cid)
             return self._record(
                 cid, tgt, act, False, "FAULT_STATE_INTERLOCK",
@@ -222,9 +261,18 @@ class CommandValidator:
             )
 
         # Parameter sanity checks
+        if act == "step":
+            minutes = params.get("minutes", 1.0)
+            if type(minutes) not in (int, float) or not (0.1 <= minutes <= 60.0):
+                self._seen_ids.add(cid)
+                return self._record(
+                    cid, tgt, act, False, "INVALID_STEP_MINUTES",
+                    "Step duration must be a number between 0.1 and 60 minutes.",
+                    current_state_version, expected_state_version, mode, params,
+                )
         if act == "set_speed":
             spd = params.get("speed")
-            if not isinstance(spd, (int, float)) or not (0.25 <= float(spd) <= 60.0):
+            if type(spd) not in (int, float) or not (0.25 <= float(spd) <= 60.0):
                 self._seen_ids.add(cid)
                 return self._record(
                     cid, tgt, act, False, "INVALID_SPEED",
@@ -240,7 +288,7 @@ class CommandValidator:
         )
 
     def verify_chain(self) -> dict[str, Any]:
-        prev = "GENESIS"
+        prev = self._audit_anchor
         for idx, dec in enumerate(self._history):
             payload = {
                 "command_id": dec.command_id,
@@ -260,7 +308,7 @@ class CommandValidator:
             if dec.prev_hash != prev or dec.entry_hash != expected:
                 return {"valid": False, "checked": idx + 1, "head": self._audit_head}
             prev = dec.entry_hash
-        return {"valid": True, "checked": len(self._history), "head": self._audit_head}
+        return {"valid": prev == self._audit_head, "checked": len(self._history), "head": self._audit_head}
 
     def history(self, limit: int = 50) -> list[dict[str, Any]]:
         return [d.to_dict() for d in reversed(self._history[-limit:])]

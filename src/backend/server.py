@@ -28,8 +28,9 @@ class CommandRequest(BaseModel):
     command_id: str | None = Field(default=None, max_length=64)
     target: str = Field(default="SIMULATION", max_length=32)
     action: str = Field(max_length=48)
-    expected_state_version: int | None = None
-    issued_at_epoch: float | None = None
+    # Let the command gate reject and audit malformed values as well.
+    expected_state_version: Any = None
+    issued_at_epoch: Any = None
     params: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -83,6 +84,14 @@ def create_app(runtime: RuntimeManager | None = None) -> FastAPI:
     @app.get("/api/state")
     def get_state() -> dict[str, Any]:
         return rt.get_state()
+
+    @app.get("/api/kpi/report")
+    def get_kpi_report() -> dict[str, Any]:
+        state = rt.get_state()
+        report = state.get("kpi_report")
+        return {"run_id": state["run_id"], "mode": state["mode"],
+                "source": state.get("kpi_report_source"), "available": report is not None,
+                "report": report}
 
     @app.get("/api/scenarios")
     def list_scenarios() -> dict[str, Any]:

@@ -54,3 +54,29 @@ def test_command_replay_is_blocked_across_runtime_restart(tmp_path):
         assert next_rt.db.stats()['commands'] == 2
     finally:
         next_rt.shutdown()
+
+
+def test_shutdown_joins_clock_and_releases_database(tmp_path):
+    path = tmp_path / 'closed.db'
+    rt = RuntimeManager(RuntimeDatabase(path))
+    rt.shutdown()
+    rt.shutdown()
+    assert not rt._bg_thread.is_alive()
+    path.unlink()  # In particular, Windows cannot unlink an open SQLite file.
+    assert not path.exists()
+
+
+def test_default_app_has_no_import_time_runtime_and_closes_on_exit(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from backend import server
+    path = tmp_path / 'app.db'
+    monkeypatch.setattr(server, 'RuntimeManager', lambda: RuntimeManager(RuntimeDatabase(path)))
+    app = server.create_app()
+    assert app.state.runtime is None
+    assert not path.exists()
+    with TestClient(app) as client:
+        assert client.get('/api/health').status_code == 200
+        rt = app.state.runtime
+    assert app.state.runtime is None
+    assert not rt._bg_thread.is_alive()
+    path.unlink()

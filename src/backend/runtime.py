@@ -57,6 +57,8 @@ class RuntimeManager:
         self.db.create_run(self.run_id, self.mode, self.scenario_id, self.seed, SCENARIOS[self.scenario_id])
         self._log_event("RUN_INITIALIZED", None, "INFO", f"Initialized {self.mode} run ({self.scenario_id}, seed={self.seed}).")
 
+        self._shutdown_lock = threading.Lock()
+        self._closed = False
         self._stop_bg = threading.Event()
         self._bg_thread = threading.Thread(target=self._clock_loop, name="team07-sim-clock", daemon=True)
         self._bg_thread.start()
@@ -66,8 +68,7 @@ class RuntimeManager:
         self.db.record_event(self.run_id, self._event_seq, round(self.sim_min, 2), event_type, equipment_id, severity, message, payload)
 
     def _clock_loop(self) -> None:
-        while not self._stop_bg.is_set():
-            time.sleep(0.1)
+        while not self._stop_bg.wait(0.1):
             with self._lock:
                 now = time.monotonic()
                 dt = min(0.5, max(0.0, now - self._last_wall_tick))
@@ -90,10 +91,15 @@ class RuntimeManager:
                         self._last_snapshot_sim_min = self.sim_min
 
     def shutdown(self) -> None:
-        self._stop_bg.set()
-        self._bg_thread.join()
-        self.live_link.disconnect()
-        self.db.close()
+        with self._shutdown_lock:
+            if self._closed:
+                return
+            self._stop_bg.set()
+            self._bg_thread.join()
+            with self._lock:
+                self.live_link.disconnect()
+                self.db.close()
+                self._closed = True
 
     def get_state(self) -> dict[str, Any]:
         with self._lock:

@@ -40,12 +40,22 @@ class OipConnectRequest(BaseModel):
 
 
 def create_app(runtime: RuntimeManager | None = None) -> FastAPI:
-    rt = runtime or RuntimeManager()
+    rt = runtime
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
-        yield
-        rt.shutdown()
+        nonlocal rt
+        # Importing the module must not start a clock or lock the database.
+        if rt is None:
+            rt = RuntimeManager()
+        _app.state.runtime = rt
+        try:
+            yield
+        finally:
+            rt.shutdown()
+            if runtime is None:
+                rt = None
+                _app.state.runtime = None
 
     app = FastAPI(
         title="TEAM07 Autonomous Factory Digital Twin API",

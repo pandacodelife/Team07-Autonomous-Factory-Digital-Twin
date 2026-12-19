@@ -82,3 +82,7 @@
 - What I checked: The older policy tests still pass, so the default behaviour did not change.
 - Still open: The rule is different from the engine's pause-and-resume rule, and the policies are not connected to the app.
 
+
+## 2026-12-19 - Dataset
+- Asked Claude to help fill src/dataset.json. Claude wrote the generator script and the dataset test. I ran both, checked the output (373 lines, 73 tests OK) and committed them.
+- I checked that the numbers are the same as my hand calculations and Raed's reference engine, because the generator asserts this.

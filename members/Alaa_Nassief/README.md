@@ -48,7 +48,7 @@
 
 ### A4 — Strategy comparison
 
-- [ ] **Status:** Open
+- [x] **Status:** Done. 10 paired seeds (101 to 110), FIFO vs SPT_PM from the team's engine, with mean, standard deviation, range and a rough 95% interval. Settings and results are stored in src/experiment_A4.json, the report is src/report_A4.md, and src/compare_policies.py recalculates and rechecks them. It compares the engine's policies, not my own src/policies.py.
 - **Required skills:** Experimental design; paired random seeds; descriptive statistics; uncertainty and trade-off analysis.
 - **Work:** Compare the policies with matching inputs and at least ten paired test seeds; summarize output and downtime plus variability.
 - **Deliverable:** Reproducible experiment data and comparison report.
@@ -98,6 +98,6 @@ GitHub web editing, commits and pull requests; reading project data; research an
 
 [Personal source folder](src/) — individual implementation, prototypes and calculations.
 
-[dataset.json](src/dataset.json) — metric definitions, reference inputs, policy definitions, experiments, kpi results, decisions, validation cases. The dataset is currently empty.
+[dataset.json](src/dataset.json) — metric definitions, reference inputs, policy definitions, experiments, kpi results, decisions, validation cases. The dataset is filled: src/dataset.json is built by src/build_dataset.py (metric definitions, 5 reference inputs, 4 policies, 2 experiments, 85 KPI results, 3 decisions, 16 validation cases). tests/test_dataset.py checks it against the calculator.
 
 [Shared source](../../src/) · [Shared dataset](../../src/dataset.json)

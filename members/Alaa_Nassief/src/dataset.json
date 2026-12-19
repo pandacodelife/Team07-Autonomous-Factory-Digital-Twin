@@ -1,15 +1,373 @@
 {
   "owner": "Alaa Nassief",
-  "status": "empty",
+  "status": "analytics_results",
   "time_unit": "minute",
-  "provenance": [],
+  "provenance": [
+    {"kind": "hand_calculation", "source": "src/notes_A1.md and tests/test_kpis.py: two 20-minute reference cases calculated by hand"},
+    {"kind": "review", "source": "Eymen checked the hand-calculated reference numbers on 2026-12-15 (see TEAM_LOG.md)"},
+    {"kind": "engine_output", "source": "backend/reference_engine.py run_reference_scenario and run_stochastic_policy_trial, run by me"},
+    {"kind": "experiment", "source": "src/compare_policies.py and src/experiment_A4.json"},
+    {"kind": "ai_assistance", "source": "Prepared with Claude (see AI_LOG.md); tests/test_dataset.py recalculates the KPI results from the stored events"}
+  ],
   "records": {
-    "metric_definitions": [],
-    "reference_inputs": [],
-    "policy_definitions": [],
-    "experiments": [],
-    "kpi_results": [],
-    "decisions": [],
-    "validation_cases": []
+    "metric_definitions": [
+      {
+        "metric_id": "job_counts",
+        "name": "Orders, completed and unfinished jobs",
+        "formula": "orders = jobs that arrived; completed = jobs with a job_completed event by the end of the shift; unfinished = orders - completed",
+        "unit": "jobs",
+        "unfinished_jobs": "reported separately",
+        "events_used": ["job_arrived", "job_completed"]
+      },
+      {
+        "metric_id": "throughput",
+        "name": "Throughput",
+        "formula": "completed jobs / horizon_min x 60",
+        "unit": "jobs/hour",
+        "unfinished_jobs": "not counted",
+        "events_used": ["job_completed"]
+      },
+      {
+        "metric_id": "cycle_time",
+        "name": "Cycle time",
+        "formula": "mean over completed jobs of (finish minute - arrival minute)",
+        "unit": "minute",
+        "unfinished_jobs": "not counted (no finish minute)",
+        "events_used": ["job_arrived", "job_completed"]
+      },
+      {
+        "metric_id": "waiting_time",
+        "name": "Waiting time",
+        "formula": "mean over completed jobs of the sum over both machines of (operation_started - queue_entered)",
+        "unit": "minute",
+        "unfinished_jobs": "not counted",
+        "events_used": ["queue_entered", "operation_started"]
+      },
+      {
+        "metric_id": "wip",
+        "name": "Work in process (time-weighted average)",
+        "formula": "sum over all jobs of (finish minute, or horizon_min if unfinished, - arrival minute) / horizon_min",
+        "unit": "jobs",
+        "unfinished_jobs": "counted until the end of the shift",
+        "events_used": ["job_arrived", "job_completed"]
+      },
+      {
+        "metric_id": "machine_utilization",
+        "name": "Machine utilization",
+        "formula": "official: busy minutes / horizon_min x 100. Extra: busy minutes / (horizon_min - downtime minutes) x 100 (utilization of available time). Paused minutes are not busy.",
+        "unit": "percent",
+        "unfinished_jobs": "work in progress at the end of the shift counts as busy until the end",
+        "events_used": ["operation_started", "operation_finished", "operation_paused", "operation_resumed"]
+      },
+      {
+        "metric_id": "downtime",
+        "name": "Downtime",
+        "formula": "sum of (fault_ended - fault_started) per machine; a fault still open at the end counts until the end",
+        "unit": "minute",
+        "unfinished_jobs": "an open fault counts until the end of the shift",
+        "events_used": ["fault_started", "fault_ended"]
+      },
+      {
+        "metric_id": "worker_utilization",
+        "name": "Worker utilization and review flag",
+        "formula": "worker busy minutes / horizon_min x 100, with one operator per machine; review required when strictly above 85%",
+        "unit": "percent",
+        "unfinished_jobs": "same as machine utilization",
+        "events_used": ["operation_started", "operation_finished", "operation_paused", "operation_resumed"]
+      }
+    ],
+    "reference_inputs": [
+      {
+        "input_id": "REF-20MIN",
+        "description": "Hand-calculated 20-minute shift: 4 jobs, no queue, no fault. M1 takes 4 minutes, M2 takes 6 minutes.",
+        "horizon_min": 20,
+        "source": "notes_A1.md and tests/test_kpis.py (reviewed by Eymen)",
+        "events": [
+          {"time_min": 0, "sequence": 0, "event_type": "job_arrived", "job_id": "J0001", "resource_id": null},
+          {"time_min": 0, "sequence": 1, "event_type": "queue_entered", "job_id": "J0001", "resource_id": "M1"},
+          {"time_min": 0, "sequence": 2, "event_type": "operation_started", "job_id": "J0001", "resource_id": "M1"},
+          {"time_min": 4, "sequence": 3, "event_type": "operation_finished", "job_id": "J0001", "resource_id": "M1"},
+          {"time_min": 4, "sequence": 4, "event_type": "queue_entered", "job_id": "J0001", "resource_id": "M2"},
+          {"time_min": 4, "sequence": 5, "event_type": "operation_started", "job_id": "J0001", "resource_id": "M2"},
+          {"time_min": 6, "sequence": 6, "event_type": "job_arrived", "job_id": "J0002", "resource_id": null},
+          {"time_min": 6, "sequence": 7, "event_type": "queue_entered", "job_id": "J0002", "resource_id": "M1"},
+          {"time_min": 6, "sequence": 8, "event_type": "operation_started", "job_id": "J0002", "resource_id": "M1"},
+          {"time_min": 10, "sequence": 9, "event_type": "operation_finished", "job_id": "J0001", "resource_id": "M2"},
+          {"time_min": 10, "sequence": 10, "event_type": "operation_finished", "job_id": "J0002", "resource_id": "M1"},
+          {"time_min": 10, "sequence": 11, "event_type": "job_completed", "job_id": "J0001", "resource_id": null},
+          {"time_min": 10, "sequence": 12, "event_type": "queue_entered", "job_id": "J0002", "resource_id": "M2"},
+          {"time_min": 10, "sequence": 13, "event_type": "operation_started", "job_id": "J0002", "resource_id": "M2"},
+          {"time_min": 12, "sequence": 14, "event_type": "job_arrived", "job_id": "J0003", "resource_id": null},
+          {"time_min": 12, "sequence": 15, "event_type": "queue_entered", "job_id": "J0003", "resource_id": "M1"},
+          {"time_min": 12, "sequence": 16, "event_type": "operation_started", "job_id": "J0003", "resource_id": "M1"},
+          {"time_min": 16, "sequence": 17, "event_type": "operation_finished", "job_id": "J0002", "resource_id": "M2"},
+          {"time_min": 16, "sequence": 18, "event_type": "operation_finished", "job_id": "J0003", "resource_id": "M1"},
+          {"time_min": 16, "sequence": 19, "event_type": "job_completed", "job_id": "J0002", "resource_id": null},
+          {"time_min": 16, "sequence": 20, "event_type": "queue_entered", "job_id": "J0003", "resource_id": "M2"},
+          {"time_min": 16, "sequence": 21, "event_type": "operation_started", "job_id": "J0003", "resource_id": "M2"},
+          {"time_min": 18, "sequence": 22, "event_type": "job_arrived", "job_id": "J0004", "resource_id": null},
+          {"time_min": 18, "sequence": 23, "event_type": "queue_entered", "job_id": "J0004", "resource_id": "M1"},
+          {"time_min": 18, "sequence": 24, "event_type": "operation_started", "job_id": "J0004", "resource_id": "M1"}
+        ]
+      },
+      {
+        "input_id": "REF-FAULT-20MIN",
+        "description": "Hand-calculated 20-minute shift with a queue and a fault: J2 waits at both machines, M2 is broken from minute 8 to 12, J2 finishes exactly at minute 20.",
+        "horizon_min": 20,
+        "source": "tests/test_kpis.py (hand calculated by me)",
+        "events": [
+          {"time_min": 0, "sequence": 0, "event_type": "job_arrived", "job_id": "J1", "resource_id": null},
+          {"time_min": 0, "sequence": 1, "event_type": "queue_entered", "job_id": "J1", "resource_id": "M1"},
+          {"time_min": 0, "sequence": 2, "event_type": "operation_started", "job_id": "J1", "resource_id": "M1"},
+          {"time_min": 2, "sequence": 3, "event_type": "job_arrived", "job_id": "J2", "resource_id": null},
+          {"time_min": 2, "sequence": 4, "event_type": "queue_entered", "job_id": "J2", "resource_id": "M1"},
+          {"time_min": 4, "sequence": 5, "event_type": "operation_finished", "job_id": "J1", "resource_id": "M1"},
+          {"time_min": 4, "sequence": 6, "event_type": "queue_entered", "job_id": "J1", "resource_id": "M2"},
+          {"time_min": 4, "sequence": 7, "event_type": "operation_started", "job_id": "J1", "resource_id": "M2"},
+          {"time_min": 4, "sequence": 8, "event_type": "operation_started", "job_id": "J2", "resource_id": "M1"},
+          {"time_min": 8, "sequence": 9, "event_type": "fault_started", "job_id": null, "resource_id": "M2"},
+          {"time_min": 8, "sequence": 10, "event_type": "operation_paused", "job_id": "J1", "resource_id": "M2"},
+          {"time_min": 8, "sequence": 11, "event_type": "operation_finished", "job_id": "J2", "resource_id": "M1"},
+          {"time_min": 8, "sequence": 12, "event_type": "queue_entered", "job_id": "J2", "resource_id": "M2"},
+          {"time_min": 12, "sequence": 13, "event_type": "fault_ended", "job_id": null, "resource_id": "M2"},
+          {"time_min": 12, "sequence": 14, "event_type": "operation_resumed", "job_id": "J1", "resource_id": "M2"},
+          {"time_min": 14, "sequence": 15, "event_type": "operation_finished", "job_id": "J1", "resource_id": "M2"},
+          {"time_min": 14, "sequence": 16, "event_type": "job_completed", "job_id": "J1", "resource_id": null},
+          {"time_min": 14, "sequence": 17, "event_type": "operation_started", "job_id": "J2", "resource_id": "M2"},
+          {"time_min": 20, "sequence": 18, "event_type": "operation_finished", "job_id": "J2", "resource_id": "M2"},
+          {"time_min": 20, "sequence": 19, "event_type": "job_completed", "job_id": "J2", "resource_id": null}
+        ]
+      },
+      {
+        "input_id": "SCEN-normal",
+        "description": "480-minute scenario 'normal' (parameters only; events come from Raed's simulation).",
+        "horizon_min": 480,
+        "arrival_interval_min": 6.0,
+        "m1_min": 4.0,
+        "m2_min": 6.0,
+        "fault_start_min": null,
+        "fault_end_min": null,
+        "source": "Raed's dataset / backend.reference_engine scenarios"
+      },
+      {
+        "input_id": "SCEN-high_demand",
+        "description": "480-minute scenario 'high_demand' (parameters only; events come from Raed's simulation).",
+        "horizon_min": 480,
+        "arrival_interval_min": 4.0,
+        "m1_min": 4.0,
+        "m2_min": 6.0,
+        "fault_start_min": null,
+        "fault_end_min": null,
+        "source": "Raed's dataset / backend.reference_engine scenarios"
+      },
+      {
+        "input_id": "SCEN-machine_fault",
+        "description": "480-minute scenario 'machine_fault' (parameters only; events come from Raed's simulation).",
+        "horizon_min": 480,
+        "arrival_interval_min": 6.0,
+        "m1_min": 4.0,
+        "m2_min": 6.0,
+        "fault_start_min": 124.0,
+        "fault_end_min": 184.0,
+        "source": "Raed's dataset / backend.reference_engine scenarios"
+      }
+    ],
+    "policy_definitions": [
+      {"policy_id": "FIFO", "name": "First in, first out", "source": "src/policies.py", "rule": "When M1 is free, start the waiting job that arrived first (ties: smaller job id). M2 works in the order jobs leave M1.", "availability_rule": "An operation is never split: if it would run into an unavailable period (fault, planned maintenance or absent operator) it waits until the period ends."},
+      {"policy_id": "SPT", "name": "Shortest processing time", "source": "src/policies.py", "rule": "When M1 is free, start the waiting job with the shortest M1 time (ties: earlier arrival, then smaller job id). M2 works in the order jobs leave M1.", "availability_rule": "Same as FIFO."},
+      {"policy_id": "FIFO_REACTIVE", "name": "FIFO with reactive repair (team engine)", "source": "backend/reference_engine.py run_stochastic_policy_trial", "rule": "FIFO order. An M2 breakdown (assumed chance 0.70 per shift) is repaired after it happens and lasts 60 minutes.", "assumptions": "The 0.70 chance and the 60-minute length are assumed in the engine code, not measured."},
+      {"policy_id": "SPT_PM", "name": "SPT with planned maintenance (team engine)", "source": "backend/reference_engine.py run_stochastic_policy_trial", "rule": "Shortest processing time first at M2, plus an 18-minute planned maintenance from minute 100. A breakdown (assumed chance 0.15) lasts 40 minutes.", "assumptions": "The 0.15 chance and the 40-minute length are assumed in the engine code, not measured."}
+    ],
+    "experiments": [
+      {
+        "experiment_id": "EXP-A4-FIFO-VS-SPT_PM",
+        "source": "src/compare_policies.py; full per-seed data in src/experiment_A4.json; report in src/report_A4.md",
+        "settings": {
+          "seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+          "horizon_min": 480,
+          "arrival_interval_min": 5.5,
+          "policies": ["FIFO", "SPT_PM"],
+          "paired": true
+        },
+        "results": {
+          "completed_FIFO": {"mean": 68.7, "sd": 5.19, "min": 61, "max": 77},
+          "completed_SPT_PM": {"mean": 73.9, "sd": 5.2, "min": 62, "max": 80},
+          "completed_difference": {"mean": 5.2, "sd": 4.98, "min": -1, "max": 11},
+          "m2_downtime_FIFO": {"mean": 36.0, "sd": 30.98, "min": 0, "max": 60.0},
+          "m2_downtime_SPT_PM": {"mean": 22.0, "sd": 12.65, "min": 18.0, "max": 58.0},
+          "seeds_where_SPT_PM_better": 7,
+          "seeds_equal": 2,
+          "seeds_where_SPT_PM_worse": 1,
+          "rough_95_percent_interval_of_mean_difference": [1.63, 8.77]
+        },
+        "limitations": ["breakdown chances (0.70 and 0.15) and lengths (60 and 40 minutes) are assumed in the code", "SPT order and planned maintenance are changed together", "waiting time counts completed jobs only", "only 10 paired seeds"]
+      },
+      {
+        "experiment_id": "EXP-A3-MAINTENANCE-COST",
+        "source": "src/policies.py and tests/test_policies_availability.py",
+        "settings": {
+          "policy": "FIFO",
+          "jobs": [
+            {"id": "J1", "arrival": 0, "m1": 2, "m2": 3},
+            {"id": "J2", "arrival": 0, "m1": 2, "m2": 3}
+          ],
+          "planned_maintenance": {"machine": "M2", "start_min": 3, "duration_min": 3}
+        },
+        "results": {
+          "mean_completion_without_maintenance_min": 6.5,
+          "mean_completion_with_maintenance_min": 10.5,
+          "maintenance_cost_min": 4.0,
+          "schedule_without_maintenance": [
+            {"job": "J1", "machine": "M1", "start": 0, "end": 2},
+            {"job": "J2", "machine": "M1", "start": 2, "end": 4},
+            {"job": "J1", "machine": "M2", "start": 2, "end": 5},
+            {"job": "J2", "machine": "M2", "start": 5, "end": 8}
+          ],
+          "schedule_with_maintenance": [
+            {"job": "J1", "machine": "M1", "start": 0, "end": 2},
+            {"job": "J2", "machine": "M1", "start": 2, "end": 4},
+            {"job": "J1", "machine": "M2", "start": 6, "end": 9},
+            {"job": "J2", "machine": "M2", "start": 9, "end": 12}
+          ]
+        }
+      }
+    ],
+    "kpi_results": [
+      {"run_id": "REF-20MIN", "metric": "orders", "value": 4, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "completed", "value": 2, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "unfinished", "value": 2, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "throughput_per_hour", "value": 6.0, "unit": "jobs/hour", "scope": "case", "definition_id": "throughput", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "mean_cycle_min", "value": 10.0, "unit": "minute", "scope": "case", "definition_id": "cycle_time", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "mean_wait_min", "value": 0.0, "unit": "minute", "scope": "case", "definition_id": "waiting_time", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "mean_wip", "value": 1.5, "unit": "jobs", "scope": "case", "definition_id": "wip", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "busy_min", "value": 14, "unit": "minute", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "utilization_percent", "value": 70.0, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "utilization_of_available_percent", "value": 70.0, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "downtime_min", "value": 0, "unit": "minute", "scope": "machine:M1", "definition_id": "downtime", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "worker_review_required", "value": false, "unit": "flag", "scope": "worker:M1", "definition_id": "worker_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "busy_min", "value": 16, "unit": "minute", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "utilization_percent", "value": 80.0, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "utilization_of_available_percent", "value": 80.0, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "downtime_min", "value": 0, "unit": "minute", "scope": "machine:M2", "definition_id": "downtime", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-20MIN", "metric": "worker_review_required", "value": false, "unit": "flag", "scope": "worker:M2", "definition_id": "worker_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "orders", "value": 2, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "completed", "value": 2, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "unfinished", "value": 0, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "throughput_per_hour", "value": 6.0, "unit": "jobs/hour", "scope": "case", "definition_id": "throughput", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "mean_cycle_min", "value": 16.0, "unit": "minute", "scope": "case", "definition_id": "cycle_time", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "mean_wait_min", "value": 4.0, "unit": "minute", "scope": "case", "definition_id": "waiting_time", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "mean_wip", "value": 1.6, "unit": "jobs", "scope": "case", "definition_id": "wip", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "busy_min", "value": 8, "unit": "minute", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "utilization_percent", "value": 40.0, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "utilization_of_available_percent", "value": 40.0, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "downtime_min", "value": 0, "unit": "minute", "scope": "machine:M1", "definition_id": "downtime", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "worker_review_required", "value": false, "unit": "flag", "scope": "worker:M1", "definition_id": "worker_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "busy_min", "value": 12, "unit": "minute", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "utilization_percent", "value": 60.0, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "utilization_of_available_percent", "value": 75.0, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "downtime_min", "value": 4, "unit": "minute", "scope": "machine:M2", "definition_id": "downtime", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "REF-FAULT-20MIN", "metric": "worker_review_required", "value": false, "unit": "flag", "scope": "worker:M2", "definition_id": "worker_utilization", "source": "calculator on the hand-made events; equals the hand calculation"},
+      {"run_id": "SCEN-normal", "metric": "orders", "value": 80, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "completed", "value": 79, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "unfinished", "value": 1, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "throughput_per_hour", "value": 9.875, "unit": "jobs/hour", "scope": "case", "definition_id": "throughput", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "mean_cycle_min", "value": 10.0, "unit": "minute", "scope": "case", "definition_id": "cycle_time", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "mean_wait_min", "value": 0.0, "unit": "minute", "scope": "case", "definition_id": "waiting_time", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "mean_wip", "value": 1.66, "unit": "jobs", "scope": "case", "definition_id": "wip", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "busy_min", "value": 320, "unit": "minute", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "utilization_percent", "value": 66.67, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "utilization_of_available_percent", "value": 66.67, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "downtime_min", "value": 0, "unit": "minute", "scope": "machine:M1", "definition_id": "downtime", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "worker_review_required", "value": false, "unit": "flag", "scope": "worker:M1", "definition_id": "worker_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "busy_min", "value": 476, "unit": "minute", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "utilization_percent", "value": 99.17, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "utilization_of_available_percent", "value": 99.17, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "downtime_min", "value": 0, "unit": "minute", "scope": "machine:M2", "definition_id": "downtime", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-normal", "metric": "worker_review_required", "value": true, "unit": "flag", "scope": "worker:M2", "definition_id": "worker_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "orders", "value": 120, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "completed", "value": 79, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "unfinished", "value": 41, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "throughput_per_hour", "value": 9.875, "unit": "jobs/hour", "scope": "case", "definition_id": "throughput", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "mean_cycle_min", "value": 88.0, "unit": "minute", "scope": "case", "definition_id": "cycle_time", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "mean_wait_min", "value": 78.0, "unit": "minute", "scope": "case", "definition_id": "waiting_time", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "mean_wip", "value": 21.66, "unit": "jobs", "scope": "case", "definition_id": "wip", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "busy_min", "value": 480, "unit": "minute", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "utilization_percent", "value": 100.0, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "utilization_of_available_percent", "value": 100.0, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "downtime_min", "value": 0, "unit": "minute", "scope": "machine:M1", "definition_id": "downtime", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "worker_review_required", "value": true, "unit": "flag", "scope": "worker:M1", "definition_id": "worker_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "busy_min", "value": 476, "unit": "minute", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "utilization_percent", "value": 99.17, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "utilization_of_available_percent", "value": 99.17, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "downtime_min", "value": 0, "unit": "minute", "scope": "machine:M2", "definition_id": "downtime", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-high_demand", "metric": "worker_review_required", "value": true, "unit": "flag", "scope": "worker:M2", "definition_id": "worker_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "orders", "value": 80, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "completed", "value": 69, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "unfinished", "value": 11, "unit": "jobs", "scope": "case", "definition_id": "job_counts", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "throughput_per_hour", "value": 8.625, "unit": "jobs/hour", "scope": "case", "definition_id": "throughput", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "mean_cycle_min", "value": 52.61, "unit": "minute", "scope": "case", "definition_id": "cycle_time", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "mean_wait_min", "value": 42.61, "unit": "minute", "scope": "case", "definition_id": "waiting_time", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "mean_wip", "value": 8.39, "unit": "jobs", "scope": "case", "definition_id": "wip", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "busy_min", "value": 320, "unit": "minute", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "utilization_percent", "value": 66.67, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "utilization_of_available_percent", "value": 66.67, "unit": "percent", "scope": "machine:M1", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "downtime_min", "value": 0, "unit": "minute", "scope": "machine:M1", "definition_id": "downtime", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "worker_review_required", "value": false, "unit": "flag", "scope": "worker:M1", "definition_id": "worker_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "busy_min", "value": 416, "unit": "minute", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "utilization_percent", "value": 86.67, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "utilization_of_available_percent", "value": 99.05, "unit": "percent", "scope": "machine:M2", "definition_id": "machine_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "downtime_min", "value": 60, "unit": "minute", "scope": "machine:M2", "definition_id": "downtime", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"},
+      {"run_id": "SCEN-machine_fault", "metric": "worker_review_required", "value": true, "unit": "flag", "scope": "worker:M2", "definition_id": "worker_utilization", "source": "my calculator on Raed's simulation events; equals the reference engine numbers"}
+    ],
+    "decisions": [
+      {
+        "run_id": "RUNTIME-TEST",
+        "decision_id": "DEC-001",
+        "time_min": 0.0,
+        "expected_state_version": 0,
+        "action": "set_scenario",
+        "status": "rejected",
+        "reason": "stale: older than the current state version 1; runtime state unchanged",
+        "source": "tests/test_runtime_rejections.py"
+      },
+      {
+        "run_id": "RUNTIME-TEST",
+        "decision_id": "DEC-002",
+        "time_min": 0.0,
+        "expected_state_version": 1,
+        "action": "modbus_write",
+        "status": "rejected",
+        "reason": "physical action is not allowed; simulator only; runtime state unchanged",
+        "source": "tests/test_runtime_rejections.py"
+      },
+      {
+        "run_id": "RUNTIME-TEST",
+        "decision_id": "DEC-003",
+        "time_min": 0.0,
+        "expected_state_version": 1,
+        "action": "resume",
+        "status": "accepted",
+        "reason": "valid command with the current state version; state version goes from 1 to 2",
+        "source": "tests/test_runtime_rejections.py"
+      }
+    ],
+    "validation_cases": [
+      {"case_id": "VAL-01", "component": "command_validator", "description": "valid command", "expected": "accepted", "test": "tests/test_validator_basic.py::test_valid_command_is_accepted", "status": "passing"},
+      {"case_id": "VAL-02", "component": "command_validator", "description": "command with an old state version", "expected": "rejected", "test": "tests/test_validator_basic.py::test_stale_command_is_rejected", "status": "passing"},
+      {"case_id": "VAL-03", "component": "command_validator", "description": "start on a faulted machine", "expected": "rejected", "test": "tests/test_validator_basic.py::test_start_on_faulted_machine_is_rejected", "status": "passing"},
+      {"case_id": "VAL-04", "component": "command_validator", "description": "command id used twice", "expected": "rejected", "test": "tests/test_validator_basic.py::test_duplicate_command_id_is_rejected", "status": "passing"},
+      {"case_id": "VAL-05", "component": "command_validator", "description": "physical action (modbus_write)", "expected": "rejected", "test": "tests/test_validator_basic.py::test_physical_action_is_rejected", "status": "passing"},
+      {"case_id": "VAL-06", "component": "command_validator", "description": "audit chain after a few commands", "expected": "chain valid", "test": "tests/test_validator_basic.py::test_audit_chain_is_valid_after_a_few_commands", "status": "passing"},
+      {"case_id": "VAL-07", "component": "runtime", "description": "stale set_scenario, reset, inject_fault and resume", "expected": "rejected and state unchanged", "test": "tests/test_runtime_rejections.py::test_stale_commands_are_rejected_and_change_nothing", "status": "passing"},
+      {"case_id": "VAL-08", "component": "runtime", "description": "physical action", "expected": "rejected and state unchanged", "test": "tests/test_runtime_rejections.py::test_physical_action_is_rejected_and_changes_nothing", "status": "passing"},
+      {"case_id": "VAL-09", "component": "runtime", "description": "rejected command is recorded in the audit table", "expected": "recorded as not accepted", "test": "tests/test_runtime_rejections.py::test_rejected_command_is_recorded_in_the_audit_table", "status": "passing"},
+      {"case_id": "VAL-10", "component": "runtime", "description": "rejected and accepted commands name their run and state version", "expected": "run id and state version stored", "test": "tests/test_runtime_traceability.py", "status": "passing"},
+      {"case_id": "VAL-11", "component": "runtime", "description": "bad speed values (fast, 0, -3)", "expected": "rejected and state unchanged", "test": "tests/test_runtime_rejections.py::test_bad_speed_is_rejected_not_crashed", "status": "passing"},
+      {"case_id": "KP-01", "component": "command_validator", "description": "audit chain after more than 500 commands", "expected": "chain still valid", "test": "tests/test_validator_known_issues.py::test_audit_chain_stays_valid_after_more_than_500_commands", "status": "known problem, reported to Raed"},
+      {"case_id": "KP-02", "component": "command_validator", "description": "non-numeric expected state version", "expected": "rejected, not a crash", "test": "tests/test_validator_known_issues.py::test_non_numeric_state_version_is_rejected_not_crashed", "status": "known problem, reported to Raed"},
+      {"case_id": "KP-03", "component": "command_validator", "description": "non-numeric issue time", "expected": "rejected, not a crash", "test": "tests/test_validator_known_issues.py::test_non_numeric_issue_time_is_rejected_not_crashed", "status": "known problem, reported to Raed"},
+      {"case_id": "KP-04", "component": "runtime", "description": "simulation clock after a manual M2 fault", "expected": "clock stops", "test": "tests/test_runtime_rejections.py::test_clock_stops_while_manual_fault_is_active", "status": "known problem, reported to Raed"},
+      {"case_id": "KP-05", "component": "runtime", "description": "step command with non-numeric minutes", "expected": "rejected, not a crash", "test": "tests/test_runtime_rejections.py::test_non_numeric_step_minutes_is_rejected_not_crashed", "status": "known problem, reported to Raed"}
+    ]
   }
 }

@@ -83,3 +83,9 @@
 - Next step: Final cleanup, then the Raed-dependent items (his fixes, calling kpi_report).
 - Files / commit: members/Alaa_Nassief/src/policies.py, tests/test_policies_availability.py
 
+
+## 2026-12-19 - Dataset filled
+- Wrote src/build_dataset.py. It builds src/dataset.json from my calculator, my policies and Raed's engine, and stops with an error if a number differs from the hand calculation or the engine.
+- Wrote tests/test_dataset.py (5 tests). It recalculates the stored KPI results from the stored events.
+- Build command: $env:PYTHONPATH = 'src;members/Alaa_Nassief/src;members/Raed_Shabana/src' then .\.venv\Scripts\python.exe members/Alaa_Nassief/src/build_dataset.py
+- Result: 73 tests, OK, 5 expected failures (the known problems reported to Raed).

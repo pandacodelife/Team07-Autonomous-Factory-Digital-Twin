@@ -80,3 +80,26 @@ def test_default_app_has_no_import_time_runtime_and_closes_on_exit(monkeypatch, 
     assert app.state.runtime is None
     assert not rt._bg_thread.is_alive()
     path.unlink()
+
+
+def test_reset_and_scenario_change_close_previous_runs_and_reset_sequence(tmp_path):
+    rt = RuntimeManager(RuntimeDatabase(tmp_path / 'runs.db'))
+    try:
+        first = rt.run_id
+        assert rt.db.get_run(first)['state'] == 'RUNNING'
+        rt.execute_command(action='pause')
+        rt.execute_command(action='reset')
+        second = rt.run_id
+        assert second != first
+        assert rt.db.get_run(first)['state'] == 'STOPPED'
+        assert rt.db.get_run(second)['state'] == 'READY'
+        assert rt.db.get_events(second)[0]['seq'] == 1
+        rt.execute_command(action='set_scenario', params={'scenario_id': 'high_demand', 'seed': 7})
+        third = rt.run_id
+        assert third not in {first, second}
+        assert rt.db.get_run(second)['ended_utc']
+        assert rt.db.get_run(third)['state'] == 'RUNNING'
+        assert rt.db.get_run(third)['seed'] == 7
+        assert rt.db.get_events(third)[0]['seq'] == 1
+    finally:
+        rt.shutdown()

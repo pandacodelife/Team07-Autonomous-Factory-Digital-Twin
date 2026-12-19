@@ -103,7 +103,7 @@ class RuntimeDatabase:
         now = datetime.now(timezone.utc).isoformat()
         with self._lock, self._conn:
             self._conn.execute(
-                "INSERT OR REPLACE INTO runs(run_id, mode, scenario_id, seed, started_utc, state, config_json) "
+                "INSERT INTO runs(run_id, mode, scenario_id, seed, started_utc, state, config_json) "
                 "VALUES (?, ?, ?, ?, ?, 'READY', ?)",
                 (run_id, mode, scenario_id, seed, now, json.dumps(config)),
             )
@@ -112,9 +112,14 @@ class RuntimeDatabase:
         ended = datetime.now(timezone.utc).isoformat() if state in ("STOPPED", "COMPLETED") else None
         with self._lock, self._conn:
             self._conn.execute(
-                "UPDATE runs SET state = ?, ended_utc = COALESCE(?, ended_utc) WHERE run_id = ?",
+                "UPDATE runs SET state = ?, ended_utc = ? WHERE run_id = ?",
                 (state, ended, run_id),
             )
+
+    def get_run(self, run_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            row = self._conn.execute("SELECT * FROM runs WHERE run_id = ?", (run_id,)).fetchone()
+            return dict(row) if row else None
 
     def record_snapshot(self, run_id: str, state_version: int, snap: dict[str, Any]) -> None:
         now = datetime.now(timezone.utc).isoformat()

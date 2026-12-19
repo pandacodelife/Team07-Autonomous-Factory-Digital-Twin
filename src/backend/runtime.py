@@ -55,6 +55,7 @@ class RuntimeManager:
         self._ref_result: dict[str, Any] = run_reference_scenario(self.scenario_id, seed=self.seed)
         self._kpi_events = reference_events(self._ref_result)
         self.db.create_run(self.run_id, self.mode, self.scenario_id, self.seed, SCENARIOS[self.scenario_id])
+        self.db.update_run_state(self.run_id, self.sim_state)
         self._log_event("RUN_INITIALIZED", None, "INFO", f"Initialized {self.mode} run ({self.scenario_id}, seed={self.seed}).")
 
         self._shutdown_lock = threading.Lock()
@@ -62,6 +63,25 @@ class RuntimeManager:
         self._stop_bg = threading.Event()
         self._bg_thread = threading.Thread(target=self._clock_loop, name="team07-sim-clock", daemon=True)
         self._bg_thread.start()
+
+    def _new_run(self, *, mode: str, scenario: str, seed: int, state: str) -> None:
+        """Close the previous run and reset all run-scoped state under the runtime lock."""
+        if self.sim_state != "COMPLETED":
+            self.db.update_run_state(self.run_id, "STOPPED")
+        self.mode, self.scenario_id, self.seed = mode, scenario, seed
+        self.sim_state = state
+        self.sim_min = 0.0
+        self._manual_m2_fault = False
+        self._acknowledged_alarms.clear()
+        self._event_seq = 0
+        self._last_snapshot_sim_min = -1.0
+        self._last_wall_tick = time.monotonic()
+        self.run_id = f"RUN-{uuid.uuid4().hex[:8].upper()}"
+        if mode == "REFERENCE":
+            self._ref_result = run_reference_scenario(scenario, seed=seed)
+            self._kpi_events = reference_events(self._ref_result)
+        self.db.create_run(self.run_id, mode, scenario, seed, SCENARIOS[scenario] if mode == "REFERENCE" else {})
+        self.db.update_run_state(self.run_id, state)
 
     def _log_event(self, event_type: str, equipment_id: str | None, severity: str, message: str, payload: dict[str, Any] | None = None) -> None:
         self._event_seq += 1
@@ -98,6 +118,8 @@ class RuntimeManager:
             self._bg_thread.join()
             with self._lock:
                 self.live_link.disconnect()
+                if self.sim_state != "COMPLETED":
+                    self.db.update_run_state(self.run_id, "STOPPED")
                 self.db.close()
                 self._closed = True
 
@@ -261,7 +283,7 @@ class RuntimeManager:
             act = action.strip().lower()
             if act in ("start", "resume"):
                 if self.sim_state == "COMPLETED":
-                    self.sim_min = 0.0
+                    self._new_run(mode=self.mode, scenario=self.scenario_id, seed=self.seed, state="RUNNING")
                 self.sim_state = "RUNNING"
                 self._last_wall_tick = time.monotonic()
                 self.state_version += 1
@@ -278,16 +300,8 @@ class RuntimeManager:
                 self.db.update_run_state(self.run_id, "STOPPED")
                 self._log_event("SIM_STOPPED", target, "INFO", f"Simulation stopped at {self.sim_min:.2f} min.")
             elif act == "reset":
-                self.sim_min = 0.0
-                self._manual_m2_fault = False
-                self._acknowledged_alarms.clear()
-                self.sim_state = "READY"
-                self._last_snapshot_sim_min = -1.0
-                self.run_id = f"RUN-{uuid.uuid4().hex[:8].upper()}"
+                self._new_run(mode=self.mode, scenario=self.scenario_id, seed=self.seed, state="READY")
                 self.state_version += 1
-                self._ref_result = run_reference_scenario(self.scenario_id, seed=self.seed)
-                self._kpi_events = reference_events(self._ref_result)
-                self.db.create_run(self.run_id, self.mode, self.scenario_id, self.seed, SCENARIOS[self.scenario_id])
                 self._log_event("SIM_RESET", target, "INFO", f"Simulation reset to initial state ({self.scenario_id}).")
             elif act == "step":
                 step_min = float(params.get("minutes", 1.0))
@@ -305,34 +319,13 @@ class RuntimeManager:
                 self._log_event("SPEED_CHANGED", target, "INFO", f"Simulation speed set to {self.speed}x.")
             elif act == "set_scenario":
                 sid = str(params.get("scenario_id", "normal"))
-                self.scenario_id = sid
-                self.seed = int(params.get("seed", self.seed))
-                self.sim_min = 0.0
-                self._manual_m2_fault = False
-                self._acknowledged_alarms.clear()
-                self.sim_state = "RUNNING"
-                self._last_wall_tick = time.monotonic()
-                self._last_snapshot_sim_min = -1.0
-                self.run_id = f"RUN-{uuid.uuid4().hex[:8].upper()}"
+                self._new_run(mode=self.mode, scenario=sid, seed=params.get("seed", self.seed), state="RUNNING")
                 self.state_version += 1
-                self._ref_result = run_reference_scenario(self.scenario_id, seed=self.seed)
-                self._kpi_events = reference_events(self._ref_result)
-                self.db.create_run(self.run_id, self.mode, self.scenario_id, self.seed, SCENARIOS[self.scenario_id])
                 self._log_event("SCENARIO_CHANGED", target, "INFO", f"Switched to scenario '{sid}' (seed={self.seed}).")
             elif act == "set_mode":
                 new_mode = str(params.get("mode", "REFERENCE")).upper()
                 if new_mode != self.mode:
-                    self.db.update_run_state(self.run_id, "STOPPED")
-                    self.mode = new_mode
-                    self.run_id = f"RUN-{uuid.uuid4().hex[:8].upper()}"
-                    self._event_seq = 0
-                    self.sim_min = 0.0
-                    self._last_snapshot_sim_min = -1.0
-                    self._manual_m2_fault = False
-                    self._acknowledged_alarms.clear()
-                    self.sim_state = "READY"
-                    self._last_wall_tick = time.monotonic()
-                    self.db.create_run(self.run_id, self.mode, self.scenario_id, self.seed, SCENARIOS[self.scenario_id] if new_mode == "REFERENCE" else {})
+                    self._new_run(mode=new_mode, scenario=self.scenario_id, seed=self.seed, state="READY")
                     self.state_version += 1
                     self._log_event("MODE_CHANGED", target, "INFO", f"Operating mode switched to {new_mode}.")
             elif act == "inject_fault":

@@ -6,6 +6,11 @@ job starts next. M2 then works on jobs in the order they leave M1.
 FIFO: first in, first out. Pick the job that arrived first (ties: smaller job id).
 SPT:  shortest processing time. Pick the waiting job with the shortest M1 time
       (ties: earlier arrival, then smaller job id).
+
+Unavailable periods: there is one operator per machine, so a period when a machine is
+broken, in planned maintenance or has no operator is one "unavailable" period.
+An operation is never split. If it would run into an unavailable period it waits
+until the period is over. An operation may end exactly when a period starts.
 """
 
 
@@ -20,8 +25,26 @@ def spt_key(job):
 POLICIES = {"FIFO": fifo_key, "SPT": spt_key}
 
 
-def schedule(jobs, policy):
-    """Return a list of operations {job, machine, start, end} for the chosen policy."""
+def earliest_start(windows, start, duration):
+    """Earliest time >= start where an operation of this length touches no unavailable period."""
+    moved = True
+    while moved:
+        moved = False
+        for w_start, w_end in sorted(windows):
+            if w_end <= w_start:
+                continue  # an empty period blocks nothing
+            if start < w_end and start + duration > w_start:
+                start = w_end
+                moved = True
+    return start
+
+
+def schedule(jobs, policy, unavailable=None):
+    """Return a list of operations {job, machine, start, end} for the chosen policy.
+
+    unavailable: optional {"M1": [(start, end), ...], "M2": [...]} periods with no work.
+    """
+    unavailable = unavailable or {}
     key = POLICIES[policy]
     waiting = sorted(jobs, key=lambda j: j["arrival"])
     by_id = {j["id"]: j for j in jobs}
@@ -35,21 +58,23 @@ def schedule(jobs, policy):
             continue
         job = min(ready, key=key)
         pending.remove(job)
-        start, end = m1_free, m1_free + job["m1"]
+        start = earliest_start(unavailable.get("M1", []), m1_free, job["m1"])
+        end = start + job["m1"]
         operations.append({"job": job["id"], "machine": "M1", "start": start, "end": end})
         order.append((job["id"], end))
         m1_free = end
     m2_free = 0
     for job_id, m1_end in order:
-        start = max(m1_end, m2_free)
+        start = earliest_start(unavailable.get("M2", []), max(m1_end, m2_free), by_id[job_id]["m2"])
         end = start + by_id[job_id]["m2"]
         operations.append({"job": job_id, "machine": "M2", "start": start, "end": end})
         m2_free = end
     return operations
 
 
-def check_feasible(operations, jobs):
+def check_feasible(operations, jobs, unavailable=None):
     """Return a list of rule violations. An empty list means the schedule is feasible."""
+    unavailable = unavailable or {}
     problems = []
     by_id = {j["id"]: j for j in jobs}
     for machine in ("M1", "M2"):
@@ -57,6 +82,12 @@ def check_feasible(operations, jobs):
         for first, second in zip(ops, ops[1:]):
             if second["start"] < first["end"]:
                 problems.append(f"{machine}: {first['job']} and {second['job']} overlap")
+    for o in operations:
+        for w_start, w_end in unavailable.get(o["machine"], []):
+            if w_end > w_start and o["start"] < w_end and o["end"] > w_start:
+                problems.append(
+                    f"{o['job']} on {o['machine']} runs during the unavailable period {w_start}-{w_end}"
+                )
     for job in jobs:
         m1 = next(o for o in operations if o["job"] == job["id"] and o["machine"] == "M1")
         m2 = next(o for o in operations if o["job"] == job["id"] and o["machine"] == "M2")
@@ -76,3 +107,17 @@ def completion_times(operations):
 def mean_completion(operations):
     times = completion_times(operations)
     return sum(times.values()) / len(times)
+
+
+def with_maintenance(unavailable, machine, start, duration):
+    """Return a copy of the unavailable periods with one planned maintenance window added."""
+    updated = {m: list(w) for m, w in (unavailable or {}).items()}
+    updated.setdefault(machine, []).append((start, start + duration))
+    return updated
+
+
+def maintenance_cost(jobs, policy, machine, start, duration, unavailable=None):
+    """Extra mean completion time (minutes) that one planned maintenance window causes."""
+    base = mean_completion(schedule(jobs, policy, unavailable))
+    with_it = mean_completion(schedule(jobs, policy, with_maintenance(unavailable, machine, start, duration)))
+    return with_it - base

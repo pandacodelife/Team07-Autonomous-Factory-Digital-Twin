@@ -38,7 +38,7 @@
 
 ### A3 — Scheduling and maintenance rules
 
-- [ ] **Status:** In progress. FIFO and SPT rules with feasibility checks done (src/policies.py, tests/test_policies.py); standalone, not connected to the app.
+- [x] **Status:** Done. FIFO and SPT with feasibility checks (src/policies.py), with machine/operator unavailable periods that operations never run inside, and a planned-maintenance helper that measures the cost in completion time (tests/test_policies.py, tests/test_policies_availability.py). Standalone; not connected to the app.
 - **Required skills:** Algorithms; sorting and priority queues; job-shop precedence; resource constraints; FIFO and shortest processing time.
 - **Work:** Implement FIFO and one alternative rule; enforce feasible machine/worker availability and job sequence. Evaluate optional maintenance rules.
 - **Deliverable:** Two explainable decision policies with feasibility tests.

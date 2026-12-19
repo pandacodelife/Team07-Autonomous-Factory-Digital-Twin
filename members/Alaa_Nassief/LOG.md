@@ -73,3 +73,13 @@
 - Problems: One pasted test was nested in the wrong class and was not run; I noticed that 55 tests ran instead of 56, found it and fixed it.
 - Next step: Wait for Raed to say whether he will call kpi_report from his API, then check that the dashboard values match. Remove the expected-failure markers when his fixes are in.
 - Files / commit: members/Alaa_Nassief/src/kpi_interface.py, src/kpis.py, tests/test_kpis.py, tests/test_kpi_interface.py, tests/test_runtime_traceability.py (ba7afa1, dd33f19)
+
+## 2026-12-19 — A3 availability and maintenance rules
+
+- Date / task ID: 2026-12-19, A3
+- Work and research: I extended the scheduling rules in src/policies.py with unavailable periods. A machine fault, planned maintenance or an absent operator is one period (one operator per machine). An operation is never split: if it would run into a period it waits until the period ends, and it may end exactly when a period starts. The feasibility check now also reports work inside a period. I added helpers to add a planned maintenance window and to measure what it costs in mean completion time.
+- Results / evidence: Hand-calculated case with two equal jobs: mean completion 6.5 minutes without a fault, 10.5 with an M2 fault from 3 to 6 (maintenance cost 4.0). Tests cover an M1 period, the exact-boundary case, both policies staying feasible, and the checker catching a schedule that ignores a fault. Older FIFO and SPT tests are unchanged and still pass.
+- Problems: The rule delays a whole operation instead of pausing and resuming it; this is simpler to explain but is not the same as the engine's pause-and-resume fault rule. The policies are still standalone and not connected to the app.
+- Next step: Final cleanup, then the Raed-dependent items (his fixes, calling kpi_report).
+- Files / commit: members/Alaa_Nassief/src/policies.py, tests/test_policies_availability.py
+

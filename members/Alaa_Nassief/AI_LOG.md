@@ -73,3 +73,12 @@
 - My work: I worked on the KPI comparison, kpi_report, the fault-only fix, and the traceability tests. I ran the tests, noticed that one test was missing from the count, found the misplaced test, corrected its indentation, and committed and pushed my changes.
 - Verification / evidence: All three scenarios matched the expected results. The new tests passed, and the older tests still passed, including the cross-check with Raed's simulation.
 - Still open: It is not yet clear whether Raed will use kpi_report. I have not changed the dashboard itself.
+
+## 2026-12-19 — Claude (AI assistant), A3
+
+- Task: A3, availability and maintenance rules for the scheduling policies.
+- What the AI did: It read my policies.py and wrote the extended version with unavailable periods, the maintenance helpers and the new tests. It chose the rule that a whole operation waits until a period ends.
+- What I did myself: I pasted the code, ran all tests, and committed and pushed. I checked that the hand-calculated examples (6.5 and 10.5 minutes mean completion) agree with the tests.
+- What I checked: The older policy tests still pass, so the default behaviour did not change.
+- Still open: The rule is different from the engine's pause-and-resume rule, and the policies are not connected to the app.
+

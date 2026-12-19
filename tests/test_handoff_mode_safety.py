@@ -13,3 +13,24 @@ def test_nonreference_controls_never_report_execution(action, mode, reason):
     assert not result.accepted
     assert result.reason_code == reason
     assert validator.verify_chain()['valid']
+
+
+def test_mode_switch_creates_independent_run_and_hides_reference_metrics(tmp_path):
+    from backend.runtime import RuntimeManager
+    from backend.database import RuntimeDatabase
+    rt = RuntimeManager(RuntimeDatabase(tmp_path / 'modes.db'))
+    try:
+        first = rt.get_state()
+        assert rt.execute_command(action='pause')['executed']
+        assert rt.execute_command(action='step', params={'minutes': 20})['executed']
+        ds = rt.execute_command(action='set_mode', params={'mode': 'DATASET_EXPERIMENT'})['state']
+        assert ds['run_id'] != first['run_id']
+        assert ds['plant'] is ds['kpi_report'] is ds['sim_min'] is None
+        assert rt.db.get_history(ds['run_id']) == []
+        live = rt.execute_command(action='set_mode', params={'mode': 'OIP_LIVE'})['state']
+        assert live['run_id'] != ds['run_id']
+        ref = rt.execute_command(action='set_mode', params={'mode': 'REFERENCE'})['state']
+        assert ref['run_id'] not in {first['run_id'], ds['run_id'], live['run_id']}
+        assert ref['sim_min'] == 0 and ref['sim_state'] == 'READY'
+    finally:
+        rt.shutdown()

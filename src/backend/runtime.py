@@ -91,6 +91,7 @@ class RuntimeManager:
 
     def shutdown(self) -> None:
         self._stop_bg.set()
+        self._bg_thread.join()
         self.live_link.disconnect()
         self.db.close()
 
@@ -146,7 +147,19 @@ class RuntimeManager:
                     "physical_control_enabled": False,
                 }
 
-            # REFERENCE or DATASET_EXPERIMENT mode
+            if self.mode == "DATASET_EXPERIMENT":
+                return {
+                    "mode": self.mode, "run_id": self.run_id,
+                    "scenario_id": self.scenario_id, "seed": self.seed,
+                    "sim_state": "READY", "state_version": self.state_version,
+                    "wall_utc": wall_utc, "sim_min": None, "horizon_min": None,
+                    "speed": self.speed, "connected": False, "clock_running": False,
+                    "oip_live_link": oip_status, "plant": None,
+                    "kpi_report": None, "kpi_report_source": None,
+                    "recommendations": [], "physical_control_enabled": False,
+                }
+
+            # REFERENCE mode only
             plant = evaluate_plant_snapshot_at_time(self._ref_result, self.sim_min)
             if self._manual_m2_fault:
                 plant["m2_faulted"] = True
@@ -214,6 +227,9 @@ class RuntimeManager:
             if self._manual_m2_fault:
                 eq_states["M2"] = "FAULTED"
             effective_sim_state = "FAULTED" if self._manual_m2_fault else self.sim_state
+            if self.mode != "REFERENCE":
+                eq_states = {}
+                effective_sim_state = "READY"
 
             decision = self.validator.validate(
                 command_id=cid,
@@ -303,9 +319,20 @@ class RuntimeManager:
                 new_mode = str(params.get("mode", "REFERENCE")).upper()
                 if new_mode not in ("REFERENCE", "OIP_LIVE", "DATASET_EXPERIMENT"):
                     return {"decision": dec_dict, "executed": False, "error": f"Invalid mode '{new_mode}'"}
-                self.mode = new_mode
-                self.state_version += 1
-                self._log_event("MODE_CHANGED", target, "INFO", f"Operating mode switched to {new_mode}.")
+                if new_mode != self.mode:
+                    self.db.update_run_state(self.run_id, "STOPPED")
+                    self.mode = new_mode
+                    self.run_id = f"RUN-{uuid.uuid4().hex[:8].upper()}"
+                    self._event_seq = 0
+                    self.sim_min = 0.0
+                    self._last_snapshot_sim_min = -1.0
+                    self._manual_m2_fault = False
+                    self._acknowledged_alarms.clear()
+                    self.sim_state = "READY"
+                    self._last_wall_tick = time.monotonic()
+                    self.db.create_run(self.run_id, self.mode, self.scenario_id, self.seed, SCENARIOS[self.scenario_id] if new_mode == "REFERENCE" else {})
+                    self.state_version += 1
+                    self._log_event("MODE_CHANGED", target, "INFO", f"Operating mode switched to {new_mode}.")
             elif act == "inject_fault":
                 self._manual_m2_fault = True
                 self.state_version += 1

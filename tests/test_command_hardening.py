@@ -35,3 +35,29 @@ def test_audit_hash_covers_parameters_and_reason_and_copies_inputs():
     v._history[0].reason = 'modified'
     assert not v.verify_chain()['valid']
     assert v.history(0) == []
+
+
+@pytest.mark.parametrize('action,params,code', [
+    ('set_scenario', {'scenario_id': 'unknown'}, 'INVALID_SCENARIO'),
+    ('set_scenario', {'scenario_id': []}, 'INVALID_SCENARIO'),
+    ('set_scenario', {'seed': 'abc'}, 'INVALID_SEED'),
+    ('set_scenario', {'seed': True}, 'INVALID_SEED'),
+    ('set_scenario', {'seed': 2**100}, 'INVALID_SEED'),
+    ('set_mode', {'mode': 'unknown'}, 'INVALID_MODE'),
+    ('set_mode', {'mode': []}, 'INVALID_MODE'),
+    ('set_speed', {'speed': 10**500}, 'INVALID_SPEED'),
+])
+def test_bad_configuration_rejected_before_state_mutation(tmp_path, action, params, code):
+    from backend.runtime import RuntimeManager
+    from backend.database import RuntimeDatabase
+    rt = RuntimeManager(RuntimeDatabase(tmp_path / 'config.db'))
+    try:
+        rt.execute_command(action='pause')
+        before = rt.get_state()
+        result = rt.execute_command(action=action, params=params)
+        assert not result['executed']
+        assert result['decision']['reason_code'] == code
+        for field in ('mode', 'scenario_id', 'seed', 'run_id', 'state_version', 'sim_min'):
+            assert result['state'][field] == before[field]
+    finally:
+        rt.shutdown()

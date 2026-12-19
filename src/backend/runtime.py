@@ -299,8 +299,6 @@ class RuntimeManager:
                 self._log_event("SPEED_CHANGED", target, "INFO", f"Simulation speed set to {self.speed}x.")
             elif act == "set_scenario":
                 sid = str(params.get("scenario_id", "normal"))
-                if sid not in SCENARIOS:
-                    return {"decision": dec_dict, "executed": False, "error": f"Unknown scenario '{sid}'"}
                 self.scenario_id = sid
                 self.seed = int(params.get("seed", self.seed))
                 self.sim_min = 0.0
@@ -317,8 +315,6 @@ class RuntimeManager:
                 self._log_event("SCENARIO_CHANGED", target, "INFO", f"Switched to scenario '{sid}' (seed={self.seed}).")
             elif act == "set_mode":
                 new_mode = str(params.get("mode", "REFERENCE")).upper()
-                if new_mode not in ("REFERENCE", "OIP_LIVE", "DATASET_EXPERIMENT"):
-                    return {"decision": dec_dict, "executed": False, "error": f"Invalid mode '{new_mode}'"}
                 if new_mode != self.mode:
                     self.db.update_run_state(self.run_id, "STOPPED")
                     self.mode = new_mode

@@ -20,6 +20,8 @@ from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from typing import Any
 
+from .config import SCENARIOS
+
 
 ALLOWED_TARGETS = {"SIMULATION", "M1", "M2", "AGV1", "BUF1", "QC1", "DSP1", "RCV1"}
 ALLOWED_ACTIONS = {
@@ -288,7 +290,27 @@ class CommandValidator:
                 current_state_version, expected_state_version, mode, params,
             )
 
-        # Parameter sanity checks
+        # Parameter sanity checks: reject before the runtime mutates state.
+        if act == "set_scenario":
+            sid = params.get("scenario_id", "normal")
+            if not isinstance(sid, str) or sid not in SCENARIOS:
+                self._seen_ids.add(cid)
+                return self._record(cid, tgt, act, False, "INVALID_SCENARIO",
+                    "Scenario ID must identify a configured reference scenario.",
+                    current_state_version, expected_state_version, mode, params)
+            if "seed" in params and (type(params["seed"]) is not int or not -(2**63) <= params["seed"] < 2**63):
+                self._seen_ids.add(cid)
+                return self._record(cid, tgt, act, False, "INVALID_SEED",
+                    "Seed must be a signed 64-bit integer.",
+                    current_state_version, expected_state_version, mode, params)
+        if act == "set_mode":
+            new_mode = params.get("mode", "REFERENCE")
+            if not isinstance(new_mode, str) or new_mode.upper() not in {"REFERENCE", "OIP_LIVE", "DATASET_EXPERIMENT"}:
+                self._seen_ids.add(cid)
+                return self._record(cid, tgt, act, False, "INVALID_MODE",
+                    "Mode must be REFERENCE, OIP_LIVE or DATASET_EXPERIMENT.",
+                    current_state_version, expected_state_version, mode, params)
+
         if act == "step":
             minutes = params.get("minutes", 1.0)
             if type(minutes) not in (int, float) or not (0.1 <= minutes <= 60.0):
@@ -300,7 +322,7 @@ class CommandValidator:
                 )
         if act == "set_speed":
             spd = params.get("speed")
-            if type(spd) not in (int, float) or not (0.25 <= float(spd) <= 60.0):
+            if type(spd) not in (int, float) or not (0.25 <= spd <= 60.0):
                 self._seen_ids.add(cid)
                 return self._record(
                     cid, tgt, act, False, "INVALID_SPEED",

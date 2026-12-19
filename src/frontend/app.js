@@ -189,6 +189,8 @@
     if (viewport) viewport.setPlantState(plant);
 
     if (!plant) {
+      $('kpiOrdersSub').textContent = 'No telemetry';
+      $('kpiWipSub').textContent = 'Mean WIP: N/A';
       $('kpiCompleted').textContent = 'N/A';
       $('kpiThroughput').textContent = 'N/A';
       $('kpiWip').textContent = 'N/A';
@@ -200,14 +202,17 @@
       return;
     }
 
-    $('kpiCompleted').textContent = String(plant.completed);
-    $('kpiOrdersSub').textContent = `of ${plant.orders_total_shift} shift orders (${plant.orders_released} released)`;
-    $('kpiThroughput').textContent = fmt(plant.throughput_per_hour, 2);
+    const report = state.kpi_report;
+    const summary = report?.summary;
+    const referenceMode = state.mode !== 'OIP_LIVE';
+    $('kpiCompleted').textContent = String(summary?.completed ?? plant.completed ?? 'N/A');
+    $('kpiOrdersSub').textContent = `of ${plant.orders_total_shift} shift orders (${summary?.orders ?? plant.orders_released} released)`;
+    $('kpiThroughput').textContent = fmt(referenceMode ? summary?.throughput_per_hour : plant.throughput_per_hour, 3);
     $('kpiWip').textContent = String(plant.wip_current);
-    $('kpiWipSub').textContent = `Mean WIP: ${fmt(plant.mean_wip, 2)}`;
+    $('kpiWipSub').textContent = `Mean WIP: ${fmt(referenceMode ? summary?.mean_wip : plant.mean_wip, 2)}`;
     $('kpiBacklog').textContent = String(plant.fifo_backlog);
-    $('kpiWait').textContent = fmt(plant.mean_waiting_min, 2);
-    $('kpiDowntime').textContent = fmt(plant.m2_downtime_min, 1);
+    $('kpiWait').textContent = fmt(referenceMode ? summary?.mean_wait_min : plant.mean_waiting_min, 2);
+    $('kpiDowntime').textContent = fmt(referenceMode ? (report ? report.machines.M2?.downtime_min ?? 0 : null) : plant.m2_downtime_min, 2);
 
     const cons = $('conservationBadge');
     cons.textContent = plant.conservation_ok ? 'CONSERVATION OK' : 'CONSERVATION MISMATCH';

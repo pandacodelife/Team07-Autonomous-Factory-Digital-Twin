@@ -19,6 +19,7 @@ from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from typing import Any
 
+
 ALLOWED_TARGETS = {"SIMULATION", "M1", "M2", "AGV1", "BUF1", "QC1", "DSP1", "RCV1"}
 ALLOWED_ACTIONS = {
     "start",
@@ -216,6 +217,13 @@ class CommandValidator:
                     current_state_version, expected_state_version, mode, params,
                 )
             age = time.time() - issued_at_epoch
+            if age < -5.0:
+                self._seen_ids.add(cid)
+                return self._record(
+                    cid, tgt, act, False, "FUTURE_ISSUE_TIME",
+                    "Issue time is more than 5 seconds ahead of the server clock.",
+                    current_state_version, expected_state_version, mode, params,
+                )
             if age > self.max_age_sec:
                 self._seen_ids.add(cid)
                 return self._record(

@@ -261,9 +261,18 @@ class CommandValidator:
             )
 
         # Parameter sanity checks
+        if act == "step":
+            minutes = params.get("minutes", 1.0)
+            if type(minutes) not in (int, float) or not (0.1 <= minutes <= 60.0):
+                self._seen_ids.add(cid)
+                return self._record(
+                    cid, tgt, act, False, "INVALID_STEP_MINUTES",
+                    "Step duration must be a number between 0.1 and 60 minutes.",
+                    current_state_version, expected_state_version, mode, params,
+                )
         if act == "set_speed":
             spd = params.get("speed")
-            if not isinstance(spd, (int, float)) or not (0.25 <= float(spd) <= 60.0):
+            if type(spd) not in (int, float) or not (0.25 <= float(spd) <= 60.0):
                 self._seen_ids.add(cid)
                 return self._record(
                     cid, tgt, act, False, "INVALID_SPEED",

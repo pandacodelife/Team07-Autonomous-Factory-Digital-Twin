@@ -258,7 +258,6 @@ class RuntimeManager:
                 self._log_event("SIM_RESET", target, "INFO", f"Simulation reset to initial state ({self.scenario_id}).")
             elif act == "step":
                 step_min = float(params.get("minutes", 1.0))
-                step_min = max(0.1, min(60.0, step_min))
                 horizon = float(self._ref_result["horizon_min"])
                 self.sim_min = min(horizon, self.sim_min + step_min)
                 if self.sim_min >= horizon - 1e-6:

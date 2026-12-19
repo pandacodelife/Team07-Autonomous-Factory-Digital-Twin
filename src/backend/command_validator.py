@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import time
 from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
@@ -187,7 +188,20 @@ class CommandValidator:
             )
 
         if issued_at_epoch is not None:
-            age = time.time() - float(issued_at_epoch)
+            try:
+                if isinstance(issued_at_epoch, bool):
+                    raise ValueError
+                issued_at_epoch = float(issued_at_epoch)
+                if not math.isfinite(issued_at_epoch):
+                    raise ValueError
+            except (TypeError, ValueError, OverflowError):
+                self._seen_ids.add(cid)
+                return self._record(
+                    cid, tgt, act, False, "INVALID_ISSUE_TIME",
+                    "Issue time must be a finite numeric epoch timestamp.",
+                    current_state_version, expected_state_version, mode, params,
+                )
+            age = time.time() - issued_at_epoch
             if age > self.max_age_sec:
                 self._seen_ids.add(cid)
                 return self._record(

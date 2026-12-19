@@ -58,3 +58,10 @@
 - Verification / evidence: The tests confirmed two runtime problems and checked that rejected commands do not change the runtime state. The full suite ran 42 tests successfully, with 5 expected failures.
 - Still open: Raed has not fixed the validator or the two runtime problems yet. The non-numeric set_scenario seed case has not been tested.
 
+## 2026-12-19 — Claude (AI assistant), A2
+
+- Task: A2, adding summaries and handling unusual data in the KPI calculator.
+- How I used AI: I asked Claude to review the KPI calculator and suggest ways to handle job and worker summaries and unusual data. It also gave me some code and test suggestions.
+- What I did myself: I reviewed the suggestions, added the changes to kpis.py and the tests, ran the full test suite, and committed and pushed my work. I also calculated the expected values for the queue-and-fault test case by hand.
+- Verification / evidence: All 51 tests passed, including the cross-check against Raed's simulation. The earlier KPI results remained unchanged.
+- Still open: No new issues are mentioned here.

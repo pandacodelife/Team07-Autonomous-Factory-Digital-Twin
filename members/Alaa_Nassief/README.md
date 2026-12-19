@@ -28,7 +28,7 @@
 
 ### A2 — Analytics engine
 
-- [x] **Status:** Done. 10 paired seeds (101 to 110), FIFO vs SPT_PM from the team's engine, with mean, standard deviation, range and a rough 95% interval. Settings and results are stored in src/experiment_A4.json, the report is src/report_A4.md, and src/compare_policies.py recalculates and rechecks them. It compares the engine's policies, not my own src/policies.py.
+- [x] **Status:** Done. src/kpis.py computes the KPIs plus machine, job and worker summaries from events. tests/test_kpis.py covers the hand-calculated cases, empty and odd data, a shift length of 0, impossible event order and repeatability. Connecting it to the app is A6.
 - **Required skills:** Python functions; pandas or standard-library aggregation; grouping; time-weighted averages; pytest.
 - **Work:** Compute all agreed KPIs from events and produce machine/job/worker summaries. Cover empty data and invalid denominators.
 - **Deliverable:** Reusable KPI module and unit tests.

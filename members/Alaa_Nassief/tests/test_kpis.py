@@ -271,7 +271,14 @@ class BadDataTests(unittest.TestCase):
         self.assertAlmostEqual(k["utilization_percent"]["M1"], 100.0)
         self.assertAlmostEqual(k["mean_wip"], 1.0)
 
-
+class RepeatabilityTests(unittest.TestCase):
+    def test_same_input_gives_the_same_result_and_input_is_not_changed(self):
+        events = parse_events(FAULT_CASE)
+        copy_before = [dict(e) for e in events]
+        first_result = compute_kpis(events, 20)
+        second_result = compute_kpis(events, 20)
+        self.assertEqual(first_result, second_result)
+        self.assertEqual(events, copy_before)
 
 if __name__ == "__main__":
     unittest.main()

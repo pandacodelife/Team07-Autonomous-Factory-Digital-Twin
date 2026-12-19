@@ -56,3 +56,12 @@
 - Next step: Remove the expected-failure markers when Raed fixes the validator and runtime, then work on A6 (connecting my KPI calculator to the app) and the remaining A2 leftovers.
 - Files / commit: members/Alaa_Nassief/tests/test_runtime_rejections.py (fe58d46, 2490094)
 
+## 2026-12-19 — A2 job and worker summaries, bad-data handling
+
+- Date / task ID: 2026-12-19, A2
+- Work and research: I added a job summary (arrival, finish, cycle time, waiting time, status) and a worker summary (busy minutes, utilization, review flag strictly above 85%, one operator per machine) to the KPI calculator. I decided how it handles odd data: events in an impossible order (start without queue entry, finish without start, fault end without fault start) raise a clear ValueError, and events after the end of the shift are ignored. I also added a repeatability test.
+- Results / evidence: New tests use the hand-calculated queue-and-fault case (J1 cycle 14, J2 cycle 18 and waiting 8; M2 utilization 60%, not flagged) and check the 85% boundary (17 of 20 minutes = 85.0%, not flagged; 18 of 20 = 90%, flagged). The suite runs 51 tests: OK, with 5 expected failures (the known validator and runtime problems). The cross-check against Raed's simulation still passes.
+- Problems: Nothing failed. The calculator is still separate from the app; connecting it is A6.
+- Next step: A6: compare my calculator against the engine's numbers for all three scenarios, then connect it to the app with Raed.
+- Files / commit: members/Alaa_Nassief/src/kpis.py and tests/test_kpis.py (0c9b5b4, d0f4499, and the repeatability test)
+

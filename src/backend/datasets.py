@@ -178,9 +178,10 @@ def run_bottling_experiment(raw_dir: Path, out_dir: Path) -> dict[str, Any]:
         return {"dataset_id": "beverage_bottling", "status": "MISSING_RAW_FILE", "path": str(xlsx_path)}
 
     sha = _sha256_file(xlsx_path)
-    xl = pd.ExcelFile(xlsx_path)
-    daily = xl.parse("daily_operation_summary")
-    hourly = xl.parse("hourly_operation_breakdown")
+    with pd.ExcelFile(xlsx_path) as xl:
+        sheets = list(xl.sheet_names)
+        daily = pd.read_excel(xl, sheet_name="daily_operation_summary")
+        hourly = pd.read_excel(xl, sheet_name="hourly_operation_breakdown")
 
     # Preserve zero production as valid downtime (not missing data)
     total_monitored_h = float(hourly["monitored_time_h"].fillna(0).sum())
@@ -215,7 +216,7 @@ def run_bottling_experiment(raw_dir: Path, out_dir: Path) -> dict[str, Any]:
         "license": "CC BY 4.0",
         "provenance": "Real 2022-2023 beverage bottling line; beverage units preserved (NOT Team07 motor/assembly counts).",
         "file_sha256": sha,
-        "sheets": xl.sheet_names,
+        "sheets": sheets,
         "daily_rows": int(len(daily)),
         "hourly_rows": int(len(hourly)),
         "summary_metrics": {

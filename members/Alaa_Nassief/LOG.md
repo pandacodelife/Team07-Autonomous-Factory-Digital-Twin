@@ -65,3 +65,11 @@
 - Next step: A6: compare my calculator against the engine's numbers for all three scenarios, then connect it to the app with Raed.
 - Files / commit: members/Alaa_Nassief/src/kpis.py and tests/test_kpis.py (0c9b5b4, d0f4499, and the repeatability test)
 
+## 2026-12-19 — A6 integration work that does not need Raed
+
+- Date / task ID: 2026-12-19, A6
+- Work and research: I tested that my KPI calculator, fed with Raed's simulation events, gives the same numbers as the reference engine the dashboard shows (normal, high demand, machine fault). I added a stable, JSON-ready function kpi_report(events, horizon_min, run_id) in src/kpi_interface.py with a fixed layout and schema version. While doing this I found that a machine that only had a fault was missing from the results, and fixed it. I also tested that every command record in the audit table names its run and the state version it was checked against.
+- Results / evidence: The numbers match in all three scenarios (orders, completed, throughput, waiting time, WIP, M1 and M2 utilization, M2 downtime). The suite runs 58 tests: OK, with 5 expected failures (known validator and runtime problems). I did not change any teammate files.
+- Problems: One pasted test was nested in the wrong class and was not run; I noticed that 55 tests ran instead of 56, found it and fixed it.
+- Next step: Wait for Raed to say whether he will call kpi_report from his API, then check that the dashboard values match. Remove the expected-failure markers when his fixes are in.
+- Files / commit: members/Alaa_Nassief/src/kpi_interface.py, src/kpis.py, tests/test_kpis.py, tests/test_kpi_interface.py, tests/test_runtime_traceability.py (ba7afa1, dd33f19)

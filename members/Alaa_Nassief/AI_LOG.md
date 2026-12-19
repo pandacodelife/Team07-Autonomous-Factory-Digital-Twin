@@ -65,3 +65,11 @@
 - What I did myself: I reviewed the suggestions, added the changes to kpis.py and the tests, ran the full test suite, and committed and pushed my work. I also calculated the expected values for the queue-and-fault test case by hand.
 - Verification / evidence: All 51 tests passed, including the cross-check against Raed's simulation. The earlier KPI results remained unchanged.
 - Still open: No new issues are mentioned here.
+
+## 2026-12-19 — Claude (AI assistant), A6
+
+- Task: A6, working on the parts that did not depend on Raed's changes.
+- AI assistance: I used Claude during the work to discuss some implementation details and review parts of the code.
+- My work: I worked on the KPI comparison, kpi_report, the fault-only fix, and the traceability tests. I ran the tests, noticed that one test was missing from the count, found the misplaced test, corrected its indentation, and committed and pushed my changes.
+- Verification / evidence: All three scenarios matched the expected results. The new tests passed, and the older tests still passed, including the cross-check with Raed's simulation.
+- Still open: It is not yet clear whether Raed will use kpi_report. I have not changed the dashboard itself.

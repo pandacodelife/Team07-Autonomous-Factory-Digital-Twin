@@ -68,7 +68,7 @@
 
 ### A6 — Analytics and control integration
 
-- [ ] **Status:** Open
+- [ ] **Status:** In progress. My KPI calculator matches the dashboard reference numbers for all three scenarios (tests/test_kpis.py). A stable JSON-ready function exists (src/kpi_interface.py), and command records are traceable to run and state (tests/test_runtime_traceability.py). Waiting for Raed to call kpi_report from the API so the dashboard uses one KPI implementation.
 - **Required skills:** Python modules; JSON interfaces; API contracts; integration testing; debugging.
 - **Work:** Expose stable KPI and decision results to Raed; ensure dashboard uses one validator and one KPI implementation.
 - **Deliverable:** Integrated analytics/decision interfaces and regression tests.

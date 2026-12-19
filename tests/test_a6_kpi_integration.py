@@ -29,11 +29,16 @@ def test_a6_matches_reference(scenario, elapsed):
 
 
 def test_fault_pause_resume_and_zero_window():
-    reference = run_reference_scenario('machine_fault')
+    reference = run_reference_scenario('machine_fault', fault_start_min=125, fault_end_min=185)
     events = reference_events(reference)
     assert any(e['event_type'] == 'operation_paused' for e in events)
     assert any(e['event_type'] == 'operation_resumed' for e in events)
     assert reference_kpi_report(reference, 0, 'RUN-ZERO') is None
+    for elapsed in (125, 150, 185, 480):
+        report = reference_kpi_report(reference, elapsed, 'RUN-PREEMPT')
+        plant = evaluate_plant_snapshot_at_time(reference, elapsed)
+        assert report['machines']['M2']['downtime_min'] == plant['m2_downtime_min']
+        assert report['summary']['completed'] == plant['completed']
 
 
 def test_api_report_matches_state_and_isolates_live_mode(tmp_path):

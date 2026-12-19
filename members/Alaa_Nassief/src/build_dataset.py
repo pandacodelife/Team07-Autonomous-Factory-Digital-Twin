@@ -204,11 +204,11 @@ validation_cases = [
     V("VAL-09", "runtime", "rejected command is recorded in the audit table", "recorded as not accepted", "tests/test_runtime_rejections.py::test_rejected_command_is_recorded_in_the_audit_table", "passing"),
     V("VAL-10", "runtime", "rejected and accepted commands name their run and state version", "run id and state version stored", "tests/test_runtime_traceability.py", "passing"),
     V("VAL-11", "runtime", "bad speed values (fast, 0, -3)", "rejected and state unchanged", "tests/test_runtime_rejections.py::test_bad_speed_is_rejected_not_crashed", "passing"),
-    V("KP-01", "command_validator", "audit chain after more than 500 commands", "chain still valid", "tests/test_validator_known_issues.py::test_audit_chain_stays_valid_after_more_than_500_commands", "known problem, reported to Raed"),
-    V("KP-02", "command_validator", "non-numeric expected state version", "rejected, not a crash", "tests/test_validator_known_issues.py::test_non_numeric_state_version_is_rejected_not_crashed", "known problem, reported to Raed"),
-    V("KP-03", "command_validator", "non-numeric issue time", "rejected, not a crash", "tests/test_validator_known_issues.py::test_non_numeric_issue_time_is_rejected_not_crashed", "known problem, reported to Raed"),
-    V("KP-04", "runtime", "simulation clock after a manual M2 fault", "clock stops", "tests/test_runtime_rejections.py::test_clock_stops_while_manual_fault_is_active", "known problem, reported to Raed"),
-    V("KP-05", "runtime", "step command with non-numeric minutes", "rejected, not a crash", "tests/test_runtime_rejections.py::test_non_numeric_step_minutes_is_rejected_not_crashed", "known problem, reported to Raed"),
+    V("KP-01", "command_validator", "audit chain after more than 500 commands", "chain still valid", "tests/test_validator_known_issues.py::test_audit_chain_stays_valid_after_more_than_500_commands", "fixed by Raed, test now passes"),
+    V("KP-02", "command_validator", "non-numeric expected state version", "rejected, not a crash", "tests/test_validator_known_issues.py::test_non_numeric_state_version_is_rejected_not_crashed", "fixed by Raed, test now passes"),
+    V("KP-03", "command_validator", "non-numeric issue time", "rejected, not a crash", "tests/test_validator_known_issues.py::test_non_numeric_issue_time_is_rejected_not_crashed", "fixed by Raed, test now passes"),
+    V("KP-04", "runtime", "simulation clock after a manual M2 fault", "clock stops", "tests/test_runtime_rejections.py::test_clock_stops_while_manual_fault_is_active", "fixed by Raed, test now passes"),
+    V("KP-05", "runtime", "step command with non-numeric minutes", "rejected, not a crash", "tests/test_runtime_rejections.py::test_non_numeric_step_minutes_is_rejected_not_crashed", "fixed by Raed, test now passes"),
 ]
 
 dataset = {"owner": "Alaa Nassief", "status": "analytics_results", "time_unit": "minute",

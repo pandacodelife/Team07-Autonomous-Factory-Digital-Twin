@@ -18,7 +18,6 @@ def ask(validator, command_id, **changes):
 
 
 class KnownIssueTests(unittest.TestCase):
-    @unittest.expectedFailure
     def test_audit_chain_stays_valid_after_more_than_500_commands(self):
         # The validator keeps only the last 500 entries, then verify_chain()
         # wrongly reports tampering because it restarts from "GENESIS".
@@ -27,13 +26,11 @@ class KnownIssueTests(unittest.TestCase):
             ask(validator, f"c{number}")
         self.assertTrue(validator.verify_chain()["valid"])
 
-    @unittest.expectedFailure
     def test_non_numeric_state_version_is_rejected_not_crashed(self):
         # Today int("abc") raises ValueError instead of returning a rejected decision.
         decision = ask(CommandValidator(), "c1", expected_state_version="abc")
         self.assertFalse(decision.accepted)
 
-    @unittest.expectedFailure
     def test_non_numeric_issue_time_is_rejected_not_crashed(self):
         decision = ask(CommandValidator(), "c1", issued_at_epoch="abc")
         self.assertFalse(decision.accepted)

@@ -76,7 +76,6 @@ class RejectedCommandTests(unittest.TestCase):
         self.freeze_clock()
 
     # Known problem: the clock loop ignores the manual M2 fault, so sim time keeps moving.
-    @unittest.expectedFailure
     def test_clock_stops_while_manual_fault_is_active(self):
         self.addCleanup(self.freeze_clock)
         self.send("resume")
@@ -87,7 +86,6 @@ class RejectedCommandTests(unittest.TestCase):
         self.assertEqual(self.manager.sim_min, before)
 
     # Known problem: a non-numeric "minutes" crashes runtime.py (ValueError) instead of a rejection.
-    @unittest.expectedFailure
     def test_non_numeric_step_minutes_is_rejected_not_crashed(self):
         before = self.snapshot()
         try:

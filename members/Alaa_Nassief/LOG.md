@@ -89,3 +89,8 @@
 - Wrote tests/test_dataset.py (5 tests). It recalculates the stored KPI results from the stored events.
 - Build command: $env:PYTHONPATH = 'src;members/Alaa_Nassief/src;members/Raed_Shabana/src' then .\.venv\Scripts\python.exe members/Alaa_Nassief/src/build_dataset.py
 - Result: 73 tests, OK, 5 expected failures (the known problems reported to Raed).
+
+## 2026-12-20 - Raed's fixes checked
+- Pulled Raed's fixes (commit 4dc99ef). The 5 known problems (3 validator, 2 runtime) are fixed: their tests now pass, so I removed the 5 expectedFailure markers.
+- Dataset validation cases KP-01 to KP-05 now say "fixed by Raed, test now passes".
+- Result: 73 tests, OK, no expected failures.

@@ -56,8 +56,8 @@ def run_paired_policy_comparison(
 ) -> dict[str, Any]:
     """R3 paired policy comparison across >= 10 shared seeds: FIFO (reactive) vs SPT_PM (SPT + Preventive Maintenance)."""
     seed_list = list(seeds) if seeds is not None else list(range(101, 111))  # 10 shared seeds
-    if len(seed_list) < 10:
-        raise ValueError("R3 requires at least 10 shared seeds per policy.")
+    if len(seed_list) < 10 or len(set(seed_list)) != len(seed_list):
+        raise ValueError("R3 requires at least 10 distinct shared seeds per policy.")
 
     fifo_runs = [run_stochastic_policy_trial("FIFO", s, horizon_min, arrival_interval_min) for s in seed_list]
     spt_runs = [run_stochastic_policy_trial("SPT_PM", s, horizon_min, arrival_interval_min) for s in seed_list]

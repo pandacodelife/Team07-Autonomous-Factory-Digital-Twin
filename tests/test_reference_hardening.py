@@ -21,3 +21,9 @@ def test_reference_rejects_invalid_or_unbounded_parameters(kwargs):
 def test_stochastic_trial_rejects_invalid_parameters(policy, horizon, interval):
     with pytest.raises(ValueError):
         run_stochastic_policy_trial(policy, 42, horizon, interval)
+
+
+def test_r3_rejects_duplicate_seed_pseudoreplication():
+    from backend.analytics import run_paired_policy_comparison
+    with pytest.raises(ValueError, match='distinct'):
+        run_paired_policy_comparison(seeds=[42] * 10)

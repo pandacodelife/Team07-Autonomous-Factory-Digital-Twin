@@ -260,6 +260,23 @@ class CommandValidator:
                 current_state_version, expected_state_version, mode, params,
             )
 
+        # Native command dispatch/acknowledgement has not been commissioned.
+        # Do not report reference-side changes as successful native execution.
+        if mode == "OIP_LIVE" and act != "set_mode":
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "OIP_READ_ONLY",
+                "Native OIP commands are disabled pending verified dispatch and acknowledgement; use native controls.",
+                current_state_version, expected_state_version, mode, params,
+            )
+        if mode == "DATASET_EXPERIMENT" and act != "set_mode":
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "DATASET_READ_ONLY",
+                "Dataset experiments are offline research; switch to REFERENCE for simulation controls.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
         # Parameter sanity checks
         if act == "step":
             minutes = params.get("minutes", 1.0)

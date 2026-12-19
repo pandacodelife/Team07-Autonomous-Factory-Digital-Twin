@@ -280,5 +280,28 @@ class RepeatabilityTests(unittest.TestCase):
         self.assertEqual(first_result, second_result)
         self.assertEqual(events, copy_before)
 
+class DashboardNumbersMatchTests(unittest.TestCase):
+    """A6: my calculator, fed with Raed's simulation events, must give the same numbers
+    as the reference engine that the dashboard shows, for all three scenarios."""
+
+    def test_all_three_scenarios(self):
+        from factory.scenarios import SCENARIOS
+        from factory.simulation import run_simulation
+        from backend.reference_engine import run_reference_scenario
+
+        for name in ("normal", "high_demand", "machine_fault"):
+            with self.subTest(scenario=name):
+                mine = compute_kpis(run_simulation(SCENARIOS[name])["events"], 480)
+                shown = run_reference_scenario(name)["kpis"]
+                self.assertEqual(mine["orders"], shown["orders"])
+                self.assertEqual(mine["completed"], shown["completed"])
+                self.assertEqual(mine["unfinished"], shown["unfinished"])
+                self.assertAlmostEqual(mine["throughput_per_hour"], shown["throughput_per_hour"], delta=0.001)
+                self.assertAlmostEqual(mine["mean_wait_min"], shown["mean_waiting_min"], delta=0.01)
+                self.assertAlmostEqual(mine["mean_wip"], shown["mean_wip"], delta=0.01)
+                self.assertAlmostEqual(mine["utilization_percent"]["M1"], shown["m1_utilization_pct"], delta=0.01)
+                self.assertAlmostEqual(mine["utilization_percent"]["M2"], shown["m2_utilization_pct"], delta=0.01)
+                self.assertAlmostEqual(mine["downtime_min"].get("M2", 0), shown["m2_downtime_min"], delta=0.01)
+                
 if __name__ == "__main__":
     unittest.main()

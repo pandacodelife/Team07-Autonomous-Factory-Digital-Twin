@@ -85,6 +85,14 @@ def create_app(runtime: RuntimeManager | None = None) -> FastAPI:
     def get_state() -> dict[str, Any]:
         return rt.get_state()
 
+    @app.get("/api/kpi/report")
+    def get_kpi_report() -> dict[str, Any]:
+        state = rt.get_state()
+        report = state.get("kpi_report")
+        return {"run_id": state["run_id"], "mode": state["mode"],
+                "source": state.get("kpi_report_source"), "available": report is not None,
+                "report": report}
+
     @app.get("/api/scenarios")
     def list_scenarios() -> dict[str, Any]:
         return {"scenarios": SCENARIOS}

@@ -57,8 +57,11 @@ def schedule(jobs, policy, unavailable=None):
             m1_free = min(j["arrival"] for j in pending)
             continue
         job = min(ready, key=key)
-        pending.remove(job)
         start = earliest_start(unavailable.get("M1", []), m1_free, job["m1"])
+        if start > m1_free:                 # blocked by an unavailable period:
+            m1_free = start                 # choose again when M1 can really start
+            continue
+        pending.remove(job)
         end = start + job["m1"]
         operations.append({"job": job["id"], "machine": "M1", "start": start, "end": end})
         order.append((job["id"], end))
@@ -73,10 +76,26 @@ def schedule(jobs, policy, unavailable=None):
 
 
 def check_feasible(operations, jobs, unavailable=None):
-    """Return a list of rule violations. An empty list means the schedule is feasible."""
+    """Return a list of rule violations. An empty list means the schedule is feasible.
+
+    Bad input (unknown job, missing field, end before start) is reported as a violation,
+    it does not crash.
+    """
     unavailable = unavailable or {}
     problems = []
     by_id = {j["id"]: j for j in jobs}
+    for o in operations:
+        missing = [f for f in ("job", "machine", "start", "end") if f not in o]
+        if missing:
+            problems.append(f"operation {o} is missing {', '.join(missing)}")
+        elif o["job"] not in by_id:
+            problems.append(f"{o['job']} on {o['machine']} is not one of the jobs")
+        elif o["machine"] not in ("M1", "M2"):
+            problems.append(f"{o['job']} is on an unknown machine {o['machine']}")
+        elif o["end"] < o["start"]:
+            problems.append(f"{o['job']} on {o['machine']} ends before it starts")
+    if problems:
+        return problems
     for machine in ("M1", "M2"):
         ops = sorted((o for o in operations if o["machine"] == machine), key=lambda o: o["start"])
         for first, second in zip(ops, ops[1:]):
@@ -89,8 +108,11 @@ def check_feasible(operations, jobs, unavailable=None):
                     f"{o['job']} on {o['machine']} runs during the unavailable period {w_start}-{w_end}"
                 )
     for job in jobs:
-        m1 = next(o for o in operations if o["job"] == job["id"] and o["machine"] == "M1")
-        m2 = next(o for o in operations if o["job"] == job["id"] and o["machine"] == "M2")
+        m1 = next((o for o in operations if o["job"] == job["id"] and o["machine"] == "M1"), None)
+        m2 = next((o for o in operations if o["job"] == job["id"] and o["machine"] == "M2"), None)
+        if m1 is None or m2 is None:
+            problems.append(f"{job['id']} is missing its M1 or M2 operation")
+            continue
         if m1["start"] < job["arrival"]:
             problems.append(f"{job['id']} starts before it arrives")
         if m2["start"] < m1["end"]:
@@ -106,6 +128,8 @@ def completion_times(operations):
 
 def mean_completion(operations):
     times = completion_times(operations)
+    if not times:
+        return None  # nothing was scheduled, so there is no mean
     return sum(times.values()) / len(times)
 
 
@@ -120,4 +144,6 @@ def maintenance_cost(jobs, policy, machine, start, duration, unavailable=None):
     """Extra mean completion time (minutes) that one planned maintenance window causes."""
     base = mean_completion(schedule(jobs, policy, unavailable))
     with_it = mean_completion(schedule(jobs, policy, with_maintenance(unavailable, machine, start, duration)))
+    if base is None or with_it is None:
+        return None
     return with_it - base

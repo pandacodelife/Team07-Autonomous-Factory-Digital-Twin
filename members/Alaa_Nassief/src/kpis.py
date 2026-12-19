@@ -26,6 +26,8 @@ def compute_kpis(events, horizon_min):
     for e in sorted(events, key=lambda e: (e["time_min"], e.get("sequence", 0))):
         t, kind = e["time_min"], e["event_type"]
         job, machine = e["job_id"], e["resource_id"]
+        if t < 0:
+            raise ValueError(f"{kind} has a negative time ({t})")
         if t > horizon_min:
             continue  # the shift is over: later events are not part of this run
         if kind == "job_arrived":
@@ -60,6 +62,9 @@ def compute_kpis(events, horizon_min):
     for machine in downtime:
         busy.setdefault(machine, 0)  # a machine that only had a fault still gets a row
         
+    for job, finish in completed.items():
+        if job in arrived and finish < arrived[job]:
+            raise ValueError(f"{job} completed at minute {finish} before it arrived at minute {arrived[job]}")
     done = [job for job in completed if job in arrived]
     wip_minutes = sum(completed.get(job, horizon_min) - start for job, start in arrived.items())
     utilization = {m: v * 100 / horizon_min for m, v in busy.items()}

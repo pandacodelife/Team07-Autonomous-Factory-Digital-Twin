@@ -94,3 +94,9 @@
 - Pulled Raed's fixes (commit 4dc99ef). The 5 known problems (3 validator, 2 runtime) are fixed: their tests now pass, so I removed the 5 expectedFailure markers.
 - Dataset validation cases KP-01 to KP-05 now say "fixed by Raed, test now passes".
 - Result: 73 tests, OK, no expected failures.
+
+## 2026-12-20 - Edge cases from Raed's review
+- Checked each of Raed's 5 points against the code first. All 5 were real bugs (the old-imports point did not show up in my tests).
+- kpis.py: a completion before the arrival, or a negative time, now raises ValueError (before: negative cycle time and WIP, and utilization of 300 percent).
+- policies.py: SPT chooses the job again when M1 maintenance ends; mean_completion of an empty schedule gives None; check_feasible reports bad input as messages instead of crashing.
+- Added tests/test_edge_cases.py (11 tests). Checked 3000 random job sets: FIFO and all non-M1-maintenance schedules are unchanged, and every schedule passes check_feasible.

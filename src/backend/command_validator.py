@@ -149,6 +149,12 @@ class CommandValidator:
         tgt = str(target or "").strip().upper()
         act = str(action or "").strip().lower()
 
+        invalid_version = expected_state_version is not None and (
+            type(expected_state_version) is not int or expected_state_version < 0
+        )
+        if invalid_version:
+            expected_state_version = None
+
         if not cid or len(cid) > 64:
             return self._record(
                 cid or "MISSING", tgt, act, False, "INVALID_COMMAND_ID",
@@ -187,6 +193,14 @@ class CommandValidator:
                 current_state_version, expected_state_version, mode, params,
             )
 
+        if invalid_version:
+            self._seen_ids.add(cid)
+            return self._record(
+                cid, tgt, act, False, "INVALID_STATE_VERSION",
+                "Expected state version must be a non-negative integer.",
+                current_state_version, expected_state_version, mode, params,
+            )
+
         if issued_at_epoch is not None:
             try:
                 if isinstance(issued_at_epoch, bool):
@@ -210,7 +224,7 @@ class CommandValidator:
                     current_state_version, expected_state_version, mode, params,
                 )
 
-        if expected_state_version is not None and int(expected_state_version) < int(current_state_version):
+        if expected_state_version is not None and expected_state_version < current_state_version:
             self._seen_ids.add(cid)
             return self._record(
                 cid, tgt, act, False, "STALE_STATE_VERSION",

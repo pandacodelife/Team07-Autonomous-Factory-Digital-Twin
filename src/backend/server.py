@@ -28,8 +28,9 @@ class CommandRequest(BaseModel):
     command_id: str | None = Field(default=None, max_length=64)
     target: str = Field(default="SIMULATION", max_length=32)
     action: str = Field(max_length=48)
-    expected_state_version: int | None = None
-    issued_at_epoch: float | None = None
+    # Let the command gate reject and audit malformed values as well.
+    expected_state_version: Any = None
+    issued_at_epoch: Any = None
     params: dict[str, Any] = Field(default_factory=dict)
 
 

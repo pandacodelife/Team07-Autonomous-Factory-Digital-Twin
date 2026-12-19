@@ -290,6 +290,13 @@ class CommandValidator:
                 current_state_version, expected_state_version, mode, params,
             )
 
+        # Only M2 has a modeled manual fault. SIMULATION is its legacy alias.
+        if act in {"inject_fault", "clear_fault"} and tgt not in {"M2", "SIMULATION"}:
+            self._seen_ids.add(cid)
+            return self._record(cid, tgt, act, False, "UNSUPPORTED_FAULT_TARGET",
+                "Manual faults are supported only for M2.",
+                current_state_version, expected_state_version, mode, params)
+
         # Parameter sanity checks: reject before the runtime mutates state.
         if act == "set_scenario":
             sid = params.get("scenario_id", "normal")

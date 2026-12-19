@@ -61,3 +61,10 @@ def test_bad_configuration_rejected_before_state_mutation(tmp_path, action, para
             assert result['state'][field] == before[field]
     finally:
         rt.shutdown()
+
+
+@pytest.mark.parametrize('target', ['M1', 'AGV1', 'BUF1', 'QC1'])
+def test_fault_target_does_not_silently_change_m2(target):
+    v = CommandValidator()
+    assert validate(v, target=target, action='inject_fault').reason_code == 'UNSUPPORTED_FAULT_TARGET'
+    assert validate(v, command_id='clear', target=target, action='clear_fault').reason_code == 'UNSUPPORTED_FAULT_TARGET'

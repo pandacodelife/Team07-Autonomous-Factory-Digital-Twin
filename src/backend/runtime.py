@@ -351,6 +351,24 @@ class RuntimeManager:
 
             return {"decision": dec_dict, "executed": True, "state": self.get_state()}
 
+    def get_history(self, limit: int = 120) -> dict[str, Any]:
+        with self._lock:
+            return {"run_id": self.run_id, "history": self.db.get_history(self.run_id, limit)}
+
+    def get_events(self, limit: int = 50) -> dict[str, Any]:
+        with self._lock:
+            return {"run_id": self.run_id, "events": self.db.get_events(self.run_id, limit)}
+
+    def get_command_history(self, limit: int = 50) -> dict[str, Any]:
+        with self._lock:
+            return {"chain": self.validator.verify_chain(), "commands": self.validator.history(limit)}
+
+    def get_export_snapshot(self) -> dict[str, Any]:
+        with self._lock:
+            return {"current_state": self.get_state(),
+                    "command_audit": self.validator.history(100),
+                    "events": self.db.get_events(self.run_id, 100)}
+
     def get_datasets(self, refresh: bool = False) -> dict[str, Any]:
         with self._lock:
             if self._dataset_cache is None or refresh:

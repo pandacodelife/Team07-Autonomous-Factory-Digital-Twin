@@ -120,18 +120,15 @@ def create_app(runtime: RuntimeManager | None = None) -> FastAPI:
 
     @app.get("/api/commands/history")
     def command_history(limit: int = Query(50, ge=1, le=200)) -> dict[str, Any]:
-        return {
-            "chain": rt.validator.verify_chain(),
-            "commands": rt.validator.history(limit=limit),
-        }
+        return rt.get_command_history(limit)
 
     @app.get("/api/history")
     def history(limit: int = Query(120, ge=1, le=1000)) -> dict[str, Any]:
-        return {"run_id": rt.run_id, "history": rt.db.get_history(rt.run_id, limit=limit)}
+        return rt.get_history(limit)
 
     @app.get("/api/events")
     def events(limit: int = Query(50, ge=1, le=500)) -> dict[str, Any]:
-        return {"run_id": rt.run_id, "events": rt.db.get_events(rt.run_id, limit=limit)}
+        return rt.get_events(limit)
 
     @app.get("/api/analytics/reference")
     def analytics_reference(seed: int = Query(42)) -> dict[str, Any]:
@@ -179,7 +176,7 @@ def create_app(runtime: RuntimeManager | None = None) -> FastAPI:
             "cpu_count": os.cpu_count(),
             "disk_free_gb": round(disk.free / (1024**3), 2),
             "database": rt.db.stats(),
-            "audit_chain": rt.validator.verify_chain(),
+            "audit_chain": rt.get_command_history(0)["chain"],
             "oip_live_link": rt.live_link.status(),
             "physical_control_paths": 0,
             "bind_scope": f"{API_HOST}:{API_PORT} (loopback only)",
@@ -190,11 +187,9 @@ def create_app(runtime: RuntimeManager | None = None) -> FastAPI:
         payload = {
             "exported_utc": datetime.now(timezone.utc).isoformat(),
             "version": __version__,
-            "current_state": rt.get_state(),
+            **rt.get_export_snapshot(),
             "academic_verification": rt.get_academic_summary(),
             "datasets": rt.get_datasets(),
-            "command_audit": rt.validator.history(limit=100),
-            "events": rt.db.get_events(rt.run_id, limit=100),
         }
         return JSONResponse(
             content=payload,

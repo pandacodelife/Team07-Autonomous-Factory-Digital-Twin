@@ -122,3 +122,16 @@ def test_manual_step_completion_is_persisted_and_restart_has_new_run(tmp_path):
         assert rt.db.get_history(rt.run_id) == []
     finally:
         rt.shutdown()
+
+
+def test_export_snapshot_is_run_scoped(tmp_path):
+    rt = RuntimeManager(RuntimeDatabase(tmp_path / 'export-snapshot.db'))
+    try:
+        rt.execute_command(action='reset')
+        payload = rt.get_export_snapshot()
+        run_id = payload['current_state']['run_id']
+        assert all(event['run_id'] == run_id for event in payload['events'])
+        assert rt.get_history()['run_id'] == rt.get_events()['run_id'] == run_id
+        assert rt.get_command_history()['chain']['valid']
+    finally:
+        rt.shutdown()

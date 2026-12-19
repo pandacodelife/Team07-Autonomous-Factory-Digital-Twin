@@ -70,7 +70,7 @@ class RuntimeManager:
                 now = time.monotonic()
                 dt = min(0.5, max(0.0, now - self._last_wall_tick))
                 self._last_wall_tick = now
-                if self.mode == "REFERENCE" and self.sim_state == "RUNNING":
+                if self.mode == "REFERENCE" and self.sim_state == "RUNNING" and not self._manual_m2_fault:
                     horizon = float(self._ref_result["horizon_min"])
                     # Advance sim_min: speed=1.0 -> 0.5 sim min/sec (30x real-time for observable cycles)
                     delta_min = dt * self.speed * 0.5
@@ -300,6 +300,7 @@ class RuntimeManager:
                 self._log_event("FAULT_INJECTED", "M2", "CRITICAL", "Manual virtual fault injected on M2 Assembly.")
             elif act == "clear_fault":
                 self._manual_m2_fault = False
+                self._last_wall_tick = time.monotonic()
                 self.state_version += 1
                 self._log_event("FAULT_CLEARED", "M2", "INFO", "Manual virtual fault cleared on M2 Assembly.")
             elif act == "ack_alarm":

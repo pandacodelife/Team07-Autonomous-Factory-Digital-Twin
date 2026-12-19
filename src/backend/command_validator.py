@@ -242,8 +242,8 @@ class CommandValidator:
 
         # Fault-state interlock: block start/resume/set_speed on a faulted target or when system is FAULTED
         target_state = equipment_states.get(tgt, "")
-        is_faulted = (target_state == "FAULTED") or (tgt == "SIMULATION" and sim_state == "FAULTED")
-        if is_faulted and act in {"start", "resume", "set_speed"}:
+        is_faulted = (target_state == "FAULTED") or (sim_state == "FAULTED")
+        if is_faulted and act in {"start", "resume", "set_speed", "step"}:
             self._seen_ids.add(cid)
             return self._record(
                 cid, tgt, act, False, "FAULT_STATE_INTERLOCK",

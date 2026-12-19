@@ -221,6 +221,7 @@ class RuntimeManager:
                 "seed": self.seed,
                 "sim_state": effective_state,
                 "clock_running": self.sim_state == "RUNNING" and not self._manual_m2_fault,
+                "manual_m2_fault": self._manual_m2_fault,
                 "state_version": self.state_version,
                 "wall_utc": wall_utc,
                 "sim_min": plant["sim_min"],
@@ -272,6 +273,9 @@ class RuntimeManager:
                 oip_connected=oip_status["connected"],
                 issued_at_epoch=issued_at_epoch,
                 params=params,
+                active_alarm_ids={alarm["id"] for alarm in plant["alarms"]} |
+                    ({"ALM-M2-MANUAL-FAULT"} if self._manual_m2_fault else set()),
+                manual_fault_active=self._manual_m2_fault,
             )
             dec_dict = decision.to_dict()
             self.db.record_command(self.run_id, dec_dict)
@@ -335,6 +339,7 @@ class RuntimeManager:
                     self.state_version += 1
                     self._log_event("MODE_CHANGED", target, "INFO", f"Operating mode switched to {new_mode}.")
             elif act == "inject_fault":
+                self._acknowledged_alarms.discard("ALM-M2-MANUAL-FAULT")
                 self._manual_m2_fault = True
                 self.state_version += 1
                 self._log_event("FAULT_INJECTED", "M2", "CRITICAL", "Manual virtual fault injected on M2 Assembly.")

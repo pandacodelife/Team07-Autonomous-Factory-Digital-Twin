@@ -94,3 +94,20 @@ def test_http_malformed_parameter_objects_and_blank_ids_are_audited(tmp_path):
             assert response.status_code == 200
             assert response.json()['decision']['reason_code'] == code
             assert rt.db.get_commands(1)[0]['reason_code'] == code
+
+
+def test_alarm_acknowledgement_requires_active_alarm_and_manual_fault_identity(tmp_path):
+    from backend.runtime import RuntimeManager
+    from backend.database import RuntimeDatabase
+    rt = RuntimeManager(RuntimeDatabase(tmp_path / 'alarm.db'))
+    try:
+        rt.execute_command(action='pause')
+        assert rt.execute_command(action='clear_fault')['decision']['reason_code'] == 'NO_MANUAL_FAULT'
+        assert rt.execute_command(action='ack_alarm', params={'alarm_id': 'fake'})['decision']['reason_code'] == 'UNKNOWN_ALARM'
+        assert rt.execute_command(action='inject_fault')['state']['manual_m2_fault']
+        assert rt.execute_command(action='ack_alarm', params={'alarm_id': 'ALM-M2-MANUAL-FAULT'})['executed']
+        rt.execute_command(action='clear_fault')
+        result = rt.execute_command(action='inject_fault')['state']
+        assert not next(a for a in result['plant']['alarms'] if a['id'] == 'ALM-M2-MANUAL-FAULT')['acknowledged']
+    finally:
+        rt.shutdown()

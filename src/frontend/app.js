@@ -236,7 +236,7 @@
     cons.textContent = plant.conservation_ok ? 'CONSERVATION OK' : 'CONSERVATION MISMATCH';
     cons.className = 'badge ' + (plant.conservation_ok ? 'ok' : 'err');
 
-    const m2Fault = plant.equipment?.M2?.state === 'FAULTED';
+    const m2Fault = state.manual_m2_fault === true;
     $('btnFault').textContent = m2Fault ? 'Clear M2 Fault' : 'Inject M2 Fault';
 
     const listHtml = Object.values(plant.equipment || {}).map((eq) => `
@@ -501,7 +501,7 @@
   $('scenarioSelect').addEventListener('change', (e) => sendCmd('set_scenario', 'SIMULATION', { scenario_id: e.target.value }));
   $('modeSelect').addEventListener('change', (e) => sendCmd('set_mode', 'SIMULATION', { mode: e.target.value }));
   $('btnFault').addEventListener('click', () => {
-    const isFaulted = state?.plant?.equipment?.M2?.state === 'FAULTED';
+    const isFaulted = state?.manual_m2_fault === true;
     sendCmd(isFaulted ? 'clear_fault' : 'inject_fault', 'M2');
   });
 

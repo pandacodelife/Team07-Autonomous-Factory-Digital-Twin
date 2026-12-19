@@ -153,6 +153,8 @@ class CommandValidator:
         oip_connected: bool = False,
         issued_at_epoch: float | None = None,
         params: dict[str, Any] | None = None,
+        active_alarm_ids: set[str] | None = None,
+        manual_fault_active: bool | None = None,
     ) -> CommandDecision:
         invalid_params = params is not None and not isinstance(params, dict)
         params = {"invalid_params": True} if invalid_params else dict(params or {})
@@ -313,6 +315,19 @@ class CommandValidator:
             return self._record(cid, tgt, act, False, "UNSUPPORTED_FAULT_TARGET",
                 "Manual faults are supported only for M2.",
                 current_state_version, expected_state_version, mode, params)
+
+        if act == "clear_fault" and manual_fault_active is False:
+            self._seen_ids.add(cid)
+            return self._record(cid, tgt, act, False, "NO_MANUAL_FAULT",
+                "No manually injected M2 fault is active; scheduled faults recover at their configured time.",
+                current_state_version, expected_state_version, mode, params)
+        if act == "ack_alarm":
+            alarm_id = params.get("alarm_id")
+            if not isinstance(alarm_id, str) or not alarm_id or (active_alarm_ids is not None and alarm_id not in active_alarm_ids):
+                self._seen_ids.add(cid)
+                return self._record(cid, tgt, act, False, "UNKNOWN_ALARM",
+                    "Alarm acknowledgement requires an active alarm ID.",
+                    current_state_version, expected_state_version, mode, params)
 
         # Parameter sanity checks: reject before the runtime mutates state.
         if act == "set_scenario":

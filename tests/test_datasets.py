@@ -39,3 +39,21 @@ def test_all_three_public_datasets_integrated(tmp_path, monkeypatch):
     assert wrk["total_valid_cycles"] > 500
     assert len(wrk["workstation_summary"]) == 8
     assert (data.parent / wrk["processed_file"]).is_file()
+
+
+def test_runtime_dataset_refresh_preserves_versioned_outputs(tmp_path, monkeypatch):
+    from backend import datasets
+    from backend.database import RuntimeDatabase
+    from backend.runtime import RuntimeManager
+    data = tmp_path / 'data'
+    shutil.copytree(DATA_DIR / 'raw', data / 'raw')
+    monkeypatch.setattr(datasets, 'DATA_DIR', data)
+    runtime = RuntimeManager(RuntimeDatabase(data / 'live' / 'runtime.db'))
+    try:
+        result = runtime.get_datasets(refresh=True)
+        assert result['datasets']['ai4i_2020']['rows'] == 10000
+        assert not (data / 'processed').exists()
+        assert not (data / 'experiments').exists()
+        assert (data / 'live' / 'dataset_cache' / 'experiments' / 'all_dataset_experiments.json').is_file()
+    finally:
+        runtime.shutdown()

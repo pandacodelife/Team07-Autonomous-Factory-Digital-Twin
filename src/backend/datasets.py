@@ -45,7 +45,7 @@ def _parse_hmmss_to_min(val: Any) -> float | None:
         return None
 
 
-def run_ai4i_experiment(raw_dir: Path, out_dir: Path, seed: int = 42) -> dict[str, Any]:
+def run_ai4i_experiment(raw_dir: Path, out_dir: Path, seed: int = 42, *, output_root: Path | None = None) -> dict[str, Any]:
     """Profile AI4I 2020 and evaluate a leak-free logistic regression baseline on 80/20 holdout."""
     csv_path = raw_dir / "ai4i_2020" / "ai4i2020.csv"
     if not csv_path.is_file():
@@ -70,7 +70,7 @@ def run_ai4i_experiment(raw_dir: Path, out_dir: Path, seed: int = 42) -> dict[st
         "machine_failure": df["Machine failure"],
         "provenance": "UCI AI4I 2020 (Matzka, 2020, CC BY 4.0) - synthetic maintenance benchmark",
     })
-    proc_path = DATA_DIR / "processed" / "ai4i_2020_normalized.csv"
+    proc_path = (output_root or DATA_DIR) / "processed" / "ai4i_2020_normalized.csv"
     proc_path.parent.mkdir(parents=True, exist_ok=True)
     norm_df.to_csv(proc_path, index=False)
 
@@ -165,13 +165,13 @@ def run_ai4i_experiment(raw_dir: Path, out_dir: Path, seed: int = 42) -> dict[st
             "pr_auc": round(pr_auc, 4),
             "confusion_matrix": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
         },
-        "processed_file": str(proc_path.relative_to(DATA_DIR.parent)),
+        "processed_file": str(proc_path.relative_to(DATA_DIR.parent)) if proc_path.is_relative_to(DATA_DIR.parent) else str(proc_path),
     }
     (out_dir / "ai4i_2020_experiment.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
 
 
-def run_bottling_experiment(raw_dir: Path, out_dir: Path) -> dict[str, Any]:
+def run_bottling_experiment(raw_dir: Path, out_dir: Path, *, output_root: Path | None = None) -> dict[str, Any]:
     """Profile Beverage Bottling Line production and downtime dataset preserving native beverage units."""
     xlsx_path = raw_dir / "beverage_bottling" / "production_raw.xlsx"
     if not xlsx_path.is_file():
@@ -205,7 +205,7 @@ def run_bottling_experiment(raw_dir: Path, out_dir: Path) -> dict[str, Any]:
         "efficiency": daily["efficiency"].round(4),
         "provenance": "Zenodo 18146866 (David, Monson, Soares Junior, 2026, CC BY 4.0) - real beverage line",
     })
-    proc_path = DATA_DIR / "processed" / "beverage_bottling_daily_normalized.csv"
+    proc_path = (output_root or DATA_DIR) / "processed" / "beverage_bottling_daily_normalized.csv"
     proc_path.parent.mkdir(parents=True, exist_ok=True)
     norm_daily.to_csv(proc_path, index=False)
 
@@ -228,13 +228,13 @@ def run_bottling_experiment(raw_dir: Path, out_dir: Path) -> dict[str, Any]:
             "mean_daily_gallons_per_hour": round(float(daily["gallons_per_hour"].mean()), 2),
             "total_bottles_produced": int(daily["production_units"].sum()),
         },
-        "processed_file": str(proc_path.relative_to(DATA_DIR.parent)),
+        "processed_file": str(proc_path.relative_to(DATA_DIR.parent)) if proc_path.is_relative_to(DATA_DIR.parent) else str(proc_path),
     }
     (out_dir / "beverage_bottling_experiment.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
 
 
-def run_workers_experiment(raw_dir: Path, out_dir: Path) -> dict[str, Any]:
+def run_workers_experiment(raw_dir: Path, out_dir: Path, *, output_root: Path | None = None) -> dict[str, Any]:
     """Parse semicolon-delimited H.MM.SS assembly worker durations (CW1-4, MW1-4) and evaluate R6 >85% sensitivity."""
     wrk_dir = raw_dir / "workers_assembly"
     csv_files = sorted(wrk_dir.glob("*.csv"))
@@ -304,7 +304,7 @@ def run_workers_experiment(raw_dir: Path, out_dir: Path) -> dict[str, Any]:
                 "shift_240_task_review_flag": r6_eval["review_flag"],
             })
 
-    proc_path = DATA_DIR / "processed" / "workers_assembly_normalized.csv"
+    proc_path = (output_root or DATA_DIR) / "processed" / "workers_assembly_normalized.csv"
     proc_path.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(records).to_csv(proc_path, index=False)
 
@@ -318,20 +318,20 @@ def run_workers_experiment(raw_dir: Path, out_dir: Path) -> dict[str, Any]:
         "total_valid_cycles": len(records),
         "file_sha256": file_hashes,
         "workstation_summary": station_stats,
-        "processed_file": str(proc_path.relative_to(DATA_DIR.parent)),
+        "processed_file": str(proc_path.relative_to(DATA_DIR.parent)) if proc_path.is_relative_to(DATA_DIR.parent) else str(proc_path),
     }
     (out_dir / "workers_assembly_experiment.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
 
 
-def run_all_dataset_experiments() -> dict[str, Any]:
+def run_all_dataset_experiments(*, output_root: Path | None = None) -> dict[str, Any]:
     raw_dir = DATA_DIR / "raw"
-    out_dir = DATA_DIR / "experiments"
+    out_dir = (output_root or DATA_DIR) / "experiments"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    ai4i = run_ai4i_experiment(raw_dir, out_dir)
-    bottling = run_bottling_experiment(raw_dir, out_dir)
-    workers = run_workers_experiment(raw_dir, out_dir)
+    ai4i = run_ai4i_experiment(raw_dir, out_dir, output_root=output_root)
+    bottling = run_bottling_experiment(raw_dir, out_dir, output_root=output_root)
+    workers = run_workers_experiment(raw_dir, out_dir, output_root=output_root)
 
     summary = {
         "mode": "DATASET_EXPERIMENT",

@@ -51,6 +51,7 @@ class RuntimeManager:
         self._manual_m2_fault: bool = False
         self._acknowledged_alarms: set[str] = set()
         self._dataset_cache: dict[str, Any] | None = None
+        self._dataset_lock = threading.Lock()
 
         self._ref_result: dict[str, Any] = run_reference_scenario(self.scenario_id, seed=self.seed)
         self._kpi_events = reference_events(self._ref_result)
@@ -370,9 +371,10 @@ class RuntimeManager:
                     "events": self.db.get_events(self.run_id, 100)}
 
     def get_datasets(self, refresh: bool = False) -> dict[str, Any]:
-        with self._lock:
+        with self._dataset_lock:
             if self._dataset_cache is None or refresh:
-                self._dataset_cache = run_all_dataset_experiments()
+                # Live API refreshes must not overwrite committed research artifacts.
+                self._dataset_cache = run_all_dataset_experiments(output_root=self.db.db_path.parent / "dataset_cache")
             return self._dataset_cache
 
     def get_academic_summary(self) -> dict[str, Any]:

@@ -167,3 +167,22 @@ def test_no_telemetry_or_changed_program_never_reports_fresh():
     client.disconnect()
     client._apply_stream_message({'type': 'values', 'values': {'SimTimeMin': 99}})
     assert not client.status()['connected']
+
+
+def test_stale_permission_and_unconfirmed_writes_fail_closed(monkeypatch):
+    client = OipLiveLinkClient()
+    client._connected = True
+    client._program_id = 'program'
+    client._variables = [{'name': 'SimTimeMin'}]
+    client._permissions = ['read', 'write', 'control']
+    client._apply_stream_message({'values': {'SimTimeMin': 10}})
+    monkeypatch.setattr(client, '_request', lambda *args, **kwargs: {'ok': False})
+    assert not client.write_tags({'Cmd_Start': True})['ok']
+    assert not client.send_control('run')['ok']
+    monkeypatch.setattr(client, '_request', lambda *args, **kwargs: {'ok': True, 'refused': ['Cmd_Start']})
+    assert not client.write_tags({'Cmd_Start': True})['ok']
+    client._permissions = ['read']
+    assert not client.send_control('run')['ok']
+    client._permissions = ['read', 'write', 'control']
+    client._last_telemetry_epoch -= 60
+    assert not client.write_tags({'Cmd_Start': True})['ok']

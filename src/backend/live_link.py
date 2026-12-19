@@ -92,7 +92,7 @@ class OipLiveLinkClient:
         return h
 
     def _request(self, method: str, path: str, payload: dict[str, Any] | None = None, timeout: float = 2.5) -> dict[str, Any]:
-        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        data = json.dumps(payload, allow_nan=False).encode("utf-8") if payload is not None else None
         req = urllib.request.Request(self.base_url + path, data=data, method=method, headers=self._headers())
         with self._opener.open(req, timeout=timeout) as resp:
             raw = resp.read().decode("utf-8")
@@ -229,33 +229,42 @@ class OipLiveLinkClient:
             self._last_error = "Disconnected"
 
     def write_tags(self, writes: dict[str, Any]) -> dict[str, Any]:
-        with self._lock:
-            if not self._connected:
-                return {"ok": False, "error": "OIP Live Link not connected"}
-            disallowed = [k for k in writes if k not in ALLOWED_WRITE_TAGS]
-            if disallowed:
-                return {"ok": False, "error": f"Disallowed write tags: {disallowed}"}
-            payload = {"program_id": self._program_id, "values": writes}
-        try:
-            resp = self._request("POST", "/v1/write", payload=payload, timeout=2.5)
-            return {"ok": True, "response": resp}
-        except Exception as exc:
-            return {"ok": False, "error": str(exc)}
+        with self._session_lock:
+            with self._lock:
+                if not self.status()["connected"] or "write" not in self._permissions:
+                    return {"ok": False, "error": "Fresh OIP telemetry and write permission required"}
+                disallowed = [k for k in writes if k not in ALLOWED_WRITE_TAGS]
+                if not writes or disallowed:
+                    return {"ok": False, "error": f"Empty or disallowed write tags: {disallowed}"}
+                payload = {"program_id": self._program_id, "values": writes}
+            try:
+                resp = self._request("POST", "/v1/write", payload=payload, timeout=2.5)
+                # A successful HTTP response is not proof of an accepted write.
+                confirmed = isinstance(resp, dict) and resp.get("ok") is True and not resp.get("refused") and not resp.get("rejected")
+                return {"ok": confirmed, "response": resp,
+                        **({} if confirmed else {"error": "OIP did not confirm all requested writes"})}
+            except Exception as exc:
+                return {"ok": False, "error": str(exc)}
 
     def send_control(self, command: str, speed: float | None = None) -> dict[str, Any]:
-        with self._lock:
-            if not self._connected:
-                return {"ok": False, "error": "OIP Live Link not connected"}
-        if command not in {"run", "pause", "resume", "stop", "speed"}:
-            return {"ok": False, "error": f"Unsupported OIP control command '{command}'"}
-        payload: dict[str, Any] = {"command": command}
-        if speed is not None:
-            payload["speed"] = float(speed)
-        try:
-            resp = self._request("POST", "/v1/control", payload=payload, timeout=2.5)
-            return {"ok": True, "response": resp}
-        except Exception as exc:
-            return {"ok": False, "error": str(exc)}
+        with self._session_lock:
+            with self._lock:
+                if not self.status()["connected"] or "control" not in self._permissions:
+                    return {"ok": False, "error": "Fresh OIP telemetry and control permission required"}
+            if command not in {"run", "pause", "resume", "stop", "speed"}:
+                return {"ok": False, "error": f"Unsupported OIP control command '{command}'"}
+            if command == "speed" and (type(speed) not in (int, float) or not 0.25 <= speed <= 60.0):
+                return {"ok": False, "error": "Invalid virtual speed"}
+            payload: dict[str, Any] = {"command": command}
+            if command == "speed":
+                payload["speed"] = float(speed)
+            try:
+                resp = self._request("POST", "/v1/control", payload=payload, timeout=2.5)
+                confirmed = isinstance(resp, dict) and resp.get("ok") is True
+                return {"ok": confirmed, "response": resp,
+                        **({} if confirmed else {"error": "OIP did not confirm control request"})}
+            except Exception as exc:
+                return {"ok": False, "error": str(exc)}
 
     def status(self) -> dict[str, Any]:
         with self._lock:

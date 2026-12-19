@@ -206,11 +206,13 @@
     const summary = report?.summary;
     const referenceMode = state.mode !== 'OIP_LIVE';
     $('kpiCompleted').textContent = String(summary?.completed ?? plant.completed ?? 'N/A');
-    $('kpiOrdersSub').textContent = `of ${plant.orders_total_shift} shift orders (${summary?.orders ?? plant.orders_released} released)`;
+    $('kpiOrdersSub').textContent = plant.orders_total_shift == null
+      ? 'Shift order count unavailable'
+      : `of ${plant.orders_total_shift} shift orders (${summary?.orders ?? plant.orders_released ?? 'N/A'} released)`;
     $('kpiThroughput').textContent = fmt(referenceMode ? summary?.throughput_per_hour : plant.throughput_per_hour, 3);
-    $('kpiWip').textContent = String(plant.wip_current);
+    $('kpiWip').textContent = String(plant.wip_current ?? 'N/A');
     $('kpiWipSub').textContent = `Mean WIP: ${fmt(referenceMode ? summary?.mean_wip : plant.mean_wip, 2)}`;
-    $('kpiBacklog').textContent = String(plant.fifo_backlog);
+    $('kpiBacklog').textContent = String(plant.fifo_backlog ?? 'N/A');
     $('kpiWait').textContent = fmt(referenceMode ? summary?.mean_wait_min : plant.mean_waiting_min, 2);
     $('kpiDowntime').textContent = fmt(referenceMode ? (report ? report.machines.M2?.downtime_min ?? 0 : null) : plant.m2_downtime_min, 2);
 

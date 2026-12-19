@@ -248,8 +248,8 @@ class RuntimeManager:
         params: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         with self._lock:
-            cid = command_id or f"CMD-{uuid.uuid4().hex[:10].upper()}"
-            params = dict(params or {})
+            cid = f"CMD-{uuid.uuid4().hex[:10].upper()}" if command_id is None else command_id
+            params = {} if params is None else params
             oip_status = self.live_link.status()
             plant = evaluate_plant_snapshot_at_time(self._ref_result, self.sim_min)
             eq_states = {k: v["state"] for k, v in plant["equipment"].items()}

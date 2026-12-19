@@ -154,7 +154,8 @@ class CommandValidator:
         issued_at_epoch: float | None = None,
         params: dict[str, Any] | None = None,
     ) -> CommandDecision:
-        params = dict(params or {})
+        invalid_params = params is not None and not isinstance(params, dict)
+        params = {"invalid_params": True} if invalid_params else dict(params or {})
         cid = str(command_id or "").strip()
         tgt = str(target or "").strip().upper()
         act = str(action or "").strip().lower()
@@ -178,6 +179,12 @@ class CommandValidator:
                 f"Duplicate command_id '{cid}' rejected to prevent replay.",
                 current_state_version, expected_state_version, mode, params,
             )
+
+        if invalid_params:
+            self._seen_ids.add(cid)
+            return self._record(cid, tgt, act, False, "INVALID_PARAMS",
+                "Command parameters must be a JSON object.",
+                current_state_version, expected_state_version, mode, params)
 
         if act in FORBIDDEN_PHYSICAL_ACTIONS or params.get("physical_actuation") is True:
             self._seen_ids.add(cid)

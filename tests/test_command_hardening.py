@@ -79,3 +79,18 @@ def test_nonfinite_parameters_reject_without_breaking_json_response():
     other = validate(v, command_id='other', params={'nested': [float('inf')]})
     assert other.reason_code == 'INVALID_PARAMS'
     assert v.verify_chain()['valid']
+
+
+def test_http_malformed_parameter_objects_and_blank_ids_are_audited(tmp_path):
+    from fastapi.testclient import TestClient
+    from backend.runtime import RuntimeManager
+    from backend.database import RuntimeDatabase
+    from backend.server import create_app
+    rt = RuntimeManager(RuntimeDatabase(tmp_path / 'malformed.db'))
+    with TestClient(create_app(rt)) as client:
+        for body, code in [({'action': 'pause', 'params': ['bad']}, 'INVALID_PARAMS'),
+                           ({'action': 'pause', 'command_id': ''}, 'INVALID_COMMAND_ID')]:
+            response = client.post('/api/commands', json=body)
+            assert response.status_code == 200
+            assert response.json()['decision']['reason_code'] == code
+            assert rt.db.get_commands(1)[0]['reason_code'] == code

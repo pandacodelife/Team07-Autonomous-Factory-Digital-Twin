@@ -31,7 +31,7 @@ class CommandRequest(BaseModel):
     # Let the command gate reject and audit malformed values as well.
     expected_state_version: Any = None
     issued_at_epoch: Any = None
-    params: dict[str, Any] = Field(default_factory=dict)
+    params: Any = Field(default_factory=dict)
 
 
 class OipConnectRequest(BaseModel):

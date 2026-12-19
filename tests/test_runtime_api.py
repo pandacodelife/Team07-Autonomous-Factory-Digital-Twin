@@ -72,7 +72,7 @@ def test_state_machine_and_command_validation(tmp_path: Path):
         assert r7["state"]["sim_state"] == "READY"
 
 
-def test_exports_csv_and_json(tmp_path: Path):
+def test_exports_csv_and_json(tmp_path: Path, isolate_dataset_outputs):
     with _make_client(tmp_path) as client:
         csv_resp = client.get("/api/export/report.csv")
         assert csv_resp.status_code == 200

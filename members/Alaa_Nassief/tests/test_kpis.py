@@ -234,6 +234,44 @@ class SummaryTests(unittest.TestCase):
 
         self.assertFalse(worker(17)["review_required"])  # exactly 85.0%: not flagged
         self.assertTrue(worker(18)["review_required"])   # 90%: flagged
-        
+
+
+class BadDataTests(unittest.TestCase):
+    """Impossible event orders give a clear ValueError; events after the shift are ignored."""
+
+    def test_start_without_queue_entry_is_a_clear_error(self):
+        events = parse_events("""\
+0 job_arrived J1
+0 operation_started J1 M1""")
+        with self.assertRaises(ValueError):
+            compute_kpis(events, 10)
+
+    def test_finish_without_start_is_a_clear_error(self):
+        events = parse_events("""\
+0 job_arrived J1
+5 operation_finished J1 M1""")
+        with self.assertRaises(ValueError):
+            compute_kpis(events, 10)
+
+    def test_fault_end_without_fault_start_is_a_clear_error(self):
+        events = parse_events("5 fault_ended - M2")
+        with self.assertRaises(ValueError):
+            compute_kpis(events, 10)
+
+    def test_events_after_the_end_of_the_shift_are_ignored(self):
+        events = parse_events("""\
+0 job_arrived J1
+0 queue_entered J1 M1
+0 operation_started J1 M1
+8 operation_finished J1 M1
+8 job_completed J1""")
+        k = compute_kpis(events, 5)  # the shift ends at minute 5, the job would finish at 8
+        self.assertEqual((k["completed"], k["unfinished"]), (0, 1))
+        self.assertEqual(k["busy_min"], {"M1": 5})
+        self.assertAlmostEqual(k["utilization_percent"]["M1"], 100.0)
+        self.assertAlmostEqual(k["mean_wip"], 1.0)
+
+
+
 if __name__ == "__main__":
     unittest.main()

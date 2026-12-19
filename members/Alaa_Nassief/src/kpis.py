@@ -1,6 +1,7 @@
 """Independent KPI calculator: reads a list of simulation events, returns the KPIs.
 
 Every formula follows the KPI cards in notes_A1.md. Times are in minutes.
+Events after the end of the shift are ignored. Events in an impossible order raise ValueError.
 """
 
 WORKER_REVIEW_THRESHOLD_PERCENT = 85.0  # review flag when utilization is strictly above this
@@ -25,6 +26,8 @@ def compute_kpis(events, horizon_min):
     for e in sorted(events, key=lambda e: (e["time_min"], e.get("sequence", 0))):
         t, kind = e["time_min"], e["event_type"]
         job, machine = e["job_id"], e["resource_id"]
+        if t > horizon_min:
+            continue  # the shift is over: later events are not part of this run
         if kind == "job_arrived":
             arrived[job] = t
         elif kind == "job_completed":
@@ -32,15 +35,21 @@ def compute_kpis(events, horizon_min):
         elif kind == "queue_entered":
             queued_at[(job, machine)] = t
         elif kind == "operation_started":
+            if (job, machine) not in queued_at:
+                raise ValueError(f"{job} started on {machine} at minute {t} without entering its queue")
             wait_by_job[job] = wait_by_job.get(job, 0) + t - queued_at[(job, machine)]
             busy_since[machine] = t
         elif kind in ("operation_finished", "operation_paused"):
+            if machine not in busy_since:
+                raise ValueError(f"{kind} on {machine} at minute {t} but no operation was running")
             busy[machine] = busy.get(machine, 0) + t - busy_since.pop(machine)
         elif kind == "operation_resumed":
             busy_since[machine] = t
         elif kind == "fault_started":
             fault_since[machine] = t
         elif kind == "fault_ended":
+            if machine not in fault_since:
+                raise ValueError(f"fault_ended on {machine} at minute {t} but no fault was active")
             downtime[machine] = downtime.get(machine, 0) + t - fault_since.pop(machine)
 
     # Anything still open at the end of the shift counts until the end.

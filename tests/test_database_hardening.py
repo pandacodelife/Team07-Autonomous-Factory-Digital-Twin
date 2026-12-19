@@ -1,0 +1,39 @@
+"""Persistent audit history and database lifecycle checks."""
+import json
+import sqlite3
+
+from backend.database import RuntimeDatabase
+from backend.runtime import RuntimeManager
+
+
+def test_duplicate_attempt_is_persisted_as_separate_rejection(tmp_path):
+    rt = RuntimeManager(RuntimeDatabase(tmp_path / 'audit.db'))
+    try:
+        assert rt.execute_command(command_id='same', action='pause')['executed']
+        retry = rt.execute_command(command_id='same', action='pause')
+        assert retry['decision']['reason_code'] == 'DUPLICATE_COMMAND'
+        rows = rt.db.get_commands()
+        assert len(rows) == 2
+        assert [row['accepted'] for row in rows] == [0, 1]
+        assert json.loads(rows[0]['decision_json']) == retry['decision']
+    finally:
+        rt.shutdown()
+
+
+def test_old_audit_schema_migrates_without_losing_history(tmp_path):
+    path = tmp_path / 'legacy.db'
+    with sqlite3.connect(path) as c:
+        c.execute('''CREATE TABLE command_audit (id INTEGER PRIMARY KEY AUTOINCREMENT,
+            command_id TEXT UNIQUE NOT NULL, run_id TEXT NOT NULL, recorded_utc TEXT NOT NULL,
+            target TEXT NOT NULL, action TEXT NOT NULL, accepted INTEGER NOT NULL,
+            reason_code TEXT NOT NULL, reason TEXT NOT NULL, state_version INTEGER NOT NULL,
+            entry_hash TEXT NOT NULL)''')
+        c.execute("INSERT INTO command_audit VALUES (1,'old','run','time','SIMULATION','pause',1,'ACCEPTED','ok',1,'hash')")
+    c.close()
+    db = RuntimeDatabase(path)
+    try:
+        assert db.get_commands()[0]['command_id'] == 'old'
+        assert db.get_commands()[0]['decision_json'] is None
+        assert db.stats()['commands'] == 1
+    finally:
+        db.close()

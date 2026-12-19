@@ -64,7 +64,7 @@ class RuntimeDatabase:
                 );
                 CREATE TABLE IF NOT EXISTS command_audit (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    command_id TEXT UNIQUE NOT NULL,
+                    command_id TEXT NOT NULL,
                     run_id TEXT NOT NULL,
                     recorded_utc TEXT NOT NULL,
                     target TEXT NOT NULL,
@@ -73,12 +73,31 @@ class RuntimeDatabase:
                     reason_code TEXT NOT NULL,
                     reason TEXT NOT NULL,
                     state_version INTEGER NOT NULL,
-                    entry_hash TEXT NOT NULL
+                    entry_hash TEXT NOT NULL,
+                    decision_json TEXT
                 );
                 CREATE INDEX IF NOT EXISTS idx_snapshots_run ON kpi_snapshots(run_id, id DESC);
                 CREATE INDEX IF NOT EXISTS idx_events_run ON events(run_id, id DESC);
                 """
             )
+
+            # Upgrade older databases without losing historical audit decisions.
+            columns = {row[1] for row in self._conn.execute("PRAGMA table_info(command_audit)")}
+            if "decision_json" not in columns:
+                self._conn.execute("BEGIN IMMEDIATE")
+                self._conn.execute("ALTER TABLE command_audit RENAME TO command_audit_legacy")
+                self._conn.execute("""CREATE TABLE command_audit (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, command_id TEXT NOT NULL,
+                    run_id TEXT NOT NULL, recorded_utc TEXT NOT NULL, target TEXT NOT NULL,
+                    action TEXT NOT NULL, accepted INTEGER NOT NULL, reason_code TEXT NOT NULL,
+                    reason TEXT NOT NULL, state_version INTEGER NOT NULL, entry_hash TEXT NOT NULL,
+                    decision_json TEXT)""")
+                self._conn.execute("""INSERT INTO command_audit
+                    (id, command_id, run_id, recorded_utc, target, action, accepted, reason_code, reason, state_version, entry_hash)
+                    SELECT id, command_id, run_id, recorded_utc, target, action, accepted, reason_code, reason, state_version, entry_hash
+                    FROM command_audit_legacy""")
+                self._conn.execute("DROP TABLE command_audit_legacy")
+            self._conn.execute("CREATE INDEX IF NOT EXISTS idx_command_id ON command_audit(command_id)")
 
     def create_run(self, run_id: str, mode: str, scenario_id: str, seed: int, config: dict[str, Any]) -> None:
         now = datetime.now(timezone.utc).isoformat()
@@ -153,9 +172,9 @@ class RuntimeDatabase:
         with self._lock, self._conn:
             self._conn.execute(
                 """
-                INSERT OR IGNORE INTO command_audit
-                (command_id, run_id, recorded_utc, target, action, accepted, reason_code, reason, state_version, entry_hash)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO command_audit
+                (command_id, run_id, recorded_utc, target, action, accepted, reason_code, reason, state_version, entry_hash, decision_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     decision["command_id"],
@@ -168,6 +187,7 @@ class RuntimeDatabase:
                     decision["reason"],
                     int(decision["state_version_at_check"]),
                     decision["entry_hash"],
+                    json.dumps(decision, allow_nan=False, sort_keys=True),
                 ),
             )
 

@@ -294,6 +294,12 @@ class CommandValidator:
                 current_state_version, expected_state_version, mode, params,
             )
 
+        if sim_state == "COMPLETED" and act in {"step", "pause", "stop", "inject_fault"}:
+            self._seen_ids.add(cid)
+            return self._record(cid, tgt, act, False, "SHIFT_COMPLETED",
+                "Start or reset a new run before modifying the completed shift.",
+                current_state_version, expected_state_version, mode, params)
+
         # Only M2 has a modeled manual fault. SIMULATION is its legacy alias.
         if act in {"inject_fault", "clear_fault"} and tgt not in {"M2", "SIMULATION"}:
             self._seen_ids.add(cid)

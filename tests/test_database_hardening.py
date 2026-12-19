@@ -103,3 +103,22 @@ def test_reset_and_scenario_change_close_previous_runs_and_reset_sequence(tmp_pa
         assert rt.db.get_events(third)[0]['seq'] == 1
     finally:
         rt.shutdown()
+
+
+def test_manual_step_completion_is_persisted_and_restart_has_new_run(tmp_path):
+    rt = RuntimeManager(RuntimeDatabase(tmp_path / 'completion.db'))
+    try:
+        rt.execute_command(action='pause')
+        first = rt.run_id
+        for _ in range(8):
+            assert rt.execute_command(action='step', params={'minutes': 60})['executed']
+        assert rt.sim_state == 'COMPLETED'
+        assert rt.db.get_run(first)['state'] == 'COMPLETED'
+        assert rt.db.get_run(first)['ended_utc']
+        assert not rt.execute_command(action='step')['executed']
+        assert rt.execute_command(action='start')['executed']
+        assert rt.run_id != first
+        assert rt.db.get_run(first)['state'] == 'COMPLETED'
+        assert rt.db.get_history(rt.run_id) == []
+    finally:
+        rt.shutdown()

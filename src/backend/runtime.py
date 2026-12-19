@@ -306,13 +306,18 @@ class RuntimeManager:
             elif act == "step":
                 step_min = float(params.get("minutes", 1.0))
                 horizon = float(self._ref_result["horizon_min"])
+                previous_min = self.sim_min
                 self.sim_min = min(horizon, self.sim_min + step_min)
-                if self.sim_min >= horizon - 1e-6:
-                    self.sim_state = "COMPLETED"
                 self.state_version += 1
+                if self.sim_min >= horizon - 1e-6:
+                    self.sim_min = horizon
+                    self.sim_state = "COMPLETED"
+                    self.db.update_run_state(self.run_id, "COMPLETED")
+                    self._log_event("SHIFT_COMPLETED", None, "INFO", f"Shift completed at {horizon:.0f} min.")
                 snap = evaluate_plant_snapshot_at_time(self._ref_result, self.sim_min)
                 self.db.record_snapshot(self.run_id, self.state_version, snap)
-                self._log_event("SIM_STEP", target, "INFO", f"Stepped +{step_min:.1f} min to {self.sim_min:.2f} min.")
+                self._last_snapshot_sim_min = self.sim_min
+                self._log_event("SIM_STEP", target, "INFO", f"Stepped +{self.sim_min - previous_min:.1f} min to {self.sim_min:.2f} min.")
             elif act == "set_speed":
                 self.speed = float(params["speed"])
                 self.state_version += 1

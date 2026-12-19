@@ -86,6 +86,14 @@ def run_reference_scenario(
     f_start = fault_start_min if fault_start_min is not None else cfg["fault_start_min"]
     f_end = fault_end_min if fault_end_min is not None else cfg["fault_end_min"]
 
+    if not all(math.isfinite(value) and value > 0 for value in (H, arr_int, m1_t, m2_t)):
+        raise ValueError("Shift horizon, arrival interval and processing times must be positive and finite")
+    if H / arr_int > 100_000:
+        raise ValueError("Reference run exceeds 100,000 arrivals; reduce horizon or increase interval")
+    if (f_start is None) != (f_end is None) or (f_start is not None and
+            (not math.isfinite(f_start) or not math.isfinite(f_end) or not 0 <= f_start < f_end)):
+        raise ValueError("Fault window requires finite non-negative start and later end")
+
     # Deterministic arrivals: t = 0, arr_int, 2*arr_int, ... strictly < H
     arrivals: list[float] = []
     t = 0.0
@@ -551,6 +559,12 @@ def run_stochastic_policy_trial(
     - SPT_PM: Shortest Processing Time ordering at M2 + scheduled short preventive maintenance (18 min)
       that reduces unplanned breakdown probability from 0.70 to 0.15 on the exact same job arrival stream.
     """
+    if policy not in {"FIFO", "SPT_PM"}:
+        raise ValueError(f"Unknown policy {policy!r}")
+    if not math.isfinite(horizon_min) or not 0 < horizon_min <= 200_000:
+        raise ValueError("Stochastic horizon must be finite and between 0 and 200,000 minutes")
+    if not math.isfinite(arrival_interval_min) or arrival_interval_min <= 0:
+        raise ValueError("Arrival interval must be positive and finite")
     rng = random.Random(seed)
     # Generate identical exogenous job stream for a given seed
     arrivals: list[tuple[float, float, float]] = []

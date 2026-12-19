@@ -34,7 +34,7 @@ class RuntimeManager:
     def __init__(self, db: RuntimeDatabase | None = None) -> None:
         self._lock = threading.RLock()
         self.db = db or RuntimeDatabase()
-        self.validator = CommandValidator(max_age_sec=30.0)
+        self.validator = CommandValidator(max_age_sec=30.0, seen_ids=self.db.known_command_ids())
         self.live_link = OipLiveLinkClient()
 
         self.mode: str = "REFERENCE"  # REFERENCE | OIP_LIVE | DATASET_EXPERIMENT

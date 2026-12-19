@@ -68,9 +68,9 @@ class CommandDecision:
 
 
 class CommandValidator:
-    def __init__(self, max_age_sec: float = 30.0) -> None:
+    def __init__(self, max_age_sec: float = 30.0, *, seen_ids: set[str] | None = None) -> None:
         self.max_age_sec = max_age_sec
-        self._seen_ids: set[str] = set()
+        self._seen_ids: set[str] = set(seen_ids or ())
         self._audit_head: str = "GENESIS"
         self._audit_anchor: str = "GENESIS"
         self._history: list[CommandDecision] = []

@@ -37,3 +37,20 @@ def test_old_audit_schema_migrates_without_losing_history(tmp_path):
         assert db.stats()['commands'] == 1
     finally:
         db.close()
+
+
+def test_command_replay_is_blocked_across_runtime_restart(tmp_path):
+    path = tmp_path / 'restart.db'
+    rt = RuntimeManager(RuntimeDatabase(path))
+    try:
+        assert rt.execute_command(command_id='persistent-id', action='pause')['executed']
+    finally:
+        rt.shutdown()
+    next_rt = RuntimeManager(RuntimeDatabase(path))
+    try:
+        result = next_rt.execute_command(command_id='persistent-id', action='pause')
+        assert not result['executed']
+        assert result['decision']['reason_code'] == 'DUPLICATE_COMMAND'
+        assert next_rt.db.stats()['commands'] == 2
+    finally:
+        next_rt.shutdown()

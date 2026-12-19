@@ -168,6 +168,10 @@ class RuntimeDatabase:
                 (run_id, seq, sim_min, now, event_type, equipment_id, severity, message, json.dumps(payload or {})),
             )
 
+    def known_command_ids(self) -> set[str]:
+        with self._lock:
+            return {row[0] for row in self._conn.execute("SELECT DISTINCT command_id FROM command_audit")}
+
     def record_command(self, run_id: str, decision: dict[str, Any]) -> None:
         with self._lock, self._conn:
             self._conn.execute(

@@ -24,6 +24,11 @@ import urllib.request
 from typing import Any
 from urllib.parse import urlparse
 
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
 from .config import OIP_LIVE_LINK_URL, OIP_TOKEN_ENV
 
 ALLOWED_WRITE_TAGS = {
@@ -38,8 +43,12 @@ ALLOWED_WRITE_TAGS = {
 
 def _assert_loopback(url: str) -> str:
     parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https") or parsed.hostname not in ("127.0.0.1", "localhost", "::1"):
-        raise ValueError(f"OIP Live Link URL must be loopback only; rejected '{url}'")
+    if (parsed.scheme not in ("http", "https") or parsed.hostname not in ("127.0.0.1", "localhost", "::1")
+            or parsed.username is not None or parsed.password is not None or parsed.path not in ("", "/")
+            or parsed.query or parsed.fragment):
+        raise ValueError("OIP Live Link URL must be a loopback origin without credentials, path, query or fragment")
+    if parsed.port is not None and not 1 <= parsed.port <= 65535:
+        raise ValueError("Invalid OIP Live Link port")
     return url.rstrip("/")
 
 
@@ -48,6 +57,7 @@ class OipLiveLinkClient:
         self.base_url = _assert_loopback(base_url)
         self.stale_after_sec = stale_after_sec
         self._lock = threading.RLock()
+        self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
         self._token: str = os.environ.get(OIP_TOKEN_ENV, "").strip()
         self._connected: bool = False
         self._program_id: str | None = None
@@ -78,7 +88,7 @@ class OipLiveLinkClient:
     def _request(self, method: str, path: str, payload: dict[str, Any] | None = None, timeout: float = 2.5) -> dict[str, Any]:
         data = json.dumps(payload).encode("utf-8") if payload is not None else None
         req = urllib.request.Request(self.base_url + path, data=data, method=method, headers=self._headers())
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with self._opener.open(req, timeout=timeout) as resp:
             raw = resp.read().decode("utf-8")
             return json.loads(raw) if raw.strip() else {}
 
@@ -123,7 +133,7 @@ class OipLiveLinkClient:
             headers["Accept"] = "text/event-stream"
             req = urllib.request.Request(self.base_url + "/v1/stream", data=payload, method="POST", headers=headers)
             try:
-                with urllib.request.urlopen(req, timeout=10.0) as resp:
+                with self._opener.open(req, timeout=10.0) as resp:
                     for raw_line in resp:
                         if self._stop_event.is_set():
                             break

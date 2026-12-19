@@ -119,3 +119,29 @@ def test_live_link_auth_stream_write_and_disconnect():
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+@pytest.mark.parametrize('url', ['http://user:secret@localhost:5190', 'http://localhost:5190/path',
+    'http://localhost:5190?token=secret', 'http://localhost:5190/#fragment', 'http://localhost:0'])
+def test_live_link_rejects_ambiguous_origins(url):
+    with pytest.raises(ValueError):
+        OipLiveLinkClient(base_url=url)
+
+
+def test_live_link_does_not_follow_redirects():
+    class Redirect(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(302)
+            self.send_header('Location', '/redirected')
+            self.end_headers()
+    srv = ThreadingHTTPServer(('127.0.0.1', 0), Redirect)
+    thread = threading.Thread(target=srv.serve_forever, daemon=True)
+    thread.start()
+    try:
+        client = OipLiveLinkClient(base_url=f'http://127.0.0.1:{srv.server_address[1]}')
+        status = client.connect()
+        assert not status['connected']
+        assert '302' in status['last_error']
+    finally:
+        srv.shutdown()
+        srv.server_close()

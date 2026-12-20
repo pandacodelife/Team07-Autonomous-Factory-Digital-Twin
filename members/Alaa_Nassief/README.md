@@ -58,7 +58,7 @@
 
 ### A5 — Virtual decision validation
 
-- [ ] **Status:** Nearly done. Tests for the team's validator and runtime are in tests/test_validator_basic.py and tests/test_runtime_rejections.py. Stale and physical commands are rejected and leave the runtime state unchanged, and rejections are recorded. 5 problems are documented as known (3 in the validator, 2 in the runtime) and reported to Raed; waiting for his fixes.
+- [x] **Status:** Done - validator and runtime rejection tests, audit-trail tests and traceability tests are in. The 5 problems I found (3 validator, 2 runtime) were fixed by Raed and their tests now pass as normal tests (no expected failures left).
 - **Required skills:** Finite-state models; version checks; boolean rules; error handling; unit testing.
 - **Work:** Validate allowed actions, state versions, fault state and resource limits; return reasons and record accepted/rejected decisions.
 - **Deliverable:** Simulator-only command validator and decision event records.
@@ -68,7 +68,7 @@
 
 ### A6 — Analytics and control integration
 
-- [ ] **Status:** In progress. My KPI calculator matches the dashboard reference numbers for all three scenarios (tests/test_kpis.py). A stable JSON-ready function exists (src/kpi_interface.py), and command records are traceable to run and state (tests/test_runtime_traceability.py). Waiting for Raed to call kpi_report from the API so the dashboard uses one KPI implementation.
+- [x] **Status:** Done - kpi_report JSON interface, traceability tests, and a test that my calculator gives the same numbers as the reference engine for all 3 scenarios. Raed connected kpi_report to the backend and dashboard; the shared tests (148) and mine (84) all pass.
 - **Required skills:** Python modules; JSON interfaces; API contracts; integration testing; debugging.
 - **Work:** Expose stable KPI and decision results to Raed; ensure dashboard uses one validator and one KPI implementation.
 - **Deliverable:** Integrated analytics/decision interfaces and regression tests.

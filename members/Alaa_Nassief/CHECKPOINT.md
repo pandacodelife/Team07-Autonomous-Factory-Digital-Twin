@@ -23,3 +23,7 @@
 - Blockers: Raed still needs to fix the five known problems and decide whether to connect kpi_report to the API. After that, I can remove the expected-failure markers and check the dashboard values again.
 - Next step: Finish src/dataset.json, wait for Raed's updates, and then possibly work on A7 (bottleneck detection with a baseline comparison).
 - Commit / handoff: Latest commit before this cleanup: 93fd32b on main.
+## 2026-12-20 - A1 to A6 finished
+- Raed fixed the 5 problems from my tests. I removed the expectedFailure markers and fixed his 5 edge cases in kpis.py and policies.py (11 new tests).
+- kpi_report is connected to the backend and dashboard. Shared tests: 148 passed. My tests: 84 passed.
+- A1 to A6 and the dataset are done. Left: A7 (bottleneck detection).

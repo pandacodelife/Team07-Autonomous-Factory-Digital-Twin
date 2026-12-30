@@ -17,11 +17,11 @@
 | Worker availability | 480 | 480 | 480 | Assumed |
 | W3 handling | 2 min per completed job | same | same | Assumed |
 
-**Resolved / still open**
+**Resolved items**
 - **QC time and reject rate: resolved inside the reference model.** QC and handling cost 2 min per completed job and are carried in W3's workload; QC is not a separate queueing server and no rejects occur (reject rate 0 %). Native OIP QC logic is outside the reference model.
 - **AGV travel times:** exist only in the native OIP line and are not specified in the report; they do not affect the reference results. Left empty.
-- **Shortened repair time of SPT + preventive: inferred as 40 min.** Table 39 shows SPT+PM downtime of 18 min in nine seeds (the preventive stop) and 58 min in seed 104 (= 18 + 40). This is an inference from the data, not a stated value.
-- **Processing-time distribution parameters (mean, SD, lower bound): still open.** Not in the report; take them from the simulation code (ask Alaa).
+- **Shortened repair time of SPT + preventive: 40 min**, confirmed in `src/backend/reference_engine.py` (`run_stochastic_policy_trial`). Table 39 agrees: 18 min of preventive stop in nine seeds, 58 min in seed 104 (= 18 + 40).
+- **Processing times in the stochastic experiment: resolved from the same code.** M1: normal(mean 4.0, SD 0.45), lower bound 2.5 min. M2: normal(mean 6.0, SD 0.95), lower bound 3.5 min (values below the bound are raised to it).
 
 ## 2. Capacity and bottleneck
 - M1 = 60/4 = **15 jobs/h**; M2 = 60/6 = **10 jobs/h**; line = min(15, 10) = **10 jobs/h** → **M2 is the bottleneck**.
@@ -52,7 +52,7 @@ Valid only while M2 is never starved after its first start (checked job-by-job i
 Review flag: > 85 % (a planning threshold only, not a fatigue limit).
 
 ## 5. Stochastic policy experiment inputs (see E5)
-Seeds 101–110 shared by both policies; interarrival exponential, minimum 2 min, mean parameter 5.5 min; processing times lower-bounded normal (**parameters not given - see section 1**); FIFO + reactive: 0.70 probability of a 60-min breakdown; SPT + preventive: 18-min preventive interval, breakdown probability 0.15, shorter repair (**40 min, inferred from Table 39**). None is estimated from a real plant.
+Seeds 101–110 shared by both policies; interarrival exponential, mean parameter 5.5 min, minimum 2 min; processing times as in section 1. Breakdown onset is uniform between 110 and 220 min. FIFO + reactive: 0.70 probability of a 60-min breakdown at the onset. SPT + preventive: 18-min preventive stop at [100, 118), and 0.15 probability of a 40-min breakdown starting 40 min after the onset. None of these values is estimated from a real plant.
 
 ## 6. Notes
 Reference completions (79/79/69) differ from native OIP dispatches (78/78/68) by one job per scenario because of transport, finite buffers and inspection. Keep both sets in `dataset.json`.

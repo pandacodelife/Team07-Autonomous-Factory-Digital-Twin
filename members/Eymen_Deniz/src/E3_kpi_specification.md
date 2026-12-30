@@ -59,8 +59,10 @@ Completed **8**, unfinished **4**. Throughput = 8×60/60 = **8.0 jobs/h**. Cycle
 
 All values are recomputed independently in `E4_E5_Validation.xlsx`.
 
-## 6. Open decisions
-1. Confirm V1 (÷ 480) as the flag basis and show V2 only as supplementary (they differ in the fault case: 86.7 % vs 99.0 %).
+## 6. Decisions and notes
+1. **Agreed (TEAM_LOG, 2026-12-15):** V1 (÷ 480) is the official worker-flag basis; V2 is shown only as supplementary (they differ in the fault case: 86.7 % vs 99.0 %).
 2. The native OIP model counts dispatches and uses finite buffers, so its numbers (78/78/68) are not comparable to the reference model without stating that.
+3. **Arrival rule:** the calculator also counts a job arriving exactly at the check time (matching the team engine). In a 480-min shift no job arrives at minute 480, so the results are the same as with arrival < H.
+4. **Checked in the team calculator (2026-12-30):** example B matches `kpis.py` (`members/Alaa_Nassief/tests/test_eymen_cases.py`).
 
 *AI assistance: drafted with Claude; all numbers hand-checked. Log in AI_LOG.md.*

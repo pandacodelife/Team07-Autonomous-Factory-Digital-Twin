@@ -5,6 +5,7 @@ Events after the end of the shift are ignored. Events in an impossible order rai
 """
 
 WORKER_REVIEW_THRESHOLD_PERCENT = 85.0  # review flag when utilization is strictly above this
+QC_MIN_PER_COMPLETED_JOB = 2.0  # E3: the QC and handling worker (W3) spends 2 min per completed job
 
 
 def _mean(values):
@@ -31,7 +32,7 @@ def compute_kpis(events, horizon_min):
         if t > horizon_min:
             continue  # the shift is over: later events are not part of this run
         if kind == "job_arrived":
-            arrived[job] = t
+            arrived[job] = t  # a job arriving exactly at the check time counts, like in the team engine
         elif kind == "job_completed":
             completed[job] = t
         elif kind == "queue_entered":
@@ -109,4 +110,11 @@ def compute_kpis(events, horizon_min):
         "downtime_min": downtime,
         "job_summary": job_summary,
         "worker_summary": worker_summary,
+        # W3 (QC and handling), defined in E3: 2 min per completed job, over the whole shift.
+        "qc_worker": {
+            "busy_min": len(done) * QC_MIN_PER_COMPLETED_JOB,
+            "utilization_percent": len(done) * QC_MIN_PER_COMPLETED_JOB * 100 / horizon_min,
+            "review_required": len(done) * QC_MIN_PER_COMPLETED_JOB * 100 / horizon_min
+            > WORKER_REVIEW_THRESHOLD_PERCENT,
+        },
     }

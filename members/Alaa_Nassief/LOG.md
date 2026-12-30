@@ -100,3 +100,9 @@
 - kpis.py: a completion before the arrival, or a negative time, now raises ValueError (before: negative cycle time and WIP, and utilization of 300 percent).
 - policies.py: SPT chooses the job again when M1 maintenance ends; mean_completion of an empty schedule gives None; check_feasible reports bad input as messages instead of crashing.
 - Added tests/test_edge_cases.py (11 tests). Checked 3000 random job sets: FIFO and all non-M1-maintenance schedules are unchanged, and every schedule passes check_feasible.
+
+## 2026-12-30 - W3 (QC worker) and Eymen's cases added to kpis.py tests
+- Ran Eymen's Case 2 and sensitivity cases through the calculator: all numbers match his workbook.
+- kpis.py: added qc_worker (W3, 2 min per completed job, E3): normal 32.92, high demand 32.92, fault 28.75 percent.
+- I first changed the arrival rule to E3's "arrival < H", but that broke 8 of Raed's shared dashboard tests: his engine counts a job arriving exactly at the check time as released. I put the old rule back. In a full 480-minute shift nothing arrives at minute 480, so both rules give the same numbers.
+- Added tests/test_eymen_cases.py (12 tests): Case 2, 4 sensitivity cases, W3 and the arrival boundary.

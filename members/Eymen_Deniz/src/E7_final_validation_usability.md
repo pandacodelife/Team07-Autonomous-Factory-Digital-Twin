@@ -11,17 +11,20 @@
 3. Run the same inputs in the application; paste the values into the blue Actual cells; PASS/FAIL updates.
 4. Compare native OIP counts only on the Native_Check sheet, never against reference values.
 
-## 3. Usability sample tasks (to be run by a teammate, results to fill in)
-| # | Task | Success criterion | Result | Time | Issues |
+## 3. Usability sample tasks (run 2026-12-31)
+**Tester:** Eymen Deniz, the author of this document. He already knew the model, so this is **not** an independent user test. Times are the tester's rough estimates.
+
+| # | Task | Success criterion | Result | Time | Observations |
 |---|---|---|---|---|---|
-| 1 | Launch the application | Browser interface opens at 127.0.0.1:8000 | | | |
-| 2 | Select High demand and read completed jobs, waiting and WIP | 79 / 78.00 / 21.66 and labels match the selected source | | | |
-| 3 | Identify the bottleneck from the interface | Names M2 without help | | | |
-| 4 | Find which workers carry the review flag in Fault | W2 only; reads 86.7 % | | | |
-| 5 | Export CSV and JSON | Files open and match the selected scenario | | | |
-| 6 | Operate by keyboard only (scenario, run, export) | Reachable, focus visible | | | |
-| 7 | Explain what the 85 % flag means | Says "planning threshold, not fatigue" | | | |
-Existing evidence: contrast 6.88–15.38:1 (target ≥ 4.5:1), R7 recorded as **partial** (full keyboard evaluation incomplete).
+| 1 | Launch the application | Browser interface opens at 127.0.0.1:8000 | Pass | not timed | None |
+| 2 | Select High demand and read completed jobs, waiting and WIP | 79 / 78.00 / 21.66 and labels match the selected source | Pass: 79 / 78.00 / 21.66 | about 1 min 5 s | None reported; backlog label issue seen on the screenshot (D10) |
+| 3 | Identify the bottleneck from the interface | Names M2 without help | M2 named; independence not shown (tester is the author) | not timed | Evidence given: M2 still RUNNING at shift end, BUF1 BLOCKED with parts waiting |
+| 4 | Find which workers carry the review flag in Fault | W2 only; reads 86.7 % | Pass: W2 only, 86.7 % | about 1 min 5 s | Flag turned off during the run and returned near the end (live value: busy ÷ elapsed time) |
+| 5 | Export CSV and JSON | Files open and match the selected scenario | Pass: both open; CSV lists all three scenarios (79 / 79 / 69), JSON matches Fault | about 5 s to download; task not timed | Buttons are on the OIP Live Link & Diagnostics tab |
+| 6 | Operate by keyboard only (scenario, run, export) | Reachable, focus visible | Pass | about 2 min | None reported |
+| 7 | Explain what the 85 % flag means | Says "planning threshold, not fatigue" | **Fail** (two attempts) | not timed | First: chance of breaking. Second, after viewing the worker table: machine review and worker tiredness (D11) |
+
+Existing evidence: contrast 6.88–15.38:1 (target ≥ 4.5:1). R7 stays **partial**: only the three keyboard actions in task 6 were tried, not a full walkthrough.
 
 ## 4. Discrepancy and limitation log
 | ID | Observation | Explanation / status |
@@ -33,8 +36,10 @@ Existing evidence: contrast 6.88–15.38:1 (target ≥ 4.5:1), R7 recorded as **
 | D5 | Report CI 1.64–8.76 vs recomputed 1.634–8.766 | Rounding of the SD. No action |
 | D6 | Policy experiment changes dispatch and maintenance together; downtime of SPT+PM includes the planned 18-min stop | Cannot attribute the +5.2 jobs; run a 2×2 factorial |
 | D7 | QC time/reject rate: carried inside W3 (2 min/completed job, 0 % rejects) in the reference model; AGV times not specified; processing-time parameters and the 40-min SPT+PM repair confirmed in `reference_engine.py` (see E2) | QC and parameters resolved; AGV out of reference scope |
-| D8 | R7 partial; no user study | Declared limitation; run section 3 tasks |
+| D8 | R7 partial; usability tasks run by the author only | Declared limitation; repeat with a teammate or representative user |
 | D9 | Failure model: breakdown probability 0.70 is an assumption; FIFO downtime is only 0 or 60 min | Not plant data; do not generalize |
+| D10 | Backlog card reads "40 zones occupied (cap 6)" in High demand | The number is the unlimited logical queue of the reference model, not physical zones. Suggest relabeling to "jobs waiting". Open |
+| D11 | The meaning of the 85 % flag was misread twice (breakage, fatigue) | Suggest on-screen text: "share of shift time busy; above 85 % review the workload; not a fatigue or safety measure". Open |
 
 ## 5. Statement of limits (for the report)
 The system supports reproducible *comparisons* of scheduling, maintenance and capacity decisions under stated assumptions. It is not calibrated to a real plant, is not safety-certified, and the 85 % worker threshold is a planning flag only.

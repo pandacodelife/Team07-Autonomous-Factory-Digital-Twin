@@ -78,7 +78,7 @@
 
 ### E7 — Final validation and usability
 
-- [ ] **Status:** In progress (usability tasks not run yet)
+- [x] **Status:** Done
 - **Required skills:** Verification vs validation; acceptance testing; clear data presentation; technical communication; basic CSV interpretation.
 - **Work:** Review integrated system, KPI labels and scenario behavior; reproduce calculations and evaluate usability with sample tasks.
 - **Deliverable:** Validation evidence and documented discrepancies or limitations.

@@ -15,6 +15,6 @@
 - Date / task ID: 2026-12-31 — E1–E7 upload and updates
 - Work and research: uploaded my work on branch `eymen-ie-tasks`; updated E2–E7 with values confirmed from the team code; added the Case 2 results and `dataset.json`.
 - Results / evidence: validation workbook 88 PASS / 0 FAIL / 0 PENDING.
-- Problems: usability tasks (E7 section 3) not run yet; two-station cases not run in the team simulation.
-- Next step: run the usability tasks and record the results.
+- Problems: in the usability tasks, task 7 failed (85 % flag misread) and the backlog label is misleading (D10, D11); two-station cases not run in the team simulation.
+- Next step: open a pull request; repeat the usability tasks with a teammate if possible.
 - Files / commit: `src/`, commits on branch `eymen-ie-tasks`.

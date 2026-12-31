@@ -13,8 +13,8 @@
 
 - Date / task ID: 2026-12-31 — E1–E7 updates and upload
 - Tool / model: Claude (Anthropic), Claude Sonnet 5.6.
-- Prompt / purpose: check my files against the team code, finish open items and guide me through Git.
-- Output / suggestions: Claude ran the team's tests; updated E2, E3, E5, E6 and E7; filled the Case 2 results in the workbook; built `src/dataset.json`; drafted these logs.
-- Human changes: I ran the Git commands and added the files to the repository.
-- Verification / evidence: team tests passed (148 shared, 96 and 15 in member folders); workbook 88 PASS / 0 FAIL / 0 PENDING.
-- Not done: usability tasks, user study, plant calibration.
+- Prompt / purpose: Check my files against the team code, identify missing items, help me complete the remaining work, and guide me through Git.
+- Output / suggestions: Claude ran the team's tests and identified what was missing or needed to be completed in E2, E3, E5, E6, and E7. It guided me through making the necessary updates, filling in the Case 2 results in the workbook, and creating `src/dataset.json`. It also helped me draft the logs and guided me through the usability tasks and documenting my answers and screenshots in E7.
+- Human changes: I made the file updates, completed the workbook results, created the dataset, ran the usability tasks, captured the screenshots, documented my answers, and executed the Git commands to add and upload the files to the repository.
+- Verification / evidence: Team tests passed (148 shared, 96 and 15 in member folders); workbook 88 PASS / 0 FAIL / 0 PENDING.
+- Not done: Independent user study, plant calibration.

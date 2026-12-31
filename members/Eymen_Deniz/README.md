@@ -18,7 +18,7 @@
 
 ### E1 — Factory process design
 
-- [ ] **Status:** Open
+- [x] **Status:** Done
 - **Required skills:** Process mapping; flowcharts; production routing; precedence; machine, buffer and worker roles.
 - **Work:** Define fictional product routes, stations, processing sequence, shared resources, shifts and transport assumptions.
 - **Deliverable:** Process map and machine/worker/resource specification.
@@ -28,7 +28,7 @@
 
 ### E2 — Factory input data and capacity
 
-- [ ] **Status:** Open
+- [x] **Status:** Done
 - **Required skills:** Cycle time; capacity; bottleneck calculation; queueing basics; Excel; CSV/JSON basics; failure/repair assumptions.
 - **Work:** Prepare processing times, arrivals, capacities, staffing and fault/repair values; distinguish assumed and calculated values.
 - **Deliverable:** Baseline scenario data and capacity calculations.
@@ -38,7 +38,7 @@
 
 ### E3 — Industrial KPI definitions
 
-- [ ] **Status:** Open
+- [x] **Status:** Done
 - **Required skills:** Throughput, waiting time, WIP, utilization, downtime; time-weighted metrics; percentages and denominators.
 - **Work:** Define formulas, units, observation horizon and worker-use review threshold with Alaa. Clarify incomplete jobs.
 - **Deliverable:** KPI specification and small worked numerical examples.
@@ -48,7 +48,7 @@
 
 ### E4 — Independent simulation validation
 
-- [ ] **Status:** Open
+- [x] **Status:** Done
 - **Required skills:** Manual calculations; spreadsheet formulas; event timelines; job conservation; resource capacity checks.
 - **Work:** Construct a small deterministic case; independently calculate expected results and compare with exported simulation/analytics.
 - **Deliverable:** Spreadsheet or calculation sheet with expected versus actual values.
@@ -58,7 +58,7 @@
 
 ### E5 — Scenario design and experiments
 
-- [ ] **Status:** Open
+- [x] **Status:** Done
 - **Required skills:** Experimental design; paired seeds; variation; sensitivity analysis; descriptive statistics; spreadsheet charts.
 - **Work:** Define normal demand, high demand and machine fault cases; compare policies with Alaa and test sensitivity to staffing or capacity.
 - **Deliverable:** Scenario configurations and experiment summary with assumptions and uncertainty.
@@ -68,7 +68,7 @@
 
 ### E6 — Bottlenecks and process improvements
 
-- [ ] **Status:** Open
+- [x] **Status:** Done
 - **Required skills:** Capacity analysis; queueing; workload balancing; operations research; multi-metric trade-offs.
 - **Work:** Interpret experimental results; identify constraints; propose alternative staffing, maintenance, scheduling or layout choices.
 - **Deliverable:** Prioritized improvements supported by scenario results.
@@ -78,7 +78,7 @@
 
 ### E7 — Final validation and usability
 
-- [ ] **Status:** Open
+- [x] **Status:** Done
 - **Required skills:** Verification vs validation; acceptance testing; clear data presentation; technical communication; basic CSV interpretation.
 - **Work:** Review integrated system, KPI labels and scenario behavior; reproduce calculations and evaluate usability with sample tasks.
 - **Deliverable:** Validation evidence and documented discrepancies or limitations.
@@ -98,6 +98,6 @@ GitHub web editing, commits and pull requests; reading project data; research an
 
 [Personal source folder](src/) — individual implementation, prototypes and calculations.
 
-[dataset.json](src/dataset.json) — process routes, machines, buffers, workers, transport, capacity calculations, scenarios, reference calculations, validation results. The dataset is currently empty.
+[dataset.json](src/dataset.json) — process routes, machines, buffers, workers, transport, capacity calculations, scenarios, reference calculations, validation results.
 
 [Shared source](../../src/) · [Shared dataset](../../src/dataset.json)

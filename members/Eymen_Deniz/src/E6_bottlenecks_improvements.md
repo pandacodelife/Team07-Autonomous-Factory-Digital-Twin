@@ -1,6 +1,6 @@
 # E6 — Bottlenecks and Process Improvements
 
-Evidence base: `E5_scenarios_experiments.md` and `E4_E5_Validation.xlsx`. Predictions marked † are verified by two independent methods (workbook timelines and a script; the two-server case by hand formula) but have not been run in the team's simulation; they depend on the assumptions stated in E5.
+Evidence base: `E5_scenarios_experiments.md` and `E4_E5_Validation.xlsx`. Predictions marked † are verified by two independent methods (workbook timelines and a script; the two-server case by hand formula) and depend on the assumptions stated in E5. The faster-M2 (5 min) predictions were also checked in the team's simulation on 2026-12-30 (`members/Alaa_Nassief/tests/test_eymen_cases.py`). The second-station and release-control predictions have not been run there.
 
 ## 1. Constraint analysis
 - **Binding constraint: M2** (6 min, 10 jobs/h) in every scenario. M1 (15 jobs/h) is not binding: 66.7 % busy at normal demand.

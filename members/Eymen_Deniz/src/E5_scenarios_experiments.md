@@ -26,12 +26,13 @@ Paired difference: mean **+5.20 jobs (+7.57 %)**, SD 4.98, SE 1.576, t(9, 95 %) 
 
 **Uncertainty and limits (state these in the report):**
 - The experiment changes **two things at once** (dispatch rule and maintenance), so the +5.2 cannot be credited to either. A 2×2 factorial (FIFO/SPT × reactive/preventive) is needed to separate them.
-- Breakdown probabilities (0.70 vs 0.15), the 60-min repair and the 18-min PM interval are **assumptions, not plant data**. The 5.2-job gain is conditional on them.
-- SPT+PM downtime (mostly 18 min) appears to include the planned preventive stop, so "downtime 36 → 22" mixes planned and unplanned time.
+- Breakdown probabilities (0.70 vs 0.15), the repair times (60 min FIFO, 40 min SPT+PM) and the 18-min preventive stop are **assumptions in the code, not plant data**. The 5.2-job gain is conditional on them.
+- SPT+PM downtime (mostly 18 min) includes the planned preventive stop (confirmed in `reference_engine.py`), so "downtime 36 → 22" mixes planned and unplanned time.
 - 10 seeds is small; the CI is wide (1.6 to 8.8 jobs).
+- In the 4 seeds with no FIFO breakdown (101, 107, 109, 110) the difference is only −1 to +1 job, so most of the gain seems linked to the breakdown and maintenance assumptions, not to SPT order alone (see Alaa's `report_A4.md`).
 
-## 3. Sensitivity tests (analytic predictions to confirm in the team simulation)
-Each single-server case is computed **two independent ways**: spreadsheet timelines in `E4_E5_Validation.xlsx` and a separate script; all 26 comparisons agree. The two-server case follows a hand formula (M2 never queues because 6 < 2 × 4, so job j finishes at 4j + 6 and completed = ⌊(480 − 6)/4⌋ = 118; workbook check passes). **Still not run in the team's own simulation:** Raed/Alaa should run the same settings and compare.
+## 3. Sensitivity tests
+Each single-server case is computed **two independent ways**: spreadsheet timelines in `E4_E5_Validation.xlsx` and a separate script; all 26 comparisons agree. The two-server case follows a hand formula (M2 never queues because 6 < 2 × 4, so job j finishes at 4j + 6 and completed = ⌊(480 − 6)/4⌋ = 118; workbook check passes). **Checked in the team simulation (2026-12-30):** the four single-server changes (M2 5 min in High, Normal and Fault, and arrival interval 5 min) match (`members/Alaa_Nassief/tests/test_eymen_cases.py`). The two-station cases are **not** run in the team simulation, which has one M2.
 
 | Change (all else as base) | Scenario | Completed | Unfinished | Waiting (min) | WIP | Observation |
 |---|---|---|---|---|---|---|

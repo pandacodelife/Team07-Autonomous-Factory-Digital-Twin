@@ -1,17 +1,256 @@
 {
   "owner": "Eymen Deniz",
-  "status": "empty",
+  "status": "ie_inputs_and_validation",
   "time_unit": "minute",
-  "provenance": [],
+  "provenance": [
+    {
+      "kind": "report",
+      "source": "Team07 Final Report sections 3.1, 5.4, 7.3 (see src/E1_process_design.md)"
+    },
+    {
+      "kind": "hand_calculation",
+      "source": "src/E2_input_data_capacity.md and src/E4_E5_Validation.xlsx"
+    },
+    {
+      "kind": "code",
+      "source": "src/backend/reference_engine.py for stochastic experiment parameters"
+    },
+    {
+      "kind": "ai_assistance",
+      "source": "Prepared with Claude (see AI_LOG.md)"
+    }
+  ],
   "records": {
-    "process_routes": [],
-    "machines": [],
-    "buffers": [],
-    "workers": [],
-    "transport": [],
-    "capacity_calculations": [],
-    "scenarios": [],
-    "reference_calculations": [],
-    "validation_results": []
+    "process_routes": [
+      {
+        "route_id": "TA-700",
+        "product": "servo actuator housing assembly (fictional)",
+        "steps": [
+          "Receiving",
+          "M1",
+          "FIFO buffer",
+          "M2",
+          "QC",
+          "Dispatch"
+        ],
+        "dispatch_policy": "FIFO"
+      }
+    ],
+    "machines": [
+      {
+        "id": "M1",
+        "process_min": 4,
+        "capacity_jobs_per_hour": 15,
+        "servers": 1,
+        "worker": "W1"
+      },
+      {
+        "id": "M2",
+        "process_min": 6,
+        "capacity_jobs_per_hour": 10,
+        "servers": 1,
+        "worker": "W2",
+        "interrupted_job": "resumes with remaining time"
+      }
+    ],
+    "buffers": [
+      {
+        "id": "M1_to_M2",
+        "rule": "FIFO",
+        "native_positions": 6,
+        "reference_model": "unlimited"
+      }
+    ],
+    "workers": [
+      {
+        "id": "W1",
+        "station": "M1",
+        "available_min": 480
+      },
+      {
+        "id": "W2",
+        "station": "M2",
+        "available_min": 480
+      },
+      {
+        "id": "W3",
+        "station": "QC and handling",
+        "available_min": 480,
+        "minutes_per_completed_job": 2
+      },
+      {
+        "review_flag_rule": "utilization > 85 % (planning threshold, not a fatigue limit)"
+      }
+    ],
+    "transport": [
+      {
+        "id": "AGV-01",
+        "model": "native OIP only",
+        "travel_time_min": null,
+        "note": "not specified"
+      },
+      {
+        "id": "AGV-02",
+        "model": "native OIP only",
+        "travel_time_min": null,
+        "note": "not specified"
+      }
+    ],
+    "capacity_calculations": [
+      {
+        "line_capacity_jobs_per_hour": 10,
+        "bottleneck": "M2"
+      },
+      {
+        "scenario": "normal",
+        "formula": "floor((480 - 4 - 0) / 6)",
+        "expected_completed": 79
+      },
+      {
+        "scenario": "high_demand",
+        "formula": "floor((480 - 4 - 0) / 6)",
+        "expected_completed": 79
+      },
+      {
+        "scenario": "machine_fault",
+        "formula": "floor((480 - 4 - 60) / 6)",
+        "expected_completed": 69
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_id": "normal",
+        "horizon_min": 480,
+        "arrival_interval_min": 6,
+        "orders": 80,
+        "m1_min": 4,
+        "m2_min": 6,
+        "m2_outage_min": null
+      },
+      {
+        "scenario_id": "high_demand",
+        "horizon_min": 480,
+        "arrival_interval_min": 4,
+        "orders": 120,
+        "m1_min": 4,
+        "m2_min": 6,
+        "m2_outage_min": null
+      },
+      {
+        "scenario_id": "machine_fault",
+        "horizon_min": 480,
+        "arrival_interval_min": 6,
+        "orders": 80,
+        "m1_min": 4,
+        "m2_min": 6,
+        "m2_outage_min": [
+          124,
+          184
+        ]
+      },
+      {
+        "scenario_id": "stochastic_policy_experiment",
+        "seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110
+        ],
+        "interarrival": {
+          "distribution": "exponential",
+          "mean_parameter_min": 5.5,
+          "minimum_min": 2
+        },
+        "m1": {
+          "distribution": "normal",
+          "mean": 4.0,
+          "sd": 0.45,
+          "lower_bound": 2.5
+        },
+        "m2": {
+          "distribution": "normal",
+          "mean": 6.0,
+          "sd": 0.95,
+          "lower_bound": 3.5
+        },
+        "breakdown_onset_uniform_min": [
+          110,
+          220
+        ],
+        "FIFO": {
+          "breakdown_probability": 0.7,
+          "repair_min": 60
+        },
+        "SPT_PM": {
+          "preventive_window_min": [
+            100,
+            118
+          ],
+          "breakdown_probability": 0.15,
+          "breakdown_delay_after_onset_min": 40,
+          "repair_min": 40
+        }
+      }
+    ],
+    "reference_calculations": [
+      {
+        "scenario_id": "normal",
+        "completed": 79,
+        "unfinished": 1,
+        "throughput_jobs_per_hour": 9.875,
+        "mean_cycle_min": 10.0,
+        "mean_wait_min": 0.0,
+        "mean_wip_jobs": 1.66,
+        "m1_busy_min": 320,
+        "m2_busy_min": 476
+      },
+      {
+        "scenario_id": "high_demand",
+        "completed": 79,
+        "unfinished": 41,
+        "throughput_jobs_per_hour": 9.875,
+        "mean_cycle_min": 88.0,
+        "mean_wait_min": 78.0,
+        "mean_wip_jobs": 21.66,
+        "m1_busy_min": 480,
+        "m2_busy_min": 476
+      },
+      {
+        "scenario_id": "machine_fault",
+        "completed": 69,
+        "unfinished": 11,
+        "throughput_jobs_per_hour": 8.625,
+        "mean_cycle_min": 52.61,
+        "mean_wait_min": 42.61,
+        "mean_wip_jobs": 8.39,
+        "m1_busy_min": 320,
+        "m2_busy_min": 416
+      }
+    ],
+    "validation_results": [
+      {
+        "source": "src/E4_E5_Validation.xlsx",
+        "pass": 88,
+        "fail": 0,
+        "pending": 0
+      },
+      {
+        "native_oip_dispatched": {
+          "normal": 78,
+          "high_demand": 78,
+          "machine_fault": 68
+        },
+        "note": "different model boundary; not compared with reference values"
+      },
+      {
+        "usability_tasks": "not run yet"
+      }
+    ]
   }
 }
